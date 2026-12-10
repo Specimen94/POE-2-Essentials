@@ -32,19 +32,56 @@ that is fixed (and any pop-up failure is logged under `[web]` and falls back to 
 show / hide hotkey to bring it back. It is moved to the virtual desktop you are on and to the monitor you are using (the monitor of the window in front,
 or of the mouse for a tray click). Right-click the icon and choose Exit to quit. Not yet tried on a multi-desktop or multi-monitor setup.
 
-## Build and run (Windows 10/11, x64)
-1. .NET SDK 10 (the project targets `net10.0-windows`).
-2. WebView2 runtime (built into Windows 11, usually present on Windows 10).
-3. From this folder:
+## Get it running (Windows 10/11, x64)
 
-       dotnet restore
-       dotnet run -c Release
+### Requirements
+1. **.NET SDK 10** (the project targets `net10.0-windows`). Check with `dotnet --version`.
+2. **WebView2 runtime** (built into Windows 11, usually present on Windows 10).
+3. Internet access the first time: NuGet downloads `Microsoft.Web.WebView2` 1.0.2792.45, the only package.
+4. Optional, for an installer only: **Inno Setup 6 or newer** (https://jrsoftware.org/isinfo.php).
 
-   NuGet needs internet once for `Microsoft.Web.WebView2` 1.0.2792.45, the only package.
-4. Path of Building: the **Path of Building** tab offers **Download Path of Building** the first time (verified download into `%LOCALAPPDATA%\PoE2Essentials\tools\pob2`), or use **Locate PoB…** if it is already installed. The program is named `Path of Building-PoE2.exe` in the current portable package; `Path of Building.exe` is accepted too.
+### Option A: run from source (quickest)
+Open PowerShell in the project folder (the one containing `PoE2Modpack.csproj`) and run:
+
+    dotnet restore
+    dotnet run -c Release
+
+If the build fails, read the lines that start with `error`. "Build succeeded" printed before them belongs to the restore step and does not mean the build passed.
+
+### Option B: build the .exe, portable zip and installer
+From the project folder:
+
+    powershell -ExecutionPolicy Bypass -File build\publish.ps1
+
+This runs the tests, publishes the app self-contained (no .NET needed on the other PC), and writes to `dist\`:
+
+| File | What it is |
+|---|---|
+| `PoE2Essentials-Portable-<version>.zip` | Unzip anywhere and run `PoE2Essentials.exe`. Always built. |
+| `PoE2Essentials-Setup-<version>.exe` | The installer. Only built if Inno Setup is found (any version 6 or newer under `Program Files`, `Program Files (x86)` or `%LOCALAPPDATA%\Programs`, or `ISCC.exe` on PATH). |
+| `SHA256SUMS.txt` | Checksums of the files above. |
+
+The plain program is also left in `publish\PoE2Essentials.exe`. If you used Option A instead, the built program is under `bin\x64\Release\net10.0-windows\`; run it from there and not on its own, because it needs the `data`, `Themes` and `tools` folders beside it.
+
+Windows will show a SmartScreen warning for the unsigned program: choose **More info, then Run anyway**.
+
+### First start
+- **Path of Building:** the **Path of Building** tab offers **Download Path of Building** the first time (verified download of about 400 MB into `%LOCALAPPDATA%\PoE2Essentials\tools\pob2`), or use **Locate PoB...** if it is already installed. The program is named `Path of Building-PoE2.exe` in the current portable package; `Path of Building.exe` is accepted too.
+- If Path of Building will not start on a fresh PC with a "VCRUNTIME / MSVCP not found" message, install the **Microsoft Visual C++ Redistributable 2015-2022 (x64)** from Microsoft.
+- **Settings:** set your league and hotkeys under Settings. To use the update check, enter your GitHub project as `owner/name` under Settings, then Updates.
+
+### Troubleshooting the build
+| Message | Fix |
+|---|---|
+| `CS0246 ... 'HttpClient' could not be found` | A file is missing `using System.Net.Http;` at the top. (Fixed in `Updater\SafeDownloader.cs`.) |
+| Errors about a file you no longer have, such as `Views\Ee2View.cs` | Leftover file from an older version. Unzip into a new, empty folder instead of over the old one. |
+| `Inno Setup ... was not found` | Install Inno Setup, then run the script again. The portable zip is built either way. |
+| Script blocked from running | Use the full command above with `-ExecutionPolicy Bypass`. |
+
+More detail on packaging and GitHub releases is in `BUILD.md`.
 
 If you unzip a newer version over an older folder, delete the old folder contents first. Files that were removed
-from the project (for example an old `Views\Ee2View.cs`) are not removed by unzipping over, and they will break the build.
+from the project are not removed by unzipping over, and they will break the build.
 
 ## Files the app writes
 Everything is under `%LOCALAPPDATA%\PoE2Essentials\`: `settings.json`, `logs\app.log`, `cache\` (poe.ninja and prices).
