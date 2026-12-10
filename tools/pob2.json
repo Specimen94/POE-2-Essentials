@@ -1,0 +1,9 @@
+{
+  "id": "pob2",
+  "name": "Path of Building (PoE 2)",
+  "source": { "type": "github-releases", "repo": "PathOfBuildingCommunity/PathOfBuilding-PoE2", "asset_pattern": "*.zip" },
+  "install_dir": "tools/pob2",
+  "launch": { "exe": "Path of Building.exe", "host_mode": "embed" },
+  "theme": { "verified_version": null, "mode": "none" },
+  "checksum": "sha256"
+}

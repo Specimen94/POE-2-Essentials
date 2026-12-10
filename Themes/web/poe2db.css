@@ -1,0 +1,4 @@
+/* Scoped, versioned skin for poe2db.tw. Expect upstream changes to break this occasionally. */
+:root { --mp-bg:#0e0e0e; --mp-panel:#1a1a1a; --mp-border:#5a5a5a; --mp-text:#c8c8c8; }
+body { background: var(--mp-bg) !important; color: var(--mp-text) !important; }
+.card, .table, .navbar, .dropdown-menu { background: var(--mp-panel) !important; border-color: var(--mp-border) !important; }

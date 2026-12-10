@@ -1,0 +1,10 @@
+{
+  "id": "poeninja",
+  "name": "poe.ninja",
+  "source": { "type": "web", "url": "https://poe.ninja/poe2/economy" },
+  "install_dir": "",
+  "launch": { "exe": null, "host_mode": "web" },
+  "theme": { "verified_version": null, "mode": "none" },
+  "checksum": null,
+  "allow_sign_in": true
+}

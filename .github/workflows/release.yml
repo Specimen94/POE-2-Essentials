@@ -1,0 +1,40 @@
+# Builds the app, runs the tests, builds the installer, and attaches everything to a GitHub release.
+# Use: change <Version> in PoE2Modpack.csproj, commit, then   git tag v<Version>   and   git push origin v<Version>
+# The repository root must be this project folder (the one that contains PoE2Modpack.csproj).
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: The tag must match the project version
+        shell: pwsh
+        run: |
+          $v = (([xml](Get-Content PoE2Modpack.csproj)).Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match the project version $v" }
+          "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Tests
+        run: dotnet run --project tests/CoreTests -c Release
+      - name: Publish
+        run: dotnet publish PoE2Modpack.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
+      - name: Installer and zip
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path publish\* -DestinationPath "dist\PoE2Essentials-Portable-$env:VERSION.zip" -Force
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$env:VERSION" installer\PoE2Essentials.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+          Get-ChildItem dist -File | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content dist\SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

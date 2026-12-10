@@ -1,0 +1,193 @@
+# PoE 2 Essentials
+
+A Windows desktop app that puts the usual Path of Exile 2 tools in one window. Tools are hosted unmodified
+(no forks, no VM). This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
+**Status:** version 0.2.0, ready to build and test on a clean PC. The non-UI logic has automated tests (see Tests). The WPF user
+interface compiles but is only checked by hand, and several behaviours are not yet verified against the live services or the game
+(see "Unverified").
+
+## Tabs
+| Tab | What it is |
+|---|---|
+| Economy | Native. poe.ninja price data: overview, category tables, converter, search. |
+| PoE2DB | poe2db.tw in an embedded browser (WebView2). |
+| PoE 2 Regex | Native. Builds short in-game search strings from game data. |
+| Path of Building | PoB (PoE 2 version) launched unmodified and embedded by Win32 window reparenting. |
+| poe.ninja | poe.ninja in an embedded browser. |
+| Price Check | Native. Hotkey item check with an always-on-top overlay, plus a paste box. |
+| FilterBlade | filterblade.xyz in an embedded browser. |
+| Settings | Hotkeys, league, price-check options, app options. |
+
+Tabs are created only when first opened.
+
+**Sign-in.** poe.ninja and FilterBlade can be signed in to inside the app (their manifests in `tools/` set `"allow_sign_in": true`). Sign-in
+pop-ups open in a small window that shares the app's own browser profile, and the session is kept in
+`%LOCALAPPDATA%\PoE2Essentials\webview`. Passwords are never saved by the app. Some identity providers refuse to sign in from an embedded
+browser; if that happens, use the "Open in browser" button. For every other web tab (PoE2DB) sign-in pages still open in your normal browser.
+This was added on request. The first version froze on the login click because the pop-up's browser was started before its window was shown;
+that is fixed (and any pop-up failure is logged under `[web]` and falls back to navigating inside the same tab), but it has not been tried against the real sign-in flows.
+
+**System tray.** Closing or minimising hides the app in the tray (Settings → Window turns this off). Click the tray icon, use its Show menu item, or press the
+show / hide hotkey to bring it back. It is moved to the virtual desktop you are on and to the monitor you are using (the monitor of the window in front,
+or of the mouse for a tray click). Right-click the icon and choose Exit to quit. Not yet tried on a multi-desktop or multi-monitor setup.
+
+## Build and run (Windows 10/11, x64)
+1. .NET SDK 10 (the project targets `net10.0-windows`).
+2. WebView2 runtime (built into Windows 11, usually present on Windows 10).
+3. From this folder:
+
+       dotnet restore
+       dotnet run -c Release
+
+   NuGet needs internet once for `Microsoft.Web.WebView2` 1.0.2792.45, the only package.
+4. Path of Building: the **Path of Building** tab offers **Download Path of Building** the first time (verified download into `%LOCALAPPDATA%\PoE2Essentials\tools\pob2`), or use **Locate PoB…** if it is already installed. The program is named `Path of Building-PoE2.exe` in the current portable package; `Path of Building.exe` is accepted too.
+
+If you unzip a newer version over an older folder, delete the old folder contents first. Files that were removed
+from the project (for example an old `Views\Ee2View.cs`) are not removed by unzipping over, and they will break the build.
+
+## Files the app writes
+Everything is under `%LOCALAPPDATA%\PoE2Essentials\`: `settings.json`, `logs\app.log`, `cache\` (poe.ninja and prices).
+A folder from an older name (`PoE2Modpack`) is moved there automatically on first run. No environment variables are used.
+
+## Project layout
+| Path | Contents |
+|---|---|
+| `MainWindow.xaml(.cs)`, `App.xaml`, `Themes/PobTheme.xaml` | Window shell (custom title bar, collapsible sidebar) and theme |
+| `Views/` | Tab views, price-check panel and window, settings, icons, virtual list, hotkey box, web tabs, PoB tab |
+| `Services/` | App paths, settings, hotkeys, app wiring, sign-in rules, web policy (what may be opened or downloaded), tray icon, lifecycle (restart, close all), presets, RePoE importer |
+| `PriceCheck/` | Item parser, stat database, trade query, trade client, rate limiter, result cache, estimator |
+| `Economy/` | poe.ninja client, parser, service, image URL handling |
+| `Regex/` | Regex engine, item-class matcher, mod database |
+| `Hosting/` | PoB window host and Win32 helpers |
+| `Theming/PobKeywords.cs` | PoB keyword colours |
+| `Updater/` | Tool manifests; the safe downloader and archive extractor; GitHub release parsing; the Path of Building installer; the trade-data updater; the update scheduler |
+| `data/` | `mods.json` (RePoE) and `trade/` (Exiled Exchange 2 stat data) |
+| `tools/` | Tool manifests (`pob2`, `poe2db`, `poeninja`, `filterblade`) |
+| `scripts/make_seed.py` | Regenerates `data/mods.json` (same logic as `Services/RePoEImporter.cs`; the tests compare them) |
+| `installer/`, `build/`, `.github/workflows/` | Installer script, publish script, release workflow (see `BUILD.md`) |
+
+## Hotkeys (Settings tab)
+| Hotkey | Default | Works |
+|---|---|---|
+| Price check | Ctrl+D | only while the game window is in front |
+| Show / hide this app | Ctrl+Shift+E | anywhere |
+| Restart this app | Ctrl+Alt+Shift+R | anywhere. Closes the app and its Path of Building, then starts a fresh copy that waits for the old one to finish exiting. |
+| Close every copy of this app | Ctrl+Alt+Shift+Q | anywhere. Asks every other running `PoE2Essentials` process to close, ends any still running after about two seconds (with the Path of Building each started), then exits this copy. It never touches processes with another name. |
+
+The app does not stop a second copy from being started, so with the tray enabled it is possible to end up with several; "Close every copy" is the way to clear them.
+
+## Path of Building embedding
+PoB runs as its own process and its window is reparented into the tab. To keep it responsive the host waits for the
+real window to settle before embedding, re-checks every second and re-embeds if the window is lost, opts the PoB process out of
+Windows power throttling, raises its priority while its tab is in front, and nudges it awake whenever the tab is shown.
+In a first run the log showed PoB embedding about a second after launch. Frame drops after returning to the tab were still
+reported afterwards, and only a relaunch cured them. The current best explanation (not measured) is that Windows 11 stops honouring a hidden program's
+high-resolution timer request and the program never asks again, so PoB is now also opted out of that (`ExternalWindowHost.TunePid`).
+If the lag is still there, send `app.log`; any failure to apply this is logged under `[pob]`.
+
+**Window ending up outside the tab.** In the logs, embedding within the first second of a launch was followed by `window lost` in two of two earlier cases, and a third
+case showed PoB drawn at the top-left of the screen without a title bar. The host now waits until PoB has been running three seconds and its window has not changed,
+only matches a window by title when its own process is gone, checks that the window is a real child (not just owned) and still styled as a child and inside the tab,
+and repairs it if not (at most five times per launch, each logged as `window left the tab`). Not yet confirmed to fix it.
+
+## PoE 2 Regex tab
+Mod data comes from RePoE (MIT, https://github.com/repoe-fork/poe2). A snapshot is bundled in `data/mods.json`; "Update data"
+downloads the latest into the cache folder. The pattern engine is original code. Game text belongs to Grinding Gear Games.
+poe.re / poe2.re code and data are NOT used (AGPL code, restricted data licence).
+
+Pages: Waystones ("I want" Any/All, "I don't want" with `!`, round-down-to-10), Tablets (type, uses remaining, modifiers),
+Relics (prefix/suffix columns), Vendor (cross-class gear stats and an item-class picker), Items (item class, base types, mods).
+Pattern fallbacks: unique word, then unique quoted phrase, then line anchors (`$`, `^`).
+
+**Skill levels (any type).** The Vendor page's "Skill levels" list and the Suffix list on the Items page start with "+# to Level of all Skills (any type)".
+It stands for every "+N to Level of all … Skills" modifier of that page and produces one short pattern (usually `"to level"`) instead of one per skill type.
+The optional minimum applies to the level bonus (`+3` or more). The engine prefers a piece of text of 8+ characters that appears in no other line of the page's
+mod list or in the generic item text, and the pattern is self-tested against every covered line and every other line, on all 21 pages of the bundled data that have skill-level mods
+(the unit tests do this). The game itself has not been tested.
+
+**Presets.** Above the output bar: type a name and press *Save preset* to keep the current selections of the page you are on; pick a name (or type it and press *Load*)
+to apply it; *Delete* removes it. Presets belong to one page (on the Items page they also remember the item class) and are stored in
+`%LOCALAPPDATA%\PoE2Essentials\regex-presets.json`. A saved name is matched without regard to case. If a game-data update removes a modifier a preset used,
+loading the preset skips it and says how many were skipped and which data version the preset was saved with.
+Not built (needs exact in-game wording): waystone tier/revives/quantity properties, item level, character level, quality, sockets, rarity.
+
+## Price Check
+Hotkey (default Ctrl+D, active only while the game window is focused) sends one Ctrl+Alt+C, reads the clipboard, parses the item,
+matches mod lines to trade stats, builds a trade2 query and searches. You can also paste item text into the tab (works without the game).
+- Kinds: equipment and tablets (mod filters with tier badges and min/max boxes; modes Exact / Close / Broad / Crafting base),
+  waystones (tier range, property filters, mods), gems, currency and other stackables (bulk exchange offers).
+- Any filter change restarts the search automatically. Results are cached (10 hours by default).
+- Estimate: median of listed prices converted using poe.ninja rates first, falling back to rates measured from the official exchange.
+  It is a plain heuristic, not a model.
+- Data: `data/trade/` holds stats, bases and trade tags from Exiled Exchange 2 (MIT, notice in `data/trade/LICENSE-ExiledExchange2.txt`).
+  No Exiled Exchange 2 code was copied (their AI policy asks contributors not to paste LLM-written code).
+- A new check always wins: pressing the hotkey while an earlier check is still copying, searching or estimating abandons the earlier one.
+- If the trade site answers 400 ("Invalid query"), the app writes the exact request and response to `app.log`, checks your league against the site's list,
+  and re-sends the same query with one part changed at a time (status, stat filters, item name and base) so the error message says which part is rejected.
+  This self-check runs at most three times per session.
+- "Open on trade site" is greyed out until a search succeeds, except that it is now enabled as soon as a search starts and then opens the trade site with the same query,
+  so that when our own search fails you can see whether the website accepts the filters. (The site's `q` parameter is assumed from how the site behaves; not yet verified.)
+- Rate limiting follows the server's headers with a sliding window. The client identifies itself with a User-Agent that includes your contact email from Settings.
+
+**Trade-site risk.** The listing search uses pathofexile.com trade endpoints. GGG's developer page says only documented resources are
+supported and that reverse-engineering others violates the Terms of Use. These endpoints are widely used by other tools but are not documented,
+so treat this as a risk you accept. Settings has a switch ("Live trade-site lookups"), on by default. With it off, only poe.ninja reference prices are used.
+
+## Updates
+**Settings → Updates** controls three jobs, run automatically about 30 seconds after start-up at most once a day (and on **Check now**):
+- **This app.** Looks at the latest release of the GitHub project you enter (`owner/name`). It never installs by itself: it shows "update available" in the title bar and, on request,
+  downloads the installer, verifies its SHA-256 and asks before starting it. Off until a project is entered.
+- **Game data (Regex tab).** Newer RePoE data is converted and installed if it looks complete (see `RePoEImporter.Problem`). The Regex tab reloads it.
+- **Trade-stat data (price check).** Which trade-site id belongs to which item line, from the Exiled Exchange 2 project (MIT). It is installed only if it passes `StatDataGate`
+  (it loads cleanly, is not much smaller, uses no selection rules the app cannot apply, and a set of real item lines still resolves). **As of this writing the newest upstream data fails that check**
+  (it contains 30 groups whose rule picks a stat by item type, for example "# to Spirit"), so the bundled data stays in use until the app learns those rules. This is deliberate: a wrong id gives plausible but wrong prices.
+- The official game API has no such data lists in its documentation, so the data comes from GitHub projects. The trade site's own stat list is undocumented and is not used.
+- Path of Building is not updated by the app after the first download; it updates itself.
+- Update details are in `SECURITY.md`; building and releasing is in `BUILD.md`.
+
+## Layout configuration
+How the Vendor page splits modifiers into panels is read from `data/regex-layout.json` (a downloaded copy in `%LOCALAPPDATA%\PoE2Essentials\data` takes precedence). Each panel has a title, a pattern
+tested against the modifier text, and a priority; a modifier that fits no panel goes to the last one, so new kinds of modifier from a game update never disappear. A broken file is ignored.
+The Items, Waystones, Tablets and Relics pages are built from the game data itself, so new item classes and modifiers appear without any change.
+
+## Layout
+Every tab fills the window and follows its width (the Economy overview and tables, Settings and Price Check no longer stop at a fixed width). The Economy tables use proportional
+columns, so the Name column gets the most space and nothing is cut to "Mi…" on a narrow table.
+
+## Economy tab
+Data comes from poe.ninja's documented public economy API (https://poe.ninja/docs/api), via a client that sends a descriptive User-Agent,
+uses ETag requests and a disk cache, spaces out requests, and serves a saved copy when the site is unreachable.
+- Overview: league rate (Divine/Exalted/Chaos with 7-day change), risers, fallers, most traded, converter.
+- Category pages: sortable table with icon, price, 7-day change, sparkline, activity; click a row for a price-history chart.
+- Currency icons were confirmed to display on a first run. If some are missing, the app writes the field names it saw to `app.log`.
+- poe.ninja has no PoE 2 waystone price category, so there is no Waystones page.
+- poe.ninja asks desktop apps to use their own backend. Before wide distribution, run a small caching proxy and set `NinjaBaseUrl` in `settings.json`.
+
+## Unverified
+- Trade-site endpoint behaviour and some filter ids (map filters, gem level, rarity `nonunique`, pseudo ids) against the live site.
+- That `!`, `^`, `$` work in the game's search box, and the 250-character limit.
+- The game window title "Path of Exile 2" (setting `GameWindowTitle`) and the copy timing of the price-check hotkey.
+- The summon hotkey over a borderless game window; `Win` key combinations are intercepted by Windows.
+- Hover-zoom positioning near screen edges; the maximised window margin with the custom title bar.
+- Items with mods that have two numbers filter on the first number only; fixed-value mod variants are not mapped.
+
+## Tests
+Non-UI logic (regex engine, importer, item parser, query builder, exchange and listing parsing, estimator, economy data layer,
+hotkey parsing, PoB keyword colours, sign-in rules, app paths, settings) is covered by a console project that needs no WPF:
+
+    cd tests\CoreTests
+    dotnet run
+
+Set `REPOE_DIR` to the `data` folder of a clone of github.com/repoe-fork/poe2 to also run the importer comparison (otherwise it is skipped and says so).
+Fixtures in `tests/fixtures` come from Exiled Exchange 2's tests (MIT) plus one hand-written currency sample.
+Last run (Linux, .NET SDK 10.0.115): 354 of 354 checks passed. An earlier handoff note says 107; the runner has changed since, and I did not trace the difference. The WPF files are not covered by tests.
+
+## Known data fix
+The Vendor list previously left out "#% increased Attack Speed" and "+# to all Attributes" because the filter looked at the raw game text (`[Attack|Attack] Speed`) instead of the cleaned text.
+Fixed in both generators; downloaded copies made by the old logic are now ignored in favour of the corrected bundled data (generator revision 2).
+
+## Licences and notices
+- RePoE data: MIT. Exiled Exchange 2 stat data: MIT (notice kept in `data/trade/`). poe.ninja data via its public API.
+- poe.re code and data: not used.
+- Not affiliated with or endorsed by Grinding Gear Games. Game content and images are property of Grinding Gear Games.
