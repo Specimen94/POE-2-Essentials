@@ -1,0 +1,9 @@
+{
+  "id": "poe2db",
+  "name": "PoE2DB",
+  "source": { "type": "web", "url": "https://poe2db.tw/us/" },
+  "install_dir": "",
+  "launch": { "exe": null, "host_mode": "web" },
+  "theme": { "verified_version": null, "mode": "css-inject", "css": "Themes/web/poe2db.css", "anchor_selector": "body" },
+  "checksum": null
+}

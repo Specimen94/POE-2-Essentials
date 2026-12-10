@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "vendor": [
+    { "title": "Resistances & movement", "match": "resistance|movement speed", "priority": 1 },
+    { "title": "Offence", "match": "damage|attack speed|cast speed|critical", "priority": 2 },
+    { "title": "Life, mana, attributes & more", "match": ".*", "priority": 99 },
+    { "title": "Skill levels", "match": "level of", "priority": 0, "skillLevelGroup": true }
+  ]
+}

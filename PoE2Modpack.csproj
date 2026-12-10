@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>PoE2Modpack</RootNamespace>
+    <AssemblyName>PoE2Essentials</AssemblyName>
+    <Product>PoE 2 Essentials</Product>
+    <AssemblyTitle>PoE 2 Essentials</AssemblyTitle>
+    <Version>0.2.0</Version>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+    <None Remove="tests\**" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2792.45" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\*.png" />
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Themes\web\*.css" CopyToOutputDirectory="PreserveNewest" LinkBase="Themes\web" />
+    <None Include="data\*.json" CopyToOutputDirectory="PreserveNewest" LinkBase="data" />
+    <None Include="data\trade\*" CopyToOutputDirectory="PreserveNewest" LinkBase="data\trade" />
+    <None Include="tools\*.json" CopyToOutputDirectory="PreserveNewest" LinkBase="tools" />
+  </ItemGroup>
+</Project>
