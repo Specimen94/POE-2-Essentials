@@ -260,10 +260,10 @@ public sealed class RegexView : Grid
     private static readonly (string Group, string[] Classes)[] ClassGroups =
     {
         ("Jewellery", new[] { "Amulet", "Ring", "Belt" }),
-        ("1H weapons", new[] { "Wand", "Sceptre", "One Hand Sword", "One Hand Axe", "One Hand Mace", "Dagger", "Flail", "Spear" }),
+        ("1H weapons", new[] { "Wand", "Sceptre", "One Hand Sword", "One Hand Axe", "One Hand Mace", "Dagger", "Claw", "Flail", "Spear" }),
         ("2H weapons", new[] { "Bow", "Crossbow", "Warstaff", "Staff", "Two Hand Sword", "Two Hand Axe", "Two Hand Mace", "Talisman" }),
         ("Equipment", new[] { "Gloves", "Boots", "Body Armour", "Helmet" }),
-        ("Offhand", new[] { "Quiver", "Focus", "Shield", "Buckler" })
+        ("Offhand", new[] { "Quiver", "Focus", "CrestShield", "TowerShield", "Targe", "Buckler" })
     };
     private readonly Dictionary<string, ClassMatcher.Result> _classCache = new();
 
@@ -351,13 +351,20 @@ public sealed class RegexView : Grid
     {
         var classes = _db.ItemClasses.ToList();
         if (!classes.Contains(_itemClass) && classes.Count > 0) _itemClass = classes[0];
-        var combo = new ComboBox { MinWidth = 180, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 8), ItemsSource = classes, SelectedItem = _itemClass };
-        combo.SelectionChanged += (_, _) => { if (combo.SelectedItem is string s && s != _itemClass) { _itemClass = s; SelectPage("Items"); } };
+        var labelled = classes.Select(c => new ComboBoxItem { Content = ModDatabase.ClassLabel(c), Tag = c }).ToList();
+        var combo = new ComboBox { MinWidth = 180, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 8), ItemsSource = labelled, SelectedItem = labelled.FirstOrDefault(i => (string)i.Tag == _itemClass) };
+        combo.SelectionChanged += (_, _) => { if (combo.SelectedItem is ComboBoxItem { Tag: string s } && s != _itemClass) { _itemClass = s; SelectPage("Items"); } };
 
         var pool = _db.Entries("Item:" + _itemClass);
         var bases = Track(new ModPanel("Base types", pool.Where(e => e.Kind == "base").ToList(), filter: true, maxListHeight: 520));
-        var prefix = Track(new ModPanel("Prefix modifiers", pool.Where(e => e.Kind == "prefix").ToList(), filter: true, modeToggle: true, maxListHeight: 520));
-        var suffix = Track(new ModPanel("Suffix modifiers", WithSkillLevelGroup(pool.Where(e => e.Kind == "suffix").ToList(), pool), filter: true, modeToggle: true, maxListHeight: 520));
+        // The "any skill level" entry goes in the panel that holds most of this item class's skill-level modifiers.
+        int levelPrefixes = pool.Count(e => e.Kind == "prefix" && e.AllLines.Any(l => l.Contains("to Level of all", StringComparison.OrdinalIgnoreCase)));
+        int levelSuffixes = pool.Count(e => e.Kind == "suffix" && e.AllLines.Any(l => l.Contains("to Level of all", StringComparison.OrdinalIgnoreCase)));
+        var prefixEntries = pool.Where(e => e.Kind == "prefix").ToList();
+        var suffixEntries = pool.Where(e => e.Kind == "suffix").ToList();
+        if (levelPrefixes > levelSuffixes) prefixEntries = WithSkillLevelGroup(prefixEntries, pool).ToList(); else suffixEntries = WithSkillLevelGroup(suffixEntries, pool).ToList();
+        var prefix = Track(new ModPanel("Prefix modifiers", prefixEntries, filter: true, modeToggle: true, maxListHeight: 520));
+        var suffix = Track(new ModPanel("Suffix modifiers", suffixEntries, filter: true, modeToggle: true, maxListHeight: 520));
 
         _collect = () =>
         {
@@ -375,7 +382,7 @@ public sealed class RegexView : Grid
         return root;
     }
 
-    /// <summary>Puts the "+# to Level of all Skills (any type)" entry first in a list of suffixes, when the pool has such mods.</summary>
+    /// <summary>Puts the "+# to Level of all Skills (any type)" entry first in a list of modifiers, when the pool has such mods.</summary>
     private static IReadOnlyList<ModEntry> WithSkillLevelGroup(IReadOnlyList<ModEntry> entries, IReadOnlyList<ModEntry> pool) =>
         RegexEngine.SkillLevelGroup(pool) is { } g ? entries.Prepend(g).ToList() : entries;
 

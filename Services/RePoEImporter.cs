@@ -21,8 +21,8 @@ public static class RePoEImporter
 
     private static readonly string[] Equip =
     {
-        "Body Armour","Helmet","Gloves","Boots","Shield","Buckler","Focus","Ring","Amulet","Belt","Quiver",
-        "One Hand Sword","Two Hand Sword","One Hand Axe","Two Hand Axe","One Hand Mace","Two Hand Mace","Spear","Dagger",
+        "Body Armour","Helmet","Gloves","Boots","CrestShield","TowerShield","Targe","Buckler","Focus","Ring","Amulet","Belt","Quiver",
+        "One Hand Sword","Two Hand Sword","One Hand Axe","Two Hand Axe","One Hand Mace","Two Hand Mace","Spear","Dagger","Claw",
         "Warstaff","Flail","Wand","Staff","Sceptre","Bow","Crossbow","Talisman"
     };
 

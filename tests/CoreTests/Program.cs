@@ -58,6 +58,43 @@ ParsedItem Load(string needle)
     throw new Exception("fixture not found: " + needle);
 }
 
+// ---------- 3b. stat groups: the item decides which stat a line means ----------
+{
+    ModLine Line(string text, ModKind k = ModKind.Explicit) => new() { Kind = k, Raw = text, Normalised = text };
+    var body = new ItemContext("Body Armour", "Rare", "Soldier Cuirass");
+    var ring = new ItemContext("Ring", "Rare", "Iron Ring");
+    var armourLine = Line("#% increased Armour");
+    Check(db.Find(armourLine, body)!.IdsFor(ModKind.Explicit).Single() == "explicit.stat_1062208444", "select: armour item uses the local armour stat");
+    Check(db.Find(armourLine, ring)!.IdsFor(ModKind.Explicit).Single() == "explicit.stat_2866361420", "select: other items use the global stat");
+    Check(db.Find(armourLine)!.IdsFor(ModKind.Explicit).Single() == "explicit.stat_2866361420", "select: without an item the any-item stat is used");
+    var spirit = Line("# to Spirit", ModKind.Rune);
+    var spiritBody = db.Find(spirit, body)!; var spiritRing = db.Find(spirit, ring)!;
+    Check(spiritBody.IdsFor(ModKind.Rune).Single() == "rune.stat_2704225257" && spiritRing.IdsFor(ModKind.Rune).Single() == "rune.stat_3981240776", "only-type: a rune on body armour uses its own spirit stat, other items the general one");
+    Check(ItemContext.CategoryForClass("Tower Shields") == "Tower Shield" && ItemContext.CategoryForClass("Foci") == "Focus" && ItemContext.CategoryForClass("Tablet", "Overseer Precursor Tablet") == "Overseer Tablet", "item classes map to stat categories");
+    Check(ItemContext.CategoryMatches("Claw", "WEAPON") && ItemContext.CategoryMatches("Targe", "ARMOUR") && !ItemContext.CategoryMatches("Ring", "ARMOUR"), "WEAPON and ARMOUR stand for groups of categories");
+
+    // a small data set of our own: every strategy, plus a merge
+    var dir = Path.Combine(Path.GetTempPath(), "poe2e-stats-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(dir);
+    string St(string text, string id, string kind = "explicit") => $"{{\"ref\":\"{text}\",\"better\":1,\"matchers\":[{{\"string\":\"{text}\"}}],\"trade\":{{\"ids\":{{\"{kind}\":[\"{kind}.{id}\"]}}}}}}";
+    File.WriteAllText(Path.Combine(dir, "stats.ndjson"), string.Join("\n", new[]
+    {
+        "{\"resolve\":{\"strat\":\"select\",\"test\":[\"WEAPON\",\"Unique\",null]},\"stats\":[" + St("sel", "w") + "," + St("sel", "u") + "," + St("sel", "d") + "]}",
+        "{\"resolve\":{\"strat\":\"with-ref\",\"test\":[\"Sandstorm Visage\",null]},\"stats\":[" + St("ref", "sv") + "," + St("ref", "any") + "]}",
+        "{\"resolve\":{\"strat\":\"filter\",\"test\":[\"Jewel\",null]},\"stats\":[" + St("fj", "j") + "," + St("fo", "o") + "]}",
+        "{\"resolve\":{\"strat\":\"trivial-merge\"},\"stats\":[" + St("mg", "a") + "," + St("mg", "b") + "]}"
+    }) + "\n");
+    var small = StatDatabase.Load(dir);
+    string Id(string text, ItemContext? c) => string.Join(",", small.Find(Line(text), c)?.IdsFor(ModKind.Explicit) ?? new List<string>());
+    Check(Id("sel", new ItemContext("Bow", "Rare", null)) == "explicit.w", "select: category group matches first");
+    Check(Id("sel", new ItemContext("Ring", "Unique", null)) == "explicit.u", "select: rarity is the second choice");
+    Check(Id("sel", new ItemContext("Ring", "Rare", null)) == "explicit.d", "select: any-item stat is the last choice");
+    Check(Id("ref", new ItemContext("Helmet", "Unique", "Sandstorm Visage")) == "explicit.sv" && Id("ref", new ItemContext("Helmet", "Rare", "Iron Hat")) == "explicit.any", "with-ref: the item name picks the stat");
+    Check(Id("fj", new ItemContext("Jewel", "Rare", null)) == "explicit.j" && Id("fo", new ItemContext("Jewel", "Rare", null)) is "" && Id("fo", new ItemContext("Ring", "Rare", null)) == "explicit.o", "filter: only the members for this item are used");
+    Check(Id("mg", null) == "explicit.a,explicit.b", "trivial-merge: the ids are combined");
+    Check(small.UnsupportedGroups == 0 && small.SkippedRows == 0, "all four choice strategies load");
+    Directory.Delete(dir, true);
+}
+
 // ---------- 3. Hate Pelt (rare body armour, advanced copy) ----------
 {
     var it = Load("Hate Pelt");
@@ -69,7 +106,8 @@ ParsedItem Load(string needle)
     var body = TradeQuery.Build(it, rows, new TradeOptions());
     var json = body.ToJsonString();
     Check(json.Contains("\"type\":\"Soldier Cuirass\""), "type in query");
-    Check(json.Contains("\"type\":\"count\""), "local/global stats become count groups");
+    // In the 1.0 data an armour line such as "% increased Armour" resolves to the one local stat (see the resolver checks in [3b]).
+    Check(json.Contains("\"explicit.stat_1062208444\""), "armour lines use the local armour stat");
     Check(json.Contains("\"price\":\"asc\""), "sort by price");
     Console.WriteLine("[4] Hate Pelt query: " + (json.Length > 600 ? json[..600] + "…" : json));
 }
@@ -629,16 +667,16 @@ var tcq = new TradeClient("") { League = "Test League" };
 
     SafeDownloader FakeTradeSite(string stats, string items) => new(new HttpClient(new FakeHandler(r => r.RequestUri!.AbsolutePath.EndsWith("stats.ndjson") ? Body(stats) : r.RequestUri.AbsolutePath.EndsWith("items.ndjson") ? Body(items) : new HttpResponseMessage(System.Net.HttpStatusCode.NotFound))));
     var o1 = await TradeDataUpdater.UpdateAsync(FakeTradeSite(Raw("stats.ndjson"), itemsText), default);
-    Check(o1.Kind == UpdateKind.Updated && File.Exists(Path.Combine(StatDatabase.UpdatedDir, "stats.ndjson")) && File.Exists(Path.Combine(StatDatabase.UpdatedDir, "LICENSE-ExiledExchange2.txt")), "new trade data that passes the checks is installed, with its licence notice");
+    Check(o1.Kind == UpdateKind.Updated && File.Exists(Path.Combine(StatDatabase.UpdatedDir, "stats.ndjson")) && File.Exists(Path.Combine(StatDatabase.UpdatedDir, "LICENSE-ExiledExchange2.txt")), "new trade data that passes the checks is installed, with its licence notice: " + o1.Message);
     Check(StatDatabase.Load().Count == StatDatabase.Load(bundled).Count, "the app loads the updated data");
     var o2 = await TradeDataUpdater.UpdateAsync(FakeTradeSite(Raw("stats.ndjson"), itemsText), default);
     Check(o2.Kind == UpdateKind.Unchanged, "data already checked is not processed again");
 
     // the real shape of the newest upstream data: a group whose rule picks a stat by item type
-    var selectGroup = "{\"resolve\":{\"strat\":\"only-type\",\"test\":[{\"rune\":\"Body Armour\"},null]},\"stats\":[{\"ref\":\"# to Spirit\",\"better\":1,\"matchers\":[{\"string\":\"# to Spirit\"}],\"trade\":{\"ids\":{\"explicit\":[\"explicit.stat_1\"]}},\"id\":\"a\"},{\"ref\":\"# to Spirit\",\"better\":1,\"matchers\":[{\"string\":\"# to Spirit\"}],\"trade\":{\"ids\":{\"explicit\":[\"explicit.stat_2\"]}},\"id\":\"b\"}]}";
+    var selectGroup = "{\"resolve\":{\"strat\":\"percent-merge\",\"test\":[{\"rune\":\"Body Armour\"},null]},\"stats\":[{\"ref\":\"# to Spirit\",\"better\":1,\"matchers\":[{\"string\":\"# to Spirit\"}],\"trade\":{\"ids\":{\"explicit\":[\"explicit.stat_1\"]}},\"id\":\"a\"},{\"ref\":\"# to Spirit\",\"better\":1,\"matchers\":[{\"string\":\"# to Spirit\"}],\"trade\":{\"ids\":{\"explicit\":[\"explicit.stat_2\"]}},\"id\":\"b\"}]}";
     Directory.Delete(StatDatabase.UpdatedDir, true); File.Delete(Path.Combine(root, "trade-data-state.json"));
     var o3 = await TradeDataUpdater.UpdateAsync(FakeTradeSite(Raw("stats.ndjson") + "\n" + selectGroup + "\n", itemsText), default);
-    Check(o3.Kind == UpdateKind.Rejected && o3.Message.Contains("only-type") && !Directory.Exists(StatDatabase.UpdatedDir), "data with a selection rule the app does not understand is refused and nothing is installed");
+    Check(o3.Kind == UpdateKind.Rejected && o3.Message.Contains("percent-merge") && !Directory.Exists(StatDatabase.UpdatedDir), "data with a selection rule the app does not understand is refused and nothing is installed");
     var dbSel = StatDatabase.Load(bundled); 
     var trimmed = string.Join("\n", Raw("stats.ndjson").Split('\n').Take(500));
     File.Delete(Path.Combine(root, "trade-data-state.json"));
@@ -651,7 +689,7 @@ var tcq = new TradeClient("") { League = "Test League" };
     Check(o6.Kind == UpdateKind.Failed, "a failing server is reported, not thrown");
 
     // the gate on the real, wrapped upstream layout (merge groups are understood, the others are not)
-    var mergeGroup = selectGroup.Replace("only-type", "trivial-merge");
+    var mergeGroup = selectGroup.Replace("percent-merge", "trivial-merge");
     var dir = Path.Combine(root, "merge"); Directory.CreateDirectory(dir); File.WriteAllText(Path.Combine(dir, "stats.ndjson"), mergeGroup + "\n{\"ref\":\"# to Spirit\",\"matchers\":[{\"string\":\"# to Strength\"}],\"trade\":{\"ids\":{\"explicit\":[\"explicit.stat_3\"]}}}\n{ not json\n{\"x\":1}\n");
     var merged = StatDatabase.Load(dir);
     Check(merged.UnsupportedGroups == 0 && merged.HasText("# to Spirit") && merged.IdSignature("# to Spirit") == "explicit.stat_1;explicit.stat_2" && merged.SkippedRows >= 2, "merge groups combine their ids; unreadable lines are skipped, not fatal");

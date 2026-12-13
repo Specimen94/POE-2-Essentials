@@ -27,8 +27,8 @@ for mid, v in mods.items():
         e['min'] = lo if e['min'] is None else min(e['min'], lo)
         e['max'] = hi if e['max'] is None else max(e['max'], hi)
 # ---- Items (per item class) and Vendor -------------------------------------------------------------
-EQUIP = ['Body Armour','Helmet','Gloves','Boots','Shield','Buckler','Focus','Ring','Amulet','Belt','Quiver',
-         'One Hand Sword','Two Hand Sword','One Hand Axe','Two Hand Axe','One Hand Mace','Two Hand Mace','Spear','Dagger',
+EQUIP = ['Body Armour','Helmet','Gloves','Boots','CrestShield','TowerShield','Targe','Buckler','Focus','Ring','Amulet','Belt','Quiver',
+         'One Hand Sword','Two Hand Sword','One Hand Axe','Two Hand Axe','One Hand Mace','Two Hand Mace','Spear','Dagger','Claw',
          'Warstaff','Flail','Wand','Staff','Sceptre','Bow','Crossbow','Talisman']
 VENDOR = re.compile(r'resistance|movement speed|maximum life|maximum mana|strength|dexterity|intelligence|all attributes|spirit|'
                     r'level of|rarity of items|attack speed|cast speed|damage', re.I)
@@ -68,7 +68,7 @@ for mid, v in mods.items():
     if v['domain'] == 'tablet' and re.fullmatch(r'TowerAdd.*ToMapsImplicit', mid) and v.get('text'):
         merge(cats['TabletType'], mid, v)
 all_bases = sorted({n for c in EQUIP for n in base_names[c]})
-db = {'source': 'RePoE (MIT) https://github.com/repoe-fork/poe2; game text (c) Grinding Gear Games', 'version': version, 'generator': 2,
+db = {'source': 'RePoE (MIT) https://github.com/repoe-fork/poe2; game text (c) Grinding Gear Games', 'version': version, 'generator': 3,
       'bases': all_bases, 'categories': {k: list(d.values()) for k, d in cats.items()}}
 json.dump(db, open(out,'w'), indent=1, ensure_ascii=False)
 print({k: len(v) for k, v in db['categories'].items()}, len(all_bases))

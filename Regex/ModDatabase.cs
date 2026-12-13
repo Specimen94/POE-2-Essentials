@@ -20,7 +20,7 @@ public sealed class ModDatabase
     /// <summary>Which revision of the conversion logic produced this file. Raised whenever the logic changes what ends up in the lists
     /// (revision 2: the Vendor list now includes Attack Speed and "all Attributes"), so an older downloaded copy never hides a better bundled one.</summary>
     [JsonPropertyName("generator")] public int Generator { get; set; }
-    public const int CurrentGenerator = 2;
+    public const int CurrentGenerator = 3;
     [JsonPropertyName("bases")] public List<string> Bases { get; set; } = new();
     [JsonPropertyName("categories")] public Dictionary<string, List<ModDto>> Categories { get; set; } = new();
 
@@ -58,6 +58,9 @@ public sealed class ModDatabase
         Directory.CreateDirectory(Path.GetDirectoryName(CachePath)!);
         File.WriteAllText(CachePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = false }));
     }
+
+    /// <summary>Readable name for an item class id from the data ("CrestShield" becomes "Crest Shield").</summary>
+    public static string ClassLabel(string id) => System.Text.RegularExpressions.Regex.Replace(id, "(?<=[a-z])(?=[A-Z])", " ");
 
     public IEnumerable<string> ItemClasses => Categories.Keys.Where(k => k.StartsWith("Item:")).Select(k => k[5..]);
 

@@ -3,9 +3,14 @@
 A Windows desktop app that puts the usual Path of Exile 2 tools in one window. Tools are hosted unmodified
 (no forks, no VM). This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 
-**Status:** version 0.2.0, ready to build and test on a clean PC. The non-UI logic has automated tests (see Tests). The WPF user
+**Status:** version 0.3.0, ready to build and test on a clean PC. The non-UI logic has automated tests (see Tests). The WPF user
 interface compiles but is only checked by hand, and several behaviours are not yet verified against the live services or the game
 (see "Unverified").
+
+## Game version 1.0 (app 0.3.0)
+- **Modifier data** is regenerated from RePoE 1.0.0.3.3. Shields are now three item classes (Crest Shield, Tower Shield, Targe) next to Buckler, and Claw is new, on the Vendor and Items pages. The "+# to Level of all Skills (any type)" entry now covers prefixes and suffixes, because spell skill levels are prefixes on weapons in 1.0.
+- **Price-check stat data** is the Exiled Exchange 2 data of 13 Dec 2026. The app now understands its `select`, `filter`, `only-type` and `with-ref` groups (where the item's category, rarity or name decides which trade stat a line means), so the in-app trade-data update is no longer refused for those. `percent-merge` and `flag-merge` groups are still refused (upstream has none today).
+- **Not checked against the live game or live sites:** poe.ninja categories and leagues for 1.0, the parser's handling of 1.0 item wording, and the stat categories for the new shield classes (the data's "Shield" tests only match the old class; the new ones follow the data's default stat).
 
 ## Tabs
 | Tab | What it is |
@@ -218,7 +223,7 @@ hotkey parsing, PoB keyword colours, sign-in rules, app paths, settings) is cove
 
 Set `REPOE_DIR` to the `data` folder of a clone of github.com/repoe-fork/poe2 to also run the importer comparison (otherwise it is skipped and says so).
 Fixtures in `tests/fixtures` come from Exiled Exchange 2's tests (MIT) plus one hand-written currency sample.
-Last run (Linux, .NET SDK 10.0.115): 354 of 354 checks passed. An earlier handoff note says 107; the runner has changed since, and I did not trace the difference. The WPF files are not covered by tests.
+Last run (Linux, .NET SDK 10.0.116, with the RePoE 1.0.0.3.3 files for the importer check): 367 of 367 checks passed. The WPF files are not covered by tests.
 
 ## Known data fix
 The Vendor list previously left out "#% increased Attack Speed" and "+# to all Attributes" because the filter looked at the raw game text (`[Attack|Attack] Speed`) instead of the cleaned text.

@@ -1,8 +1,8 @@
-; Inno Setup 6 script for PoE 2 Essentials.  Build with:  ISCC.exe /DMyAppVersion=0.2.0 installer\PoE2Essentials.iss
+; Inno Setup 6 script for PoE 2 Essentials.  Build with:  ISCC.exe /DMyAppVersion=0.3.0 installer\PoE2Essentials.iss
 ; Expects the published app in ..\publish (see build\publish.ps1). The output name PoE2Essentials-Setup-<version>.exe is what the app's own
 ; update check looks for in a GitHub release (see Services/AppInfo.cs, InstallerPattern).
 #ifndef MyAppVersion
-  #define MyAppVersion "0.2.0"
+  #define MyAppVersion "0.3.0"
 #endif
 #define MyAppName "PoE 2 Essentials"
 #define MyExe "PoE2Essentials.exe"

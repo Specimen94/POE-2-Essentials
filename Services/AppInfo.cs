@@ -8,7 +8,7 @@ public static class AppInfo
     /// <summary>The installer file name pattern the in-app updater looks for in a release of this app (see installer/PoE2Essentials.iss).</summary>
     public const string InstallerPattern = @"^PoE2Essentials-Setup.*\.exe$";
 
-    /// <summary>The version from the project file, for example "0.2.0".</summary>
+    /// <summary>The version from the project file, for example "0.3.0".</summary>
     public static string Version
     {
         get

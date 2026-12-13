@@ -1,7 +1,7 @@
 {
  "source": "RePoE (MIT) https://github.com/repoe-fork/poe2; game text (c) Grinding Gear Games",
- "version": "0.5.5.10",
- "generator": 2,
+ "version": "1.0.0.3.3",
+ "generator": 3,
  "bases": [
   "Aberrant Sledge",
   "Absent Amulet",
@@ -13,10 +13,12 @@
   "Adherent Cuffs",
   "Adherent Leggings",
   "Adherent's Raiment",
+  "Adorned Coat",
   "Adorned Gloves",
   "Adorned Wraps",
   "Aegis Buckler",
   "Aegis Quarterstaff",
+  "Aeonic Quarterstaff",
   "Aged Cuffs",
   "Aged Tower Shield",
   "Akoyan Club",
@@ -28,12 +30,12 @@
   "Amethyst Ring",
   "Ancestor Tower Shield",
   "Ancestral Mail",
+  "Ancestral Sword",
   "Ancestral Tiara",
   "Anchorite Garb",
   "Ancient Buckler",
   "Ancient Cuffs",
   "Ancient Gauntlets",
-  "Ancient Greatblade",
   "Ancient Leggings",
   "Ancient Mail",
   "Ancient Mitts",
@@ -42,14 +44,14 @@
   "Antler Focus",
   "Anvil Maul",
   "Apostle Leggings",
-  "Arcane Dirk",
   "Arcane Raiment",
-  "Arced Longsword",
+  "Arced Blade",
+  "Arced Claw",
   "Arched Greataxe",
   "Archon Crown",
   "Arcing Quarterstaff",
-  "Armoured Cap",
-  "Armoured Vest",
+  "Arming Longsword",
+  "Armoured Claw",
   "Aromatic Sceptre",
   "Array Buckler",
   "Arrayed Focus",
@@ -67,6 +69,7 @@
   "Avian Targe",
   "Avian Tiara",
   "Azure Amulet",
+  "Balanced Longsword",
   "Bandage Wraps",
   "Bandit Hatchet",
   "Bandit Mace",
@@ -80,12 +83,14 @@
   "Baroque Targe",
   "Barricade Tower Shield",
   "Barrier Quarterstaff",
+  "Bastard Sword",
   "Bastion Sabatons",
   "Battle Axe",
   "Battle Pick",
   "Beaded Circlet",
   "Bearded Axe",
   "Bearskin Mantle",
+  "Belted Coat",
   "Biostatic Ring",
   "Blackfire Crossbow",
   "Blacksmith Maul",
@@ -95,10 +100,10 @@
   "Blacksteel Tower Shield",
   "Bladed Quarterstaff",
   "Bladed Shoes",
+  "Bladed Spear",
   "Bladeguard Buckler",
   "Blazon Crest Shield",
   "Bleak Crossbow",
-  "Blessed Claymore",
   "Bloodletting Dagger",
   "Bloodstone Amulet",
   "Blunt Quiver",
@@ -122,7 +127,6 @@
   "Brigand Mace",
   "Brigand Mask",
   "Brimmed Helm",
-  "Broad Greatsword",
   "Broad Spear",
   "Broadhead Quiver",
   "Broadsword",
@@ -151,16 +155,21 @@
   "Champion Cuirass",
   "Champion Helm",
   "Changeling Talisman",
+  "Charged Dirk",
   "Charmed Shoes",
   "Charred Shortsword",
+  "Chieftain Bow",
   "Chieftain Cuirass",
+  "Chieftain Sword",
   "Chiming Staff",
   "Chiseled Targe",
+  "Chronal Sceptre",
   "Cinched Boots",
   "Cinderbark Talisman",
   "Cinquedea",
   "Clandestine Jacket",
   "Clasped Sceptre",
+  "Claymore",
   "Cleric Vestments",
   "Cloaked Mail",
   "Closed Helm",
@@ -173,6 +182,7 @@
   "Condemned Talisman",
   "Conjurer Mantle",
   "Conqueror Plate",
+  "Conscripted Instrument",
   "Construct Crossbow",
   "Construct Hammer",
   "Corona Amulet",
@@ -185,9 +195,11 @@
   "Coursing Spear",
   "Covered Sabatons",
   "Covert Hood",
+  "Covetous Blade",
   "Cowled Helm",
   "Crackling Quarterstaff",
   "Crescent Axe",
+  "Crescent Dagger",
   "Crescent Quarterstaff",
   "Crescent Targe",
   "Crimson Amulet",
@@ -197,6 +209,7 @@
   "Crown Mace",
   "Crucible Tower Shield",
   "Crude Bow",
+  "Crude Claw",
   "Cruel Talisman",
   "Crumbling Maul",
   "Cryptic Crown",
@@ -210,6 +223,7 @@
   "Cultist Greathammer",
   "Cultist Tower Shield",
   "Cumbrous Crossbow",
+  "Cursed Blade",
   "Cursespeaker's Robe",
   "Cutlass",
   "Daggerfoot Shoes",
@@ -230,10 +244,10 @@
   "Desert Cap",
   "Desert Circlet",
   "Desolate Crossbow",
+  "Destroyer Mitts",
   "Detailed Mitts",
   "Devotional Sceptre",
   "Devouring Sceptre",
-  "Devout Garb",
   "Disintegrating Maul",
   "Distorted Amulet",
   "Divine Crown",
@@ -244,10 +258,12 @@
   "Dragonscale Boots",
   "Drakeskin Boots",
   "Dread Hatchet",
+  "Dread Longsword",
   "Dreaming Quarterstaff",
   "Druidic Circlet",
   "Druidic Crown",
   "Druidic Focus",
+  "Druidic Staff",
   "Dualstring Bow",
   "Dueling Wand",
   "Dull Hatchet",
@@ -256,10 +272,10 @@
   "Dusk Ring",
   "Dyad Crossbow",
   "Edged Buckler",
+  "Edged Claw",
   "Effigial Tower Shield",
   "Elaborate Sandals",
   "Elegant Crossbow",
-  "Elegant Focus",
   "Elegant Glaive",
   "Elegant Greathelm",
   "Elegant Greaves",
@@ -292,6 +308,7 @@
   "Explorer Armour",
   "Exquisite Vest",
   "Extended Cleaver",
+  "Extravagant Crossbow",
   "Face Mask",
   "Faithful Leggings",
   "Falchion",
@@ -307,6 +324,7 @@
   "Feathered Sandals",
   "Feathered Targe",
   "Feathered Tiara",
+  "Featherweight Boots",
   "Felled Greatclub",
   "Felt Cap",
   "Fierce Greathelm",
@@ -315,17 +333,19 @@
   "Fire Quiver",
   "Firm Bracers",
   "Fists of Stone",
-  "Flanged Greatblade",
+  "Flamberge",
   "Flanged Mace",
   "Flared Boots",
   "Flared Mace",
   "Flax Sandals",
   "Flexed Crossbow",
   "Flexile Sabatons",
+  "Flourished Longsword",
   "Flowing Raiment",
   "Flying Spear",
   "Forest Crown",
   "Forge Maul",
+  "Forked Claw",
   "Forked Spear",
   "Forking Belt",
   "Fortified Hammer",
@@ -378,11 +398,11 @@
   "Goldworked Tower Shield",
   "Goliath Greathelm",
   "Gothic Quarterstaff",
+  "Gothic Sword",
   "Graceful Quarterstaff",
   "Grand Bracers",
   "Grand Cuisses",
   "Grand Manchettes",
-  "Grand Mitts",
   "Grand Regalia",
   "Grand Spear",
   "Grand Targe",
@@ -392,6 +412,7 @@
   "Great Flail",
   "Greatbow",
   "Greatmace",
+  "Greatsword",
   "Grim Gloves",
   "Grinning Mask",
   "Guarded Flail",
@@ -425,13 +446,18 @@
   "Hermit Garb",
   "Heroic Armour",
   "Hewn Mask",
+  "Hexed Blade",
   "Hexer's Robe",
   "Holy Flail",
+  "Holy Longsword",
   "Homeguard Greathelm",
+  "Honed Dagger",
   "Hooded Mask",
   "Hook Axe",
+  "Hooked Claw",
   "Horned Crown",
   "Howling Talisman",
+  "Hungering Longsword",
   "Hunter Hood",
   "Hunting Bracers",
   "Hunting Coat",
@@ -441,15 +467,17 @@
   "Icicle Staff",
   "Imperial Greathelm",
   "Imperial Robe",
+  "Imperial Sword",
+  "Infernal Crossbow",
   "Inquisitor Crown",
   "Intricate Crest Shield",
+  "Intricate Crossbow",
   "Intricate Gloves",
   "Invoking Belt",
   "Iron Buckler",
   "Iron Crown",
   "Iron Cuirass",
   "Iron Flail",
-  "Iron Greatsword",
   "Iron Greaves",
   "Iron Ring",
   "Ironclad Vestments",
@@ -473,13 +501,14 @@
   "Jungle Tiara",
   "Kalguuran Cuffs",
   "Kalguuran Forgehammer",
+  "Kalguuran Shortsword",
   "Kamasan Tiara",
-  "Keen Greatsword",
   "Keth Raiment",
+  "Khanda",
   "Kinetic Ring",
   "Knight Armour",
   "Knightly Mitts",
-  "Kris Knife",
+  "Kopis",
   "Lace Hood",
   "Laced Boots",
   "Laced Sandals",
@@ -502,8 +531,10 @@
   "Linen Belt",
   "Linen Wraps",
   "Lionheart Greaves",
+  "Lithe Blade",
   "Lizardscale Boots",
   "Lizardscale Coat",
+  "Loaded Belt",
   "Long Belt",
   "Long Quarterstaff",
   "Lumbering Talisman",
@@ -513,14 +544,14 @@
   "Lupine Sceptre",
   "Luxurious Robe",
   "Luxurious Slippers",
-  "Magus Focus",
+  "Machete",
   "Magus Tiara",
   "Mail Belt",
   "Mail Breaker",
-  "Mail Coat",
   "Mail Sabatons",
   "Mail Vestments",
   "Mailed Crown",
+  "Maji Platemail",
   "Maji Talisman",
   "Makeshift Crossbow",
   "Mammoth Targe",
@@ -538,14 +569,18 @@
   "Mercenary Targe",
   "Messer",
   "Metalworked Tower Shield",
+  "Midnight Dirk",
   "Militant Bow",
   "Mnemonic Ring",
   "Molten Hammer",
+  "Molten Shortsword",
   "Monastic Garb",
+  "Montante",
   "Monument Greataxe",
   "Monument Greaves",
   "Moon Dagger",
   "Morning Star",
+  "Mortuary Sword",
   "Mosaic Targe",
   "Moulded Mitts",
   "Mystic Raiment",
@@ -560,7 +595,6 @@
   "Oak Mask",
   "Obliterator Bow",
   "Obsidian Dagger",
-  "Obsidian Greatsword",
   "Occultist Mantle",
   "Ochre Sceptre",
   "Offering Wand",
@@ -570,15 +604,19 @@
   "Ominous Gloves",
   "Oneiric Ring",
   "Opulent Gloves",
+  "Oracular Focus",
   "Orichalcum Spear",
   "Ornate Belt",
   "Ornate Buckler",
   "Ornate Cuffs",
   "Ornate Gauntlets",
   "Ornate Greaves",
+  "Ornate Knife",
+  "Ornate Longsword",
   "Ornate Mitts",
   "Ornate Plate",
   "Ornate Ringmail",
+  "Overclad Armour",
   "Padded Leggings",
   "Painted Buckler",
   "Painted Crest Shield",
@@ -603,18 +641,23 @@
   "Perching Staff",
   "Permafrost Staff",
   "Phalanx Tower Shield",
+  "Phantom Kris",
+  "Pict Claw",
+  "Piercing Claw",
   "Piercing Crossbow",
   "Pilgrim Vestments",
   "Pious Leggings",
-  "Pious Sceptre",
+  "Pious Quarterstaff",
   "Plate Belt",
   "Plate Gauntlets",
+  "Plate Piercer",
   "Plated Buckler",
+  "Plated Claw",
   "Plated Greaves",
   "Plated Mace",
   "Plated Mitts",
-  "Plated Raiment",
   "Plated Vestments",
+  "Plumed Cap",
   "Plumed Focus",
   "Pointed Maul",
   "Polished Bracers",
@@ -624,6 +667,7 @@
   "Primal Markings",
   "Primal Talisman",
   "Primed Quiver",
+  "Primordial Blade",
   "Primordial Wand",
   "Prismatic Ring",
   "Profane Cleaver",
@@ -634,6 +678,7 @@
   "Quickslip Shoes",
   "Quilted Vest",
   "Rabid Talisman",
+  "Radiant Focus",
   "Raider Plate",
   "Rambler Jacket",
   "Rampart Tower Shield",
@@ -642,9 +687,11 @@
   "Rawhide Belt",
   "Rawhide Boots",
   "Razor Quarterstaff",
+  "Razorglass Claw",
   "Reaching Quarterstaff",
   "Reaping Staff",
   "Reaver Glaive",
+  "Reckoner Jacket",
   "Recurve Bow",
   "Reefsteel Greaves",
   "Refined Bracers",
@@ -664,7 +711,9 @@
   "Ring Mail",
   "Ringed Buckler",
   "Ringmail Gauntlets",
-  "Rippled Greatsword",
+  "Rippled Longsword",
+  "Ritual Dagger",
+  "Ritual Sword",
   "River Raiment",
   "Riveted Mitts",
   "Roaring Staff",
@@ -673,6 +722,7 @@
   "Rogue Armour",
   "Rope Cuffs",
   "Rotted Hood",
+  "Rotwood Oar",
   "Rough Greaves",
   "Royal Tower Shield",
   "Ruby Ring",
@@ -683,6 +733,7 @@
   "Runeforged Abyssal Cuirass",
   "Runeforged Adherent Cuffs",
   "Runeforged Adherent's Raiment",
+  "Runeforged Adorned Coat",
   "Runeforged Adorned Gloves",
   "Runeforged Adorned Wraps",
   "Runeforged Aegis Buckler",
@@ -698,9 +749,8 @@
   "Runeforged Antler Focus",
   "Runeforged Apostle Leggings",
   "Runeforged Arcane Raiment",
+  "Runeforged Arced Blade",
   "Runeforged Archon Crown",
-  "Runeforged Armoured Cap",
-  "Runeforged Armoured Vest",
   "Runeforged Array Buckler",
   "Runeforged Arrayed Focus",
   "Runeforged Ascetic Garb",
@@ -715,8 +765,10 @@
   "Runeforged Baroque Gloves",
   "Runeforged Baroque Targe",
   "Runeforged Barricade Tower Shield",
+  "Runeforged Bastard Sword",
   "Runeforged Bastion Sabatons",
   "Runeforged Beaded Circlet",
+  "Runeforged Belted Coat",
   "Runeforged Blacksteel Crest Shield",
   "Runeforged Blacksteel Gauntlets",
   "Runeforged Blacksteel Sabatons",
@@ -796,8 +848,8 @@
   "Runeforged Dekharan Crest Shield",
   "Runeforged Desert Buckler",
   "Runeforged Desert Cap",
+  "Runeforged Destroyer Mitts",
   "Runeforged Detailed Mitts",
-  "Runeforged Devout Garb",
   "Runeforged Divine Crown",
   "Runeforged Doubled Gauntlets",
   "Runeforged Dragonscale Boots",
@@ -879,7 +931,6 @@
   "Runeforged Grand Bracers",
   "Runeforged Grand Cuisses",
   "Runeforged Grand Manchettes",
-  "Runeforged Grand Mitts",
   "Runeforged Grand Regalia",
   "Runeforged Grand Targe",
   "Runeforged Grand Visage",
@@ -956,7 +1007,6 @@
   "Runeforged Luxurious Slippers",
   "Runeforged Magus Focus",
   "Runeforged Magus Tiara",
-  "Runeforged Mail Coat",
   "Runeforged Mail Sabatons",
   "Runeforged Mail Vestments",
   "Runeforged Makeshift Crossbow",
@@ -989,6 +1039,7 @@
   "Runeforged Ornate Greaves",
   "Runeforged Ornate Mitts",
   "Runeforged Ornate Plate",
+  "Runeforged Overclad Armour",
   "Runeforged Padded Leggings",
   "Runeforged Painted Tower Shield",
   "Runeforged Paragon Greathelm",
@@ -1004,8 +1055,8 @@
   "Runeforged Pious Leggings",
   "Runeforged Plate Gauntlets",
   "Runeforged Plated Buckler",
-  "Runeforged Plated Raiment",
   "Runeforged Plated Vestments",
+  "Runeforged Plumed Cap",
   "Runeforged Plumed Focus",
   "Runeforged Pointed Maul",
   "Runeforged Polished Bracers",
@@ -1018,6 +1069,7 @@
   "Runeforged Rambler Jacket",
   "Runeforged Rampart Tower Shield",
   "Runeforged Rawhide Boots",
+  "Runeforged Reckoner Jacket",
   "Runeforged Recurve Bow",
   "Runeforged Reefsteel Greaves",
   "Runeforged Refined Bracers",
@@ -1046,6 +1098,7 @@
   "Runeforged Sandsworn Tiara",
   "Runeforged Scale Mail",
   "Runeforged Scalper's Jacket",
+  "Runeforged Scholar's Raiment",
   "Runeforged Scoundrel Jacket",
   "Runeforged Scout's Vest",
   "Runeforged Seastorm Mantle",
@@ -1073,7 +1126,6 @@
   "Runeforged Silk Slippers",
   "Runeforged Sirenscale Gloves",
   "Runeforged Skycrown Tiara",
-  "Runeforged Slayer Armour",
   "Runeforged Sleek Jacket",
   "Runeforged Slim Mace",
   "Runeforged Slipstrike Vest",
@@ -1100,7 +1152,6 @@
   "Runeforged Steelmail Gauntlets",
   "Runeforged Steelpoint Quarterstaff",
   "Runeforged Steelpoint Shoes",
-  "Runeforged Steeltoe Boots",
   "Runeforged Stitched Gloves",
   "Runeforged Stocky Mitts",
   "Runeforged Stoic Crest Shield",
@@ -1132,7 +1183,6 @@
   "Runeforged Tideseer Mantle",
   "Runeforged Titan Mitts",
   "Runeforged Tonal Focus",
-  "Runeforged Torment Jacket",
   "Runeforged Torn Gloves",
   "Runeforged Totemic Greaves",
   "Runeforged Tournament Mail",
@@ -1144,6 +1194,7 @@
   "Runeforged Twig Circlet",
   "Runeforged Twig Focus",
   "Runeforged Twilight Tiara",
+  "Runeforged Umbral Garb",
   "Runeforged Utility Wraps",
   "Runeforged Utzaal Cuirass",
   "Runeforged Vaal Crest Shield",
@@ -1197,6 +1248,7 @@
   "Runeforged Zealot Gauntlets",
   "Runeforged Zenith Vestments",
   "Runemastered Aberrant Sledge",
+  "Runemastered Adorned Coat",
   "Runemastered Aged Cuffs",
   "Runemastered Altar Robe",
   "Runemastered Ancestral Mail",
@@ -1205,8 +1257,7 @@
   "Runemastered Ancient Mail",
   "Runemastered Ancient Visor",
   "Runemastered Antler Focus",
-  "Runemastered Armoured Cap",
-  "Runemastered Armoured Vest",
+  "Runemastered Arcane Raiment",
   "Runemastered Array Buckler",
   "Runemastered Assassin Garb",
   "Runemastered Barricade Tower Shield",
@@ -1219,6 +1270,7 @@
   "Runemastered Braced Tower Shield",
   "Runemastered Brimmed Helm",
   "Runemastered Bronze Greaves",
+  "Runemastered Buckled Wraps",
   "Runemastered Burnished Gauntlets",
   "Runemastered Chain Mail",
   "Runemastered Chain Tiara",
@@ -1245,7 +1297,6 @@
   "Runemastered Embossed Boots",
   "Runemastered Embroidered Gloves",
   "Runemastered Engraved Focus",
-  "Runemastered Enlightened Robe",
   "Runemastered Explorer Armour",
   "Runemastered Exquisite Vest",
   "Runemastered Face Mask",
@@ -1299,6 +1350,7 @@
   "Runemastered Jingling Crest Shield",
   "Runemastered Keth Raiment",
   "Runemastered Knight Armour",
+  "Runemastered Lace Hood",
   "Runemastered Laced Boots",
   "Runemastered Lattice Sandals",
   "Runemastered Layered Gauntlets",
@@ -1326,7 +1378,7 @@
   "Runemastered Pilgrim Vestments",
   "Runemastered Plate Gauntlets",
   "Runemastered Plated Buckler",
-  "Runemastered Plated Raiment",
+  "Runemastered Plumed Cap",
   "Runemastered Plumed Focus",
   "Runemastered Primal Markings",
   "Runemastered Quilted Vest",
@@ -1347,6 +1399,7 @@
   "Runemastered Sacrificial Regalia",
   "Runemastered Scale Mail",
   "Runemastered Scalper's Jacket",
+  "Runemastered Scholar's Raiment",
   "Runemastered Scout's Vest",
   "Runemastered Sectioned Bracers",
   "Runemastered Secured Leggings",
@@ -1370,12 +1423,12 @@
   "Runemastered Splintered Tower Shield",
   "Runemastered Stacked Sabatons",
   "Runemastered Steel Plate",
-  "Runemastered Steeltoe Boots",
   "Runemastered Stitched Gloves",
   "Runemastered Stocky Mitts",
   "Runemastered Stone Greaves",
   "Runemastered Straw Sandals",
   "Runemastered Strider Vest",
+  "Runemastered Studded Boots",
   "Runemastered Studded Greatclub",
   "Runemastered Studded Vest",
   "Runemastered Suede Bracers",
@@ -1388,6 +1441,7 @@
   "Runemastered Titan Mitts",
   "Runemastered Tonal Focus",
   "Runemastered Torment Club",
+  "Runemastered Torment Jacket",
   "Runemastered Torn Gloves",
   "Runemastered Tribal Mask",
   "Runemastered Trimmed Greaves",
@@ -1398,6 +1452,7 @@
   "Runemastered Vaal Cuirass",
   "Runemastered Vaal Tower Shield",
   "Runemastered Vagabond Armour",
+  "Runemastered Vampiric Longsword",
   "Runemastered Veiled Mask",
   "Runemastered Velour Shoes",
   "Runemastered Velvet Cap",
@@ -1424,6 +1479,7 @@
   "Runner Vest",
   "Rusted Cuirass",
   "Rusted Greathelm",
+  "Sabre",
   "Sacral Quiver",
   "Sacramental Robe",
   "Sacred Focus",
@@ -1433,18 +1489,23 @@
   "Sacrificial Regalia",
   "Saintly Crown",
   "Sanctified Staff",
+  "Sanctuary Sword",
   "Sandsworn Cuirass",
   "Sandsworn Sandals",
   "Sandsworn Tiara",
   "Sapphire Ring",
   "Savage Greataxe",
+  "Saw Blade",
   "Scale Mail",
   "Scalper's Jacket",
+  "Scarlet Pendant",
+  "Scholar's Raiment",
   "Scimitar",
   "Scoundrel Armour",
   "Scoundrel Jacket",
   "Scout's Vest",
   "Seaglass Spear",
+  "Searing Wand",
   "Seastorm Mantle",
   "Sectarian Crest Shield",
   "Sectioned Bracers",
@@ -1461,6 +1522,7 @@
   "Shaded Mask",
   "Shaman Mantle",
   "Shamanistic Leggings",
+  "Sharktooth Claw",
   "Shielded Helm",
   "Shortbow",
   "Shortsword",
@@ -1483,7 +1545,7 @@
   "Skulking Mask",
   "Skullcrusher Quarterstaff",
   "Skycrown Tiara",
-  "Slayer Armour",
+  "Slaughter Blade",
   "Sleek Boots",
   "Sleek Jacket",
   "Slender Flail",
@@ -1507,6 +1569,7 @@
   "Solid Mask",
   "Sombre Gloves",
   "Sorcerous Tiara",
+  "Spectral Kris",
   "Spiked Bracers",
   "Spiked Buckler",
   "Spiked Club",
@@ -1520,7 +1583,6 @@
   "Splintered Flail",
   "Splintered Tower Shield",
   "Splitting Greataxe",
-  "Spriggan Staff",
   "Stacked Sabatons",
   "Staghorn Focus",
   "Stalking Belt",
@@ -1531,7 +1593,6 @@
   "Steelmail Gauntlets",
   "Steelpoint Quarterstaff",
   "Steelpoint Shoes",
-  "Steeltoe Boots",
   "Stellar Amulet",
   "Stitched Gloves",
   "Stocky Mitts",
@@ -1539,10 +1600,10 @@
   "Stoic Sceptre",
   "Stone Cuirass",
   "Stone Flail",
-  "Stone Greatsword",
   "Stone Greaves",
   "Stone Targe",
   "Stone Tower Shield",
+  "Storm Dagger",
   "Stout Crossbow",
   "Stratified Targe",
   "Straw Sandals",
@@ -1562,7 +1623,7 @@
   "Swift Bracers",
   "Swift Spear",
   "Swiftstalker Coat",
-  "Sword Spear",
+  "Talon Claw",
   "Tasalian Focus",
   "Tasalian Greaves",
   "Tattered Robe",
@@ -1573,6 +1634,8 @@
   "Tempered Mitts",
   "Templar Vestments",
   "Temple Maul",
+  "Temple Spear",
+  "Temporal Blade",
   "Tenebrous Amulet",
   "Tenebrous Crown",
   "Tenebrous Ring",
@@ -1586,7 +1649,6 @@
   "Tonal Focus",
   "Topaz Ring",
   "Torment Club",
-  "Torment Jacket",
   "Torn Gloves",
   "Torture Wand",
   "Totemic Greatclub",
@@ -1603,6 +1665,7 @@
   "Trimmed Greaves",
   "Twig Circlet",
   "Twig Focus",
+  "Twilight Longsword",
   "Twilight Tiara",
   "Twin Bow",
   "Twin Crossbow",
@@ -1611,7 +1674,8 @@
   "Twisted Wand",
   "Two-Point Quiver",
   "Two-Stone Ring",
-  "Ultra Greatsword",
+  "Tyrant Blade",
+  "Umbral Garb",
   "Unset Ring",
   "Utility Belt",
   "Utility Wraps",
@@ -1624,7 +1688,8 @@
   "Vaal Tower Shield",
   "Vaal Wraps",
   "Vagabond Armour",
-  "Vampiric Blade",
+  "Vampiric Longsword",
+  "Vampiric Sword",
   "Varnished Crossbow",
   "Veiled Mask",
   "Velour Shoes",
@@ -1651,6 +1716,7 @@
   "Wanderer Shoes",
   "War Spear",
   "War Wraps",
+  "Warbow",
   "Warded Helm",
   "Warden Bow",
   "Warding Quarterstaff",
@@ -1671,8 +1737,10 @@
   "Wide Belt",
   "Wildwood Talisman",
   "Wingbeat Talisman",
+  "Winged Dagger",
   "Winged Spear",
   "Withered Wand",
+  "Wolfbone Claw",
   "Wolfskin Mantle",
   "Wooden Buckler",
   "Wooden Club",
@@ -1685,63 +1753,37 @@
   "Wrapped Sandals",
   "Wrath Sceptre",
   "Wreath Focus",
-  "Wyrm Quarterstaff",
   "Wyrmscale Coat",
   "Zealot Bow",
   "Zealot Crown",
   "Zealot Gauntlets",
   "Zealot Greathammer",
   "Zenith Vestments",
+  "[DNT-UNUSED] Unused Staff",
+  "[DNT-UNUSED] Venerable Defender",
   "[DNT] Aged Axe",
-  "[DNT] Ancient Longsword",
   "[DNT] Banded Flail",
   "[DNT] Boulder Flail",
   "[DNT] Callous Hatchet",
-  "[DNT] Carved Blade",
-  "[DNT] Carved Greatsword",
-  "[DNT] Carving Knife",
   "[DNT] Catcher Axe",
   "[DNT] Clawed Greataxe",
-  "[DNT] Coveted Blade",
-  "[DNT] Cragbreaker Staff",
-  "[DNT] Crescent Dagger",
-  "[DNT] Crested Greatsword",
-  "[DNT] Crystalline Dagger",
   "[DNT] Dividing Greataxe",
-  "[DNT] Driftwood Oar",
   "[DNT] Feathersteel Halberd",
   "[DNT] Ferric Flail",
-  "[DNT] Ferric Greatsword",
-  "[DNT] Flat Blade",
   "[DNT] Grimhold Axe",
   "[DNT] Hacking Hatchet",
-  "[DNT] Hag Knife",
-  "[DNT] Halfsword",
-  "[DNT] Holy Greatblade",
-  "[DNT] Intricade Knife",
   "[DNT] Intricate Greataxe",
-  "[DNT] Jagged Greatsword",
-  "[DNT] Midnight Dagger",
-  "[DNT] Midnight Greatsword",
-  "[DNT] Molten Blade",
   "[DNT] Moonlight Axe",
   "[DNT] Notched Greataxe",
-  "[DNT] Prominent Dagger",
-  "[DNT] Reaper Sword",
-  "[DNT] Rider Blade",
   "[DNT] Righteous Flail",
   "[DNT] Ritualistic Axe",
-  "[DNT] Ritualistic Dagger",
   "[DNT] Severing Halberd",
   "[DNT] Shackled Flail",
-  "[DNT] Siphoning Sword",
   "[DNT] Slivered Flail",
   "[DNT] Towering Axe",
   "[DNT] Twofold Flail",
   "[DNT] Vagabond Axe",
-  "[DNT] Venerable Defender",
   "[DNT] Violent Greataxe",
-  "[DNT] Wide Greatsword",
   "[DNT] Winding Flail"
  ],
  "categories": {
@@ -2226,11 +2268,11 @@
    },
    {
     "id": "TowerMapAdditionalModifier",
-    "text": "Map has # additional random Modifiers",
+    "text": "Map has 1 additional random Modifier",
     "extra": [],
     "kind": "suffix",
-    "min": 1,
-    "max": 2
+    "min": null,
+    "max": null
    },
    {
     "id": "TowerMapAdditionalUniqueMonsterModifier",
@@ -2370,11 +2412,11 @@
    },
    {
     "id": "TowerExpeditionFrozenBosses",
-    "text": "Expeditions contain # Additional Bosses encased in ice in Map",
+    "text": "Expeditions contain 1 Additional Boss encased in ice in Map",
     "extra": [],
     "kind": "suffix",
-    "min": 1,
-    "max": 2
+    "min": null,
+    "max": null
    },
    {
     "id": "TowerExpeditionBuriedStrongboxes",
@@ -3170,7 +3212,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 214
+    "max": 250
    },
    {
     "id": "LocalIncreasedPhysicalDamageReductionRating",
@@ -3415,6 +3457,14 @@
     "max": null
    },
    {
+    "id": "base:Adorned Coat",
+    "text": "Adorned Coat",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Altar Robe",
     "text": "Altar Robe",
     "extra": [],
@@ -3449,14 +3499,6 @@
    {
     "id": "base:Arcane Raiment",
     "text": "Arcane Raiment",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Armoured Vest",
-    "text": "Armoured Vest",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -3505,6 +3547,14 @@
    {
     "id": "base:Bearskin Mantle",
     "text": "Bearskin Mantle",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Belted Coat",
+    "text": "Belted Coat",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -3657,14 +3707,6 @@
    {
     "id": "base:Death Mantle",
     "text": "Death Mantle",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Devout Garb",
-    "text": "Devout Garb",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -4007,16 +4049,16 @@
     "max": null
    },
    {
-    "id": "base:Mail Coat",
-    "text": "Mail Coat",
+    "id": "base:Mail Vestments",
+    "text": "Mail Vestments",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Mail Vestments",
-    "text": "Mail Vestments",
+    "id": "base:Maji Platemail",
+    "text": "Maji Platemail",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -4095,6 +4137,14 @@
     "max": null
    },
    {
+    "id": "base:Overclad Armour",
+    "text": "Overclad Armour",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Patchwork Vest",
     "text": "Patchwork Vest",
     "extra": [],
@@ -4121,14 +4171,6 @@
    {
     "id": "base:Pilgrim Vestments",
     "text": "Pilgrim Vestments",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Plated Raiment",
-    "text": "Plated Raiment",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -4169,6 +4211,14 @@
    {
     "id": "base:Rambler Jacket",
     "text": "Rambler Jacket",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Reckoner Jacket",
+    "text": "Reckoner Jacket",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -4255,6 +4305,14 @@
     "max": null
    },
    {
+    "id": "base:Runeforged Adorned Coat",
+    "text": "Runeforged Adorned Coat",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runeforged Altar Robe",
     "text": "Runeforged Altar Robe",
     "extra": [],
@@ -4287,14 +4345,6 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Armoured Vest",
-    "text": "Runeforged Armoured Vest",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Ascetic Garb",
     "text": "Runeforged Ascetic Garb",
     "extra": [],
@@ -4313,6 +4363,14 @@
    {
     "id": "base:Runeforged Austere Garb",
     "text": "Runeforged Austere Garb",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Belted Coat",
+    "text": "Runeforged Belted Coat",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -4449,14 +4507,6 @@
    {
     "id": "base:Runeforged Death Mantle",
     "text": "Runeforged Death Mantle",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Devout Garb",
-    "text": "Runeforged Devout Garb",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -4767,14 +4817,6 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Mail Coat",
-    "text": "Runeforged Mail Coat",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Mail Vestments",
     "text": "Runeforged Mail Vestments",
     "extra": [],
@@ -4839,6 +4881,14 @@
     "max": null
    },
    {
+    "id": "base:Runeforged Overclad Armour",
+    "text": "Runeforged Overclad Armour",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runeforged Pathfinder Coat",
     "text": "Runeforged Pathfinder Coat",
     "extra": [],
@@ -4857,14 +4907,6 @@
    {
     "id": "base:Runeforged Pilgrim Vestments",
     "text": "Runeforged Pilgrim Vestments",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Plated Raiment",
-    "text": "Runeforged Plated Raiment",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -4905,6 +4947,14 @@
    {
     "id": "base:Runeforged Rambler Jacket",
     "text": "Runeforged Rambler Jacket",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Reckoner Jacket",
+    "text": "Runeforged Reckoner Jacket",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -4999,6 +5049,14 @@
     "max": null
    },
    {
+    "id": "base:Runeforged Scholar's Raiment",
+    "text": "Runeforged Scholar's Raiment",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runeforged Scoundrel Jacket",
     "text": "Runeforged Scoundrel Jacket",
     "extra": [],
@@ -5057,14 +5115,6 @@
    {
     "id": "base:Runeforged Silk Robe",
     "text": "Runeforged Silk Robe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Slayer Armour",
-    "text": "Runeforged Slayer Armour",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -5167,14 +5217,6 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Torment Jacket",
-    "text": "Runeforged Torment Jacket",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Tournament Mail",
     "text": "Runeforged Tournament Mail",
     "extra": [],
@@ -5185,6 +5227,14 @@
    {
     "id": "base:Runeforged Trailblazer Armour",
     "text": "Runeforged Trailblazer Armour",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Umbral Garb",
+    "text": "Runeforged Umbral Garb",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -5287,6 +5337,14 @@
     "max": null
    },
    {
+    "id": "base:Runemastered Adorned Coat",
+    "text": "Runemastered Adorned Coat",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runemastered Altar Robe",
     "text": "Runemastered Altar Robe",
     "extra": [],
@@ -5319,8 +5377,8 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Armoured Vest",
-    "text": "Runemastered Armoured Vest",
+    "id": "base:Runemastered Arcane Raiment",
+    "text": "Runemastered Arcane Raiment",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -5377,14 +5435,6 @@
    {
     "id": "base:Runemastered Elementalist Robe",
     "text": "Runemastered Elementalist Robe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runemastered Enlightened Robe",
-    "text": "Runemastered Enlightened Robe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -5575,14 +5625,6 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Plated Raiment",
-    "text": "Runemastered Plated Raiment",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runemastered Primal Markings",
     "text": "Runemastered Primal Markings",
     "extra": [],
@@ -5671,6 +5713,14 @@
     "max": null
    },
    {
+    "id": "base:Runemastered Scholar's Raiment",
+    "text": "Runemastered Scholar's Raiment",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runemastered Scout's Vest",
     "text": "Runemastered Scout's Vest",
     "extra": [],
@@ -5753,6 +5803,14 @@
    {
     "id": "base:Runemastered Tideseer Mantle",
     "text": "Runemastered Tideseer Mantle",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Torment Jacket",
+    "text": "Runemastered Torment Jacket",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -5863,6 +5921,14 @@
     "max": null
    },
    {
+    "id": "base:Scholar's Raiment",
+    "text": "Scholar's Raiment",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Scoundrel Armour",
     "text": "Scoundrel Armour",
     "extra": [],
@@ -5929,14 +5995,6 @@
    {
     "id": "base:Silk Robe",
     "text": "Silk Robe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Slayer Armour",
-    "text": "Slayer Armour",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -6047,14 +6105,6 @@
     "max": null
    },
    {
-    "id": "base:Torment Jacket",
-    "text": "Torment Jacket",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Tournament Mail",
     "text": "Tournament Mail",
     "extra": [],
@@ -6065,6 +6115,14 @@
    {
     "id": "base:Trailblazer Armour",
     "text": "Trailblazer Armour",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Umbral Garb",
+    "text": "Umbral Garb",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -6238,7 +6296,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 174
+    "max": 179
    },
    {
     "id": "IncreasedMana",
@@ -6512,14 +6570,6 @@
    {
     "id": "base:Archon Crown",
     "text": "Archon Crown",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Armoured Cap",
-    "text": "Armoured Cap",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -7118,6 +7168,14 @@
     "max": null
    },
    {
+    "id": "base:Plumed Cap",
+    "text": "Plumed Cap",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Rotted Hood",
     "text": "Rotted Hood",
     "extra": [],
@@ -7136,14 +7194,6 @@
    {
     "id": "base:Runeforged Archon Crown",
     "text": "Runeforged Archon Crown",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Armoured Cap",
-    "text": "Runeforged Armoured Cap",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -7622,6 +7672,14 @@
     "max": null
    },
    {
+    "id": "base:Runeforged Plumed Cap",
+    "text": "Runeforged Plumed Cap",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runeforged Rusted Greathelm",
     "text": "Runeforged Rusted Greathelm",
     "extra": [],
@@ -7878,14 +7936,6 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Armoured Cap",
-    "text": "Runemastered Armoured Cap",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runemastered Beaded Circlet",
     "text": "Runemastered Beaded Circlet",
     "extra": [],
@@ -8078,6 +8128,14 @@
     "max": null
    },
    {
+    "id": "base:Runemastered Lace Hood",
+    "text": "Runemastered Lace Hood",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runemastered Leatherbound Hood",
     "text": "Runemastered Leatherbound Hood",
     "extra": [],
@@ -8096,6 +8154,14 @@
    {
     "id": "base:Runemastered Martyr Crown",
     "text": "Runemastered Martyr Crown",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Plumed Cap",
+    "text": "Runemastered Plumed Cap",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -8605,7 +8671,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 149
+    "max": 159
    },
    {
     "id": "IncreasedMana",
@@ -8913,8 +8979,8 @@
     "max": 550
    },
    {
-    "id": "CriticalMultiplier",
-    "text": "#% increased Critical Damage Bonus",
+    "id": "CriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
     "min": 10,
@@ -9121,6 +9187,14 @@
     "max": null
    },
    {
+    "id": "base:Destroyer Mitts",
+    "text": "Destroyer Mitts",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Detailed Mitts",
     "text": "Detailed Mitts",
     "extra": [],
@@ -9267,14 +9341,6 @@
    {
     "id": "base:Grand Manchettes",
     "text": "Grand Manchettes",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Grand Mitts",
-    "text": "Grand Mitts",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -9625,6 +9691,14 @@
     "max": null
    },
    {
+    "id": "base:Runeforged Destroyer Mitts",
+    "text": "Runeforged Destroyer Mitts",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runeforged Detailed Mitts",
     "text": "Runeforged Detailed Mitts",
     "extra": [],
@@ -9747,14 +9821,6 @@
    {
     "id": "base:Runeforged Grand Manchettes",
     "text": "Runeforged Grand Manchettes",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Grand Mitts",
-    "text": "Runeforged Grand Mitts",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -10123,6 +10189,14 @@
    {
     "id": "base:Runemastered Bolstered Mitts",
     "text": "Runemastered Bolstered Mitts",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Buckled Wraps",
+    "text": "Runemastered Buckled Wraps",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -10632,7 +10706,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 149
+    "max": 159
    },
    {
     "id": "IncreasedMana",
@@ -11142,6 +11216,14 @@
    {
     "id": "base:Feathered Sandals",
     "text": "Feathered Sandals",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Featherweight Boots",
+    "text": "Featherweight Boots",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -11860,14 +11942,6 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Steeltoe Boots",
-    "text": "Runeforged Steeltoe Boots",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Stone Greaves",
     "text": "Runeforged Stone Greaves",
     "extra": [],
@@ -12140,14 +12214,6 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Steeltoe Boots",
-    "text": "Runemastered Steeltoe Boots",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runemastered Stone Greaves",
     "text": "Runemastered Stone Greaves",
     "extra": [],
@@ -12158,6 +12224,14 @@
    {
     "id": "base:Runemastered Straw Sandals",
     "text": "Runemastered Straw Sandals",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Studded Boots",
+    "text": "Runemastered Studded Boots",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -12278,14 +12352,6 @@
    {
     "id": "base:Steelpoint Shoes",
     "text": "Steelpoint Shoes",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Steeltoe Boots",
-    "text": "Steeltoe Boots",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -12428,18 +12494,10 @@
     "max": null
    }
   ],
-  "Item:Shield": [
+  "Item:CrestShield": [
    {
     "id": "Strength",
     "text": "+# to Strength",
-    "extra": [],
-    "kind": "suffix",
-    "min": 5,
-    "max": 33
-   },
-   {
-    "id": "Dexterity",
-    "text": "+# to Dexterity",
     "extra": [],
     "kind": "suffix",
     "min": 5,
@@ -12499,17 +12557,636 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 189
+    "max": 199
    },
    {
-    "id": "LocalIncreasedPhysicalDamageReductionRating",
+    "id": "LocalBaseArmourAndEnergyShield",
     "text": "+# to Armour",
     "extra": [
-     "+# to Evasion Rating",
      "+# to maximum Energy Shield"
     ],
     "kind": "prefix",
     "min": 9,
+    "max": 149
+   },
+   {
+    "id": "LocalIncreasedArmourAndEnergyShield",
+    "text": "#% increased Armour and Energy Shield",
+    "extra": [
+     "+# to Stun Threshold"
+    ],
+    "kind": "prefix",
+    "min": 6,
+    "max": 110
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "15% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "20% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "25% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "30% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "35% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "StunThreshold",
+    "text": "+# to Stun Threshold",
+    "extra": [],
+    "kind": "suffix",
+    "min": 6,
+    "max": 304
+   },
+   {
+    "id": "AttackerTakesDamage",
+    "text": "# to # Physical Thorns damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 1,
+    "max": 151
+   },
+   {
+    "id": "LocalBlockChance",
+    "text": "#% increased Block chance",
+    "extra": [],
+    "kind": "prefix",
+    "min": 15,
+    "max": 30
+   },
+   {
+    "id": "MaximumFireResist",
+    "text": "+1% to Maximum Fire Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumFireResist2_",
+    "text": "+2% to Maximum Fire Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumFireResist",
+    "text": "+3% to Maximum Fire Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumColdResist",
+    "text": "+1% to Maximum Cold Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumColdResist",
+    "text": "+2% to Maximum Cold Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumColdResist",
+    "text": "+3% to Maximum Cold Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumLightningResist",
+    "text": "+1% to Maximum Lightning Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumLightningResist2___",
+    "text": "+2% to Maximum Lightning Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumLightningResist",
+    "text": "+3% to Maximum Lightning Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumChaosResist",
+    "text": "+1% to Maximum Chaos Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumChaosResist2_",
+    "text": "+2% to Maximum Chaos Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumChaosResist",
+    "text": "+3% to Maximum Chaos Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumElementalResistance",
+    "text": "+1% to all Maximum Elemental Resistances",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumElementalResistance",
+    "text": "+2% to all Maximum Elemental Resistances",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "EnergyShieldRechargeRate",
+    "text": "#% increased Energy Shield Recharge Rate",
+    "extra": [],
+    "kind": "suffix",
+    "min": 16,
+    "max": 27
+   },
+   {
+    "id": "ArmourAppliesToElementalDamage",
+    "text": "+#% of Armour also applies to Elemental Damage",
+    "extra": [],
+    "kind": "suffix",
+    "min": 14,
+    "max": 50
+   },
+   {
+    "id": "base:Blacksteel Crest Shield",
+    "text": "Blacksteel Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Blazon Crest Shield",
+    "text": "Blazon Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Deified Crest Shield",
+    "text": "Deified Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Dekharan Crest Shield",
+    "text": "Dekharan Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Descry Crest Shield",
+    "text": "Descry Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Emblem Crest Shield",
+    "text": "Emblem Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Empyreal Crest Shield",
+    "text": "Empyreal Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Engraved Crest Shield",
+    "text": "Engraved Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Glowering Crest Shield",
+    "text": "Glowering Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Intricate Crest Shield",
+    "text": "Intricate Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Jingling Crest Shield",
+    "text": "Jingling Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Omen Crest Shield",
+    "text": "Omen Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Painted Crest Shield",
+    "text": "Painted Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Quartered Crest Shield",
+    "text": "Quartered Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Blacksteel Crest Shield",
+    "text": "Runeforged Blacksteel Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Blazon Crest Shield",
+    "text": "Runeforged Blazon Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Deified Crest Shield",
+    "text": "Runeforged Deified Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Dekharan Crest Shield",
+    "text": "Runeforged Dekharan Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Emblem Crest Shield",
+    "text": "Runeforged Emblem Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Empyreal Crest Shield",
+    "text": "Runeforged Empyreal Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Glowering Crest Shield",
+    "text": "Runeforged Glowering Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Intricate Crest Shield",
+    "text": "Runeforged Intricate Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Jingling Crest Shield",
+    "text": "Runeforged Jingling Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Omen Crest Shield",
+    "text": "Runeforged Omen Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Quartered Crest Shield",
+    "text": "Runeforged Quartered Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Sectarian Crest Shield",
+    "text": "Runeforged Sectarian Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Seer Crest Shield",
+    "text": "Runeforged Seer Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Sekheman Crest Shield",
+    "text": "Runeforged Sekheman Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Sigil Crest Shield",
+    "text": "Runeforged Sigil Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Stoic Crest Shield",
+    "text": "Runeforged Stoic Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Vaal Crest Shield",
+    "text": "Runeforged Vaal Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Wayward Crest Shield",
+    "text": "Runeforged Wayward Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Blazon Crest Shield",
+    "text": "Runemastered Blazon Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Emblem Crest Shield",
+    "text": "Runemastered Emblem Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Intricate Crest Shield",
+    "text": "Runemastered Intricate Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Jingling Crest Shield",
+    "text": "Runemastered Jingling Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Omen Crest Shield",
+    "text": "Runemastered Omen Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Sigil Crest Shield",
+    "text": "Runemastered Sigil Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Sectarian Crest Shield",
+    "text": "Sectarian Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Seer Crest Shield",
+    "text": "Seer Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Sekheman Crest Shield",
+    "text": "Sekheman Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Sigil Crest Shield",
+    "text": "Sigil Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Stoic Crest Shield",
+    "text": "Stoic Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Vaal Crest Shield",
+    "text": "Vaal Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Wayward Crest Shield",
+    "text": "Wayward Crest Shield",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   }
+  ],
+  "Item:TowerShield": [
+   {
+    "id": "Strength",
+    "text": "+# to Strength",
+    "extra": [],
+    "kind": "suffix",
+    "min": 5,
+    "max": 33
+   },
+   {
+    "id": "FireResist",
+    "text": "+#% to Fire Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 6,
+    "max": 45
+   },
+   {
+    "id": "ColdResist",
+    "text": "+#% to Cold Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 6,
+    "max": 45
+   },
+   {
+    "id": "LightningResist",
+    "text": "+#% to Lightning Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 6,
+    "max": 45
+   },
+   {
+    "id": "ChaosResist",
+    "text": "+#% to Chaos Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 4,
+    "max": 27
+   },
+   {
+    "id": "IncreasedLife",
+    "text": "+# to maximum Life",
+    "extra": [],
+    "kind": "prefix",
+    "min": 10,
+    "max": 199
+   },
+   {
+    "id": "LocalIncreasedPhysicalDamageReductionRating",
+    "text": "+# to Armour",
+    "extra": [],
+    "kind": "prefix",
+    "min": 16,
     "max": 277
    },
    {
@@ -12541,21 +13218,17 @@
    {
     "id": "LocalIncreasedArmourAndEvasion",
     "text": "#% increased Armour and Evasion",
-    "extra": [
-     "+# to Stun Threshold"
-    ],
+    "extra": [],
     "kind": "prefix",
-    "min": 6,
+    "min": 101,
     "max": 110
    },
    {
     "id": "LocalIncreasedArmourAndEnergyShield",
     "text": "#% increased Armour and Energy Shield",
-    "extra": [
-     "+# to Stun Threshold"
-    ],
+    "extra": [],
     "kind": "prefix",
-    "min": 6,
+    "min": 101,
     "max": 110
    },
    {
@@ -12629,14 +13302,6 @@
     "kind": "prefix",
     "min": 15,
     "max": 30
-   },
-   {
-    "id": "ReducedExtraDamageFromCrits1___",
-    "text": "Hits against you have #% reduced Critical Damage Bonus",
-    "extra": [],
-    "kind": "suffix",
-    "min": 21,
-    "max": 54
    },
    {
     "id": "AdditionalPhysicalDamageReduction",
@@ -12791,28 +13456,12 @@
     "max": null
    },
    {
-    "id": "EnergyShieldRechargeRate",
-    "text": "#% increased Energy Shield Recharge Rate",
-    "extra": [],
-    "kind": "suffix",
-    "min": 16,
-    "max": 27
-   },
-   {
     "id": "ArmourAppliesToElementalDamage",
     "text": "+#% of Armour also applies to Elemental Damage",
     "extra": [],
     "kind": "suffix",
     "min": 14,
     "max": 50
-   },
-   {
-    "id": "EvasionGrantsDeflection",
-    "text": "Gain Deflection Rating equal to #% of Evasion Rating",
-    "extra": [],
-    "kind": "suffix",
-    "min": 8,
-    "max": 26
    },
    {
     "id": "base:Aged Tower Shield",
@@ -12831,30 +13480,6 @@
     "max": null
    },
    {
-    "id": "base:Aureate Targe",
-    "text": "Aureate Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Avian Targe",
-    "text": "Avian Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Baroque Targe",
-    "text": "Baroque Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Barricade Tower Shield",
     "text": "Barricade Tower Shield",
     "extra": [],
@@ -12863,24 +13488,8 @@
     "max": null
    },
    {
-    "id": "base:Blacksteel Crest Shield",
-    "text": "Blacksteel Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Blacksteel Tower Shield",
     "text": "Blacksteel Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Blazon Crest Shield",
-    "text": "Blazon Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -12897,30 +13506,6 @@
    {
     "id": "base:Bulwark Tower Shield",
     "text": "Bulwark Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Carved Targe",
-    "text": "Carved Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Chiseled Targe",
-    "text": "Chiseled Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Crescent Targe",
-    "text": "Crescent Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -12951,64 +13536,8 @@
     "max": null
    },
    {
-    "id": "base:Deified Crest Shield",
-    "text": "Deified Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Dekharan Crest Shield",
-    "text": "Dekharan Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Descry Crest Shield",
-    "text": "Descry Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Effigial Tower Shield",
     "text": "Effigial Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Emblem Crest Shield",
-    "text": "Emblem Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Empyreal Crest Shield",
-    "text": "Empyreal Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Engraved Crest Shield",
-    "text": "Engraved Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Feathered Targe",
-    "text": "Feathered Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13023,24 +13552,8 @@
     "max": null
    },
    {
-    "id": "base:Fur-lined Targe",
-    "text": "Fur-lined Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Glacial Fortress",
     "text": "Glacial Fortress",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Glowering Crest Shield",
-    "text": "Glowering Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13055,32 +13568,8 @@
     "max": null
    },
    {
-    "id": "base:Golden Targe",
-    "text": "Golden Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Goldworked Tower Shield",
     "text": "Goldworked Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Grand Targe",
-    "text": "Grand Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Hardwood Targe",
-    "text": "Hardwood Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13095,56 +13584,8 @@
     "max": null
    },
    {
-    "id": "base:Intricate Crest Shield",
-    "text": "Intricate Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Ironwood Targe",
-    "text": "Ironwood Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Jingling Crest Shield",
-    "text": "Jingling Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Mammoth Targe",
-    "text": "Mammoth Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Mercenary Targe",
-    "text": "Mercenary Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Metalworked Tower Shield",
     "text": "Metalworked Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Mosaic Targe",
-    "text": "Mosaic Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13159,22 +13600,6 @@
     "max": null
    },
    {
-    "id": "base:Omen Crest Shield",
-    "text": "Omen Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Painted Crest Shield",
-    "text": "Painted Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Painted Tower Shield",
     "text": "Painted Tower Shield",
     "extra": [],
@@ -13183,32 +13608,8 @@
     "max": null
    },
    {
-    "id": "base:Pelage Targe",
-    "text": "Pelage Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Phalanx Tower Shield",
     "text": "Phalanx Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Polished Targe",
-    "text": "Polished Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Quartered Crest Shield",
-    "text": "Quartered Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13239,30 +13640,6 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Aureate Targe",
-    "text": "Runeforged Aureate Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Avian Targe",
-    "text": "Runeforged Avian Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Baroque Targe",
-    "text": "Runeforged Baroque Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Barricade Tower Shield",
     "text": "Runeforged Barricade Tower Shield",
     "extra": [],
@@ -13271,24 +13648,8 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Blacksteel Crest Shield",
-    "text": "Runeforged Blacksteel Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Blacksteel Tower Shield",
     "text": "Runeforged Blacksteel Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Blazon Crest Shield",
-    "text": "Runeforged Blazon Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13311,30 +13672,6 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Carved Targe",
-    "text": "Runeforged Carved Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Chiseled Targe",
-    "text": "Runeforged Chiseled Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Crescent Targe",
-    "text": "Runeforged Crescent Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Crucible Tower Shield",
     "text": "Runeforged Crucible Tower Shield",
     "extra": [],
@@ -13351,48 +13688,8 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Deified Crest Shield",
-    "text": "Runeforged Deified Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Dekharan Crest Shield",
-    "text": "Runeforged Dekharan Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Effigial Tower Shield",
     "text": "Runeforged Effigial Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Emblem Crest Shield",
-    "text": "Runeforged Emblem Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Empyreal Crest Shield",
-    "text": "Runeforged Empyreal Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Feathered Targe",
-    "text": "Runeforged Feathered Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13407,40 +13704,8 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Glowering Crest Shield",
-    "text": "Runeforged Glowering Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Golden Targe",
-    "text": "Runeforged Golden Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Goldworked Tower Shield",
     "text": "Runeforged Goldworked Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Grand Targe",
-    "text": "Runeforged Grand Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Hardwood Targe",
-    "text": "Runeforged Hardwood Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13455,48 +13720,8 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Intricate Crest Shield",
-    "text": "Runeforged Intricate Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Jingling Crest Shield",
-    "text": "Runeforged Jingling Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Mammoth Targe",
-    "text": "Runeforged Mammoth Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Mosaic Targe",
-    "text": "Runeforged Mosaic Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Noble Tower Shield",
     "text": "Runeforged Noble Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Omen Crest Shield",
-    "text": "Runeforged Omen Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13511,32 +13736,8 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Pelage Targe",
-    "text": "Runeforged Pelage Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Phalanx Tower Shield",
     "text": "Runeforged Phalanx Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Polished Targe",
-    "text": "Runeforged Polished Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Quartered Crest Shield",
-    "text": "Runeforged Quartered Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13559,64 +13760,8 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Sectarian Crest Shield",
-    "text": "Runeforged Sectarian Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Seer Crest Shield",
-    "text": "Runeforged Seer Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Sekheman Crest Shield",
-    "text": "Runeforged Sekheman Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Sigil Crest Shield",
-    "text": "Runeforged Sigil Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Soaring Targe",
-    "text": "Runeforged Soaring Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Splintered Tower Shield",
     "text": "Runeforged Splintered Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Stoic Crest Shield",
-    "text": "Runeforged Stoic Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Stone Targe",
-    "text": "Runeforged Stone Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13631,22 +13776,6 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Stratified Targe",
-    "text": "Runeforged Stratified Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Studded Targe",
-    "text": "Runeforged Studded Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Tawhoan Tower Shield",
     "text": "Runeforged Tawhoan Tower Shield",
     "extra": [],
@@ -13655,24 +13784,8 @@
     "max": null
    },
    {
-    "id": "base:Runeforged Vaal Crest Shield",
-    "text": "Runeforged Vaal Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runeforged Vaal Tower Shield",
     "text": "Runeforged Vaal Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runeforged Wayward Crest Shield",
-    "text": "Runeforged Wayward Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13695,24 +13808,8 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Blazon Crest Shield",
-    "text": "Runemastered Blazon Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runemastered Braced Tower Shield",
     "text": "Runemastered Braced Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runemastered Crescent Targe",
-    "text": "Runemastered Crescent Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13735,14 +13832,6 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Emblem Crest Shield",
-    "text": "Runemastered Emblem Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runemastered Glacial Fortress",
     "text": "Runemastered Glacial Fortress",
     "extra": [],
@@ -13751,40 +13840,8 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Hardwood Targe",
-    "text": "Runemastered Hardwood Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runemastered Heraldric Tower Shield",
     "text": "Runemastered Heraldric Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runemastered Intricate Crest Shield",
-    "text": "Runemastered Intricate Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runemastered Jingling Crest Shield",
-    "text": "Runemastered Jingling Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Runemastered Omen Crest Shield",
-    "text": "Runemastered Omen Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13807,14 +13864,6 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Sigil Crest Shield",
-    "text": "Runemastered Sigil Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runemastered Splintered Tower Shield",
     "text": "Runemastered Splintered Tower Shield",
     "extra": [],
@@ -13831,72 +13880,8 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Venerable Defender",
-    "text": "Runemastered Venerable Defender",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Sectarian Crest Shield",
-    "text": "Sectarian Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Seer Crest Shield",
-    "text": "Seer Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Sekheman Crest Shield",
-    "text": "Sekheman Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Sigil Crest Shield",
-    "text": "Sigil Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Soaring Targe",
-    "text": "Soaring Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Splintered Tower Shield",
     "text": "Splintered Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Stoic Crest Shield",
-    "text": "Stoic Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Stone Targe",
-    "text": "Stone Targe",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13911,32 +13896,8 @@
     "max": null
    },
    {
-    "id": "base:Stratified Targe",
-    "text": "Stratified Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Studded Targe",
-    "text": "Studded Targe",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Tawhoan Tower Shield",
     "text": "Tawhoan Tower Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Vaal Crest Shield",
-    "text": "Vaal Crest Shield",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -13949,33 +13910,9 @@
     "kind": "base",
     "min": null,
     "max": null
-   },
-   {
-    "id": "base:Venerable Defender",
-    "text": "Venerable Defender",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Wayward Crest Shield",
-    "text": "Wayward Crest Shield",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Venerable Defender",
-    "text": "[DNT] Venerable Defender",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
    }
   ],
-  "Item:Buckler": [
+  "Item:Targe": [
    {
     "id": "Strength",
     "text": "+# to Strength",
@@ -14030,15 +13967,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 189
-   },
-   {
-    "id": "LocalIncreasedEvasionRating",
-    "text": "+# to Evasion Rating",
-    "extra": [],
-    "kind": "prefix",
-    "min": 11,
-    "max": 261
+    "max": 199
    },
    {
     "id": "LocalBaseArmourAndEvasionRating",
@@ -14049,16 +13978,6 @@
     "kind": "prefix",
     "min": 9,
     "max": 149
-   },
-   {
-    "id": "LocalIncreasedEvasionRatingPercent",
-    "text": "#% increased Evasion Rating",
-    "extra": [
-     "+# to Stun Threshold"
-    ],
-    "kind": "prefix",
-    "min": 6,
-    "max": 110
    },
    {
     "id": "LocalIncreasedArmourAndEvasion",
@@ -14261,6 +14180,610 @@
     "kind": "suffix",
     "min": 14,
     "max": 50
+   },
+   {
+    "id": "EvasionGrantsDeflection",
+    "text": "Gain Deflection Rating equal to #% of Evasion Rating",
+    "extra": [],
+    "kind": "suffix",
+    "min": 8,
+    "max": 26
+   },
+   {
+    "id": "base:Aureate Targe",
+    "text": "Aureate Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Avian Targe",
+    "text": "Avian Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Baroque Targe",
+    "text": "Baroque Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Carved Targe",
+    "text": "Carved Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Chiseled Targe",
+    "text": "Chiseled Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Crescent Targe",
+    "text": "Crescent Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Feathered Targe",
+    "text": "Feathered Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Fur-lined Targe",
+    "text": "Fur-lined Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Golden Targe",
+    "text": "Golden Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Grand Targe",
+    "text": "Grand Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Hardwood Targe",
+    "text": "Hardwood Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Ironwood Targe",
+    "text": "Ironwood Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Mammoth Targe",
+    "text": "Mammoth Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Mercenary Targe",
+    "text": "Mercenary Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Mosaic Targe",
+    "text": "Mosaic Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Pelage Targe",
+    "text": "Pelage Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Polished Targe",
+    "text": "Polished Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Aureate Targe",
+    "text": "Runeforged Aureate Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Avian Targe",
+    "text": "Runeforged Avian Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Baroque Targe",
+    "text": "Runeforged Baroque Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Carved Targe",
+    "text": "Runeforged Carved Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Chiseled Targe",
+    "text": "Runeforged Chiseled Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Crescent Targe",
+    "text": "Runeforged Crescent Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Feathered Targe",
+    "text": "Runeforged Feathered Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Golden Targe",
+    "text": "Runeforged Golden Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Grand Targe",
+    "text": "Runeforged Grand Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Hardwood Targe",
+    "text": "Runeforged Hardwood Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Mammoth Targe",
+    "text": "Runeforged Mammoth Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Mosaic Targe",
+    "text": "Runeforged Mosaic Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Pelage Targe",
+    "text": "Runeforged Pelage Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Polished Targe",
+    "text": "Runeforged Polished Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Soaring Targe",
+    "text": "Runeforged Soaring Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Stone Targe",
+    "text": "Runeforged Stone Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Stratified Targe",
+    "text": "Runeforged Stratified Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runeforged Studded Targe",
+    "text": "Runeforged Studded Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Crescent Targe",
+    "text": "Runemastered Crescent Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Hardwood Targe",
+    "text": "Runemastered Hardwood Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Runemastered Venerable Defender",
+    "text": "Runemastered Venerable Defender",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Soaring Targe",
+    "text": "Soaring Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Stone Targe",
+    "text": "Stone Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Stratified Targe",
+    "text": "Stratified Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Studded Targe",
+    "text": "Studded Targe",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Venerable Defender",
+    "text": "Venerable Defender",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:[DNT-UNUSED] Venerable Defender",
+    "text": "[DNT-UNUSED] Venerable Defender",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   }
+  ],
+  "Item:Buckler": [
+   {
+    "id": "Dexterity",
+    "text": "+# to Dexterity",
+    "extra": [],
+    "kind": "suffix",
+    "min": 5,
+    "max": 33
+   },
+   {
+    "id": "FireResist",
+    "text": "+#% to Fire Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 6,
+    "max": 45
+   },
+   {
+    "id": "ColdResist",
+    "text": "+#% to Cold Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 6,
+    "max": 45
+   },
+   {
+    "id": "LightningResist",
+    "text": "+#% to Lightning Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 6,
+    "max": 45
+   },
+   {
+    "id": "ChaosResist",
+    "text": "+#% to Chaos Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 4,
+    "max": 27
+   },
+   {
+    "id": "IncreasedLife",
+    "text": "+# to maximum Life",
+    "extra": [],
+    "kind": "prefix",
+    "min": 10,
+    "max": 199
+   },
+   {
+    "id": "LocalIncreasedEvasionRating",
+    "text": "+# to Evasion Rating",
+    "extra": [],
+    "kind": "prefix",
+    "min": 11,
+    "max": 261
+   },
+   {
+    "id": "LocalIncreasedEvasionRatingPercent",
+    "text": "#% increased Evasion Rating",
+    "extra": [
+     "+# to Stun Threshold"
+    ],
+    "kind": "prefix",
+    "min": 6,
+    "max": 110
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "15% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "20% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "25% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "30% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "35% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "StunThreshold",
+    "text": "+# to Stun Threshold",
+    "extra": [],
+    "kind": "suffix",
+    "min": 6,
+    "max": 304
+   },
+   {
+    "id": "AttackerTakesDamage",
+    "text": "# to # Physical Thorns damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 1,
+    "max": 151
+   },
+   {
+    "id": "LocalBlockChance",
+    "text": "#% increased Block chance",
+    "extra": [],
+    "kind": "prefix",
+    "min": 15,
+    "max": 30
+   },
+   {
+    "id": "MaximumFireResist",
+    "text": "+1% to Maximum Fire Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumFireResist2_",
+    "text": "+2% to Maximum Fire Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumFireResist",
+    "text": "+3% to Maximum Fire Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumColdResist",
+    "text": "+1% to Maximum Cold Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumColdResist",
+    "text": "+2% to Maximum Cold Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumColdResist",
+    "text": "+3% to Maximum Cold Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumLightningResist",
+    "text": "+1% to Maximum Lightning Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumLightningResist2___",
+    "text": "+2% to Maximum Lightning Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumLightningResist",
+    "text": "+3% to Maximum Lightning Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumChaosResist",
+    "text": "+1% to Maximum Chaos Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumChaosResist2_",
+    "text": "+2% to Maximum Chaos Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumChaosResist",
+    "text": "+3% to Maximum Chaos Resistance",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumElementalResistance",
+    "text": "+1% to all Maximum Elemental Resistances",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumElementalResistance",
+    "text": "+2% to all Maximum Elemental Resistances",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
    },
    {
     "id": "EvasionGrantsDeflection",
@@ -14631,14 +15154,6 @@
     "max": null
    },
    {
-    "id": "base:Runemastered Venerable Defender",
-    "text": "Runemastered Venerable Defender",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Runemastered Wooden Buckler",
     "text": "Runemastered Wooden Buckler",
     "extra": [],
@@ -14779,66 +15294,18 @@
     "max": null
    },
    {
-    "id": "SpellDamageOnWeapon",
-    "text": "#% increased Spell Damage",
+    "id": "MoreSpellDamageOnFocus",
+    "text": "#% more Spell Damage",
     "extra": [],
     "kind": "prefix",
-    "min": 25,
-    "max": 89
+    "min": 10,
+    "max": 21
    },
    {
-    "id": "FireDamagePrefixOnWeapon",
-    "text": "#% increased Fire Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 89
-   },
-   {
-    "id": "ColdDamagePrefixOnWeapon",
-    "text": "#% increased Cold Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 89
-   },
-   {
-    "id": "LightningDamagePrefixOnWeapon1_",
-    "text": "#% increased Lightning Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 89
-   },
-   {
-    "id": "ChaosDamagePrefixOnWeapon",
-    "text": "#% increased Chaos Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 89
-   },
-   {
-    "id": "PhysicalDamagePrefixOnWeapon",
-    "text": "#% increased Spell Physical Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 89
-   },
-   {
-    "id": "GlobalSpellGemsLevel",
+    "id": "GlobalSpellGemsLevelFociPrefix",
     "text": "+1 to Level of all Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalSpellGemsLevel",
-    "text": "+2 to Level of all Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
@@ -14856,7 +15323,7 @@
     "extra": [],
     "kind": "suffix",
     "min": 9,
-    "max": 32
+    "max": 27
    },
    {
     "id": "SpellCriticalStrikeChance",
@@ -14931,14 +15398,6 @@
     "max": null
    },
    {
-    "id": "base:Elegant Focus",
-    "text": "Elegant Focus",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
     "id": "base:Engraved Focus",
     "text": "Engraved Focus",
     "extra": [],
@@ -14971,8 +15430,8 @@
     "max": null
    },
    {
-    "id": "base:Magus Focus",
-    "text": "Magus Focus",
+    "id": "base:Oracular Focus",
+    "text": "Oracular Focus",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -14981,6 +15440,14 @@
    {
     "id": "base:Plumed Focus",
     "text": "Plumed Focus",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Radiant Focus",
+    "text": "Radiant Focus",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -15370,7 +15837,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 119
+    "max": 139
    },
    {
     "id": "IncreasedMana",
@@ -15551,32 +16018,32 @@
     "text": "#% increased Fire Damage",
     "extra": [],
     "kind": "prefix",
-    "min": 3,
-    "max": 30
+    "min": 8,
+    "max": 40
    },
    {
     "id": "ColdDamagePercent",
     "text": "#% increased Cold Damage",
     "extra": [],
     "kind": "prefix",
-    "min": 3,
-    "max": 30
+    "min": 8,
+    "max": 40
    },
    {
     "id": "LightningDamagePercent",
     "text": "#% increased Lightning Damage",
     "extra": [],
     "kind": "prefix",
-    "min": 3,
-    "max": 30
+    "min": 8,
+    "max": 40
    },
    {
     "id": "ChaosDamagePercent",
     "text": "#% increased Chaos Damage",
     "extra": [],
     "kind": "prefix",
-    "min": 3,
-    "max": 30
+    "min": 8,
+    "max": 40
    },
    {
     "id": "CastSpeedJewellery",
@@ -15584,7 +16051,7 @@
     "extra": [],
     "kind": "suffix",
     "min": 9,
-    "max": 24
+    "max": 20
    },
    {
     "id": "base:Abyssal Signet",
@@ -15874,7 +16341,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 149
+    "max": 159
    },
    {
     "id": "MaximumLifeIncrease",
@@ -15981,6 +16448,30 @@
     "max": null
    },
    {
+    "id": "GlobalTrapSkillGemLevel",
+    "text": "+1 to Level of all Trap Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalTrapSkillGemLevel",
+    "text": "+2 to Level of all Trap Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalTrapSkillGemLevel",
+    "text": "+3 to Level of all Trap Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "GlobalMeleeSkillGemLevel",
     "text": "+1 to Level of all Melee Skills",
     "extra": [],
@@ -16058,7 +16549,7 @@
     "extra": [],
     "kind": "suffix",
     "min": 10,
-    "max": 38
+    "max": 40
    },
    {
     "id": "CriticalMultiplier",
@@ -16105,8 +16596,8 @@
     "text": "#% increased Spell Damage",
     "extra": [],
     "kind": "prefix",
-    "min": 3,
-    "max": 30
+    "min": 9,
+    "max": 45
    },
    {
     "id": "CastSpeedJewellery",
@@ -16114,7 +16605,7 @@
     "extra": [],
     "kind": "suffix",
     "min": 9,
-    "max": 28
+    "max": 24
    },
    {
     "id": "base:Absent Amulet",
@@ -16261,6 +16752,14 @@
     "max": null
    },
    {
+    "id": "base:Scarlet Pendant",
+    "text": "Scarlet Pendant",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Solar Amulet",
     "text": "Solar Amulet",
     "extra": [],
@@ -16348,7 +16847,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 174
+    "max": 179
    },
    {
     "id": "IncreasedMana",
@@ -16413,6 +16912,14 @@
     "kind": "prefix",
     "min": 4,
     "max": 33
+   },
+   {
+    "id": "BeltFlaskChargeGeneration",
+    "text": "Flasks gain # charges per Second",
+    "extra": [],
+    "kind": "prefix",
+    "min": 18,
+    "max": 37
    },
    {
     "id": "BeltIncreasedFlaskChargesGained",
@@ -16489,6 +16996,14 @@
    {
     "id": "base:Linen Belt",
     "text": "Linen Belt",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Loaded Belt",
+    "text": "Loaded Belt",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -16614,7 +17129,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 3,
-    "max": 29
+    "max": 24
    },
    {
     "id": "AddedColdDamage",
@@ -16630,7 +17145,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 3,
-    "max": 24
+    "max": 20
    },
    {
     "id": "AddedLightningDamage",
@@ -16646,7 +17161,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 4
+    "max": 3
    },
    {
     "id": "GlobalProjectileSkillGemLevel",
@@ -16706,7 +17221,7 @@
    },
    {
     "id": "ArrowPierceChance",
-    "text": "#% chance to Pierce an Enemy",
+    "text": "+#% Surpassing chance to Pierce a target",
     "extra": [],
     "kind": "suffix",
     "min": 12,
@@ -16714,7 +17229,7 @@
    },
    {
     "id": "AdditionalArrowChanceQuiver",
-    "text": "+#% Surpassing chance to fire an additional Arrow",
+    "text": "Bow Attacks have +#% Surpassing chance to fire an additional Projectile",
     "extra": [],
     "kind": "suffix",
     "min": 25,
@@ -16726,7 +17241,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 46
+    "max": 40
    },
    {
     "id": "DamageWithBows",
@@ -16734,7 +17249,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 11,
-    "max": 59
+    "max": 45
    },
    {
     "id": "base:Blunt Quiver",
@@ -17045,12 +17560,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -17091,14 +17606,6 @@
     "max": null
    },
    {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
-   },
-   {
     "id": "StunDamageIncrease",
     "text": "Causes #% increased Stun Buildup",
     "extra": [],
@@ -17113,6 +17620,54 @@
     "kind": "prefix",
     "min": 19,
     "max": 100
+   },
+   {
+    "id": "MaximumRage",
+    "text": "+# to Maximum Rage",
+    "extra": [],
+    "kind": "suffix",
+    "min": 5,
+    "max": 12
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 1 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 2 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ArmourBreak",
+    "text": "Break #% increased Armour",
+    "extra": [],
+    "kind": "suffix",
+    "min": 50,
+    "max": 100
+   },
+   {
+    "id": "ChanceForAdditionalFrenzy",
+    "text": "#% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
+    "id": "DamagingAilmentMagnitude",
+    "text": "#% increased Magnitude of Damaging Ailments you inflict",
+    "extra": [],
+    "kind": "suffix",
+    "min": 20,
+    "max": 45
    },
    {
     "id": "base:Broadsword",
@@ -17179,6 +17734,46 @@
     "max": null
    },
    {
+    "id": "base:Gothic Sword",
+    "text": "Gothic Sword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Imperial Sword",
+    "text": "Imperial Sword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Kalguuran Shortsword",
+    "text": "Kalguuran Shortsword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Kopis",
+    "text": "Kopis",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Machete",
+    "text": "Machete",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Messer",
     "text": "Messer",
     "extra": [],
@@ -17187,8 +17782,40 @@
     "max": null
    },
    {
+    "id": "base:Molten Shortsword",
+    "text": "Molten Shortsword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Mortuary Sword",
+    "text": "Mortuary Sword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Runic Shortsword",
     "text": "Runic Shortsword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Sabre",
+    "text": "Sabre",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Sanctuary Sword",
+    "text": "Sanctuary Sword",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -17219,6 +17846,22 @@
     "max": null
    },
    {
+    "id": "base:Slaughter Blade",
+    "text": "Slaughter Blade",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Temporal Blade",
+    "text": "Temporal Blade",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Treasured Blade",
     "text": "Treasured Blade",
     "extra": [],
@@ -17227,72 +17870,8 @@
     "max": null
    },
    {
-    "id": "base:Vampiric Blade",
-    "text": "Vampiric Blade",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Carved Blade",
-    "text": "[DNT] Carved Blade",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Coveted Blade",
-    "text": "[DNT] Coveted Blade",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Flat Blade",
-    "text": "[DNT] Flat Blade",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Halfsword",
-    "text": "[DNT] Halfsword",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Molten Blade",
-    "text": "[DNT] Molten Blade",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Reaper Sword",
-    "text": "[DNT] Reaper Sword",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Rider Blade",
-    "text": "[DNT] Rider Blade",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Siphoning Sword",
-    "text": "[DNT] Siphoning Sword",
+    "id": "base:Vampiric Sword",
+    "text": "Vampiric Sword",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -17362,7 +17941,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 55
+    "max": 51
    },
    {
     "id": "LocalAddedFireDamageTwoHand",
@@ -17370,7 +17949,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 156
+    "max": 143
    },
    {
     "id": "LocalAddedColdDamageTwoHand",
@@ -17378,7 +17957,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 124
+    "max": 114
    },
    {
     "id": "LocalAddedLightningDamageTwoHand1_",
@@ -17394,7 +17973,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 19
+    "max": 18
    },
    {
     "id": "LocalIncreasedPhysicalDamagePercent",
@@ -17519,12 +18098,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -17565,14 +18144,6 @@
     "max": null
    },
    {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
-   },
-   {
     "id": "StunDamageIncrease",
     "text": "Causes #% increased Stun Buildup",
     "extra": [],
@@ -17589,32 +18160,104 @@
     "max": 139
    },
    {
-    "id": "base:Ancient Greatblade",
-    "text": "Ancient Greatblade",
+    "id": "MaximumRageTwoHand",
+    "text": "+# to Maximum Rage",
+    "extra": [],
+    "kind": "suffix",
+    "min": 8,
+    "max": 18
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 1 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 2 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ArmourBreak",
+    "text": "Break #% increased Armour",
+    "extra": [],
+    "kind": "suffix",
+    "min": 50,
+    "max": 100
+   },
+   {
+    "id": "ChanceForAdditionalFrenzy",
+    "text": "#% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
+    "id": "DamagingAilmentMagnitude",
+    "text": "#% increased Magnitude of Damaging Ailments you inflict",
+    "extra": [],
+    "kind": "suffix",
+    "min": 20,
+    "max": 45
+   },
+   {
+    "id": "base:Ancestral Sword",
+    "text": "Ancestral Sword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Arced Longsword",
-    "text": "Arced Longsword",
+    "id": "base:Arced Blade",
+    "text": "Arced Blade",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Blessed Claymore",
-    "text": "Blessed Claymore",
+    "id": "base:Arming Longsword",
+    "text": "Arming Longsword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Broad Greatsword",
-    "text": "Broad Greatsword",
+    "id": "base:Balanced Longsword",
+    "text": "Balanced Longsword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Bastard Sword",
+    "text": "Bastard Sword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Chieftain Sword",
+    "text": "Chieftain Sword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Claymore",
+    "text": "Claymore",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -17629,6 +18272,30 @@
     "max": null
    },
    {
+    "id": "base:Covetous Blade",
+    "text": "Covetous Blade",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Cursed Blade",
+    "text": "Cursed Blade",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Dread Longsword",
+    "text": "Dread Longsword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Energy Blade",
     "text": "Energy Blade",
     "extra": [],
@@ -17637,32 +18304,80 @@
     "max": null
    },
    {
-    "id": "base:Flanged Greatblade",
-    "text": "Flanged Greatblade",
+    "id": "base:Flamberge",
+    "text": "Flamberge",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Iron Greatsword",
-    "text": "Iron Greatsword",
+    "id": "base:Flourished Longsword",
+    "text": "Flourished Longsword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Keen Greatsword",
-    "text": "Keen Greatsword",
+    "id": "base:Greatsword",
+    "text": "Greatsword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Obsidian Greatsword",
-    "text": "Obsidian Greatsword",
+    "id": "base:Holy Longsword",
+    "text": "Holy Longsword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Hungering Longsword",
+    "text": "Hungering Longsword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Khanda",
+    "text": "Khanda",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Lithe Blade",
+    "text": "Lithe Blade",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Montante",
+    "text": "Montante",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Ornate Longsword",
+    "text": "Ornate Longsword",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Primordial Blade",
+    "text": "Primordial Blade",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -17677,88 +18392,72 @@
     "max": null
    },
    {
-    "id": "base:Rippled Greatsword",
-    "text": "Rippled Greatsword",
+    "id": "base:Rippled Longsword",
+    "text": "Rippled Longsword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Stone Greatsword",
-    "text": "Stone Greatsword",
+    "id": "base:Ritual Sword",
+    "text": "Ritual Sword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Ultra Greatsword",
-    "text": "Ultra Greatsword",
+    "id": "base:Runeforged Arced Blade",
+    "text": "Runeforged Arced Blade",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Ancient Longsword",
-    "text": "[DNT] Ancient Longsword",
+    "id": "base:Runeforged Bastard Sword",
+    "text": "Runeforged Bastard Sword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Carved Greatsword",
-    "text": "[DNT] Carved Greatsword",
+    "id": "base:Runemastered Vampiric Longsword",
+    "text": "Runemastered Vampiric Longsword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Crested Greatsword",
-    "text": "[DNT] Crested Greatsword",
+    "id": "base:Saw Blade",
+    "text": "Saw Blade",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Ferric Greatsword",
-    "text": "[DNT] Ferric Greatsword",
+    "id": "base:Twilight Longsword",
+    "text": "Twilight Longsword",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Holy Greatblade",
-    "text": "[DNT] Holy Greatblade",
+    "id": "base:Tyrant Blade",
+    "text": "Tyrant Blade",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Jagged Greatsword",
-    "text": "[DNT] Jagged Greatsword",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Midnight Greatsword",
-    "text": "[DNT] Midnight Greatsword",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Wide Greatsword",
-    "text": "[DNT] Wide Greatsword",
+    "id": "base:Vampiric Longsword",
+    "text": "Vampiric Longsword",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -17977,12 +18676,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -18021,14 +18720,6 @@
     "kind": "suffix",
     "min": null,
     "max": null
-   },
-   {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
    },
    {
     "id": "StunDamageIncrease",
@@ -18270,7 +18961,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 55
+    "max": 51
    },
    {
     "id": "LocalAddedFireDamageTwoHand",
@@ -18278,7 +18969,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 156
+    "max": 143
    },
    {
     "id": "LocalAddedColdDamageTwoHand",
@@ -18286,7 +18977,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 124
+    "max": 114
    },
    {
     "id": "LocalAddedLightningDamageTwoHand1_",
@@ -18302,7 +18993,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 19
+    "max": 18
    },
    {
     "id": "LocalIncreasedPhysicalDamagePercent",
@@ -18427,12 +19118,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -18471,14 +19162,6 @@
     "kind": "suffix",
     "min": null,
     "max": null
-   },
-   {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
    },
    {
     "id": "StunDamageIncrease",
@@ -18877,12 +19560,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -18923,14 +19606,6 @@
     "max": null
    },
    {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
-   },
-   {
     "id": "StunDamageIncrease",
     "text": "Causes #% increased Stun Buildup",
     "extra": [],
@@ -18945,6 +19620,70 @@
     "kind": "prefix",
     "min": 19,
     "max": 100
+   },
+   {
+    "id": "MaximumRage",
+    "text": "+# to Maximum Rage",
+    "extra": [],
+    "kind": "suffix",
+    "min": 5,
+    "max": 12
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 1 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 2 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "AdditionalFissure",
+    "text": "Skills which create Fissures have a #% chance to create an additional Fissure",
+    "extra": [],
+    "kind": "suffix",
+    "min": 40,
+    "max": 60
+   },
+   {
+    "id": "AftershockChance",
+    "text": "#% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+    "extra": [],
+    "kind": "suffix",
+    "min": 11,
+    "max": 30
+   },
+   {
+    "id": "WarcryEmpowerments",
+    "text": "Warcries Empower an additional Attack",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ArmourBreak",
+    "text": "Break #% increased Armour",
+    "extra": [],
+    "kind": "suffix",
+    "min": 50,
+    "max": 100
+   },
+   {
+    "id": "ChanceForAdditionalEndurance",
+    "text": "#% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
    },
    {
     "id": "base:Akoyan Club",
@@ -19290,7 +20029,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 55
+    "max": 51
    },
    {
     "id": "LocalAddedFireDamageTwoHand",
@@ -19298,7 +20037,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 156
+    "max": 143
    },
    {
     "id": "LocalAddedColdDamageTwoHand",
@@ -19306,7 +20045,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 124
+    "max": 114
    },
    {
     "id": "LocalAddedLightningDamageTwoHand1_",
@@ -19322,7 +20061,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 19
+    "max": 18
    },
    {
     "id": "LocalIncreasedPhysicalDamagePercent",
@@ -19447,12 +20186,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -19493,14 +20232,6 @@
     "max": null
    },
    {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
-   },
-   {
     "id": "StunDamageIncrease",
     "text": "Causes #% increased Stun Buildup",
     "extra": [],
@@ -19515,6 +20246,70 @@
     "kind": "prefix",
     "min": 34,
     "max": 139
+   },
+   {
+    "id": "MaximumRageTwoHand",
+    "text": "+# to Maximum Rage",
+    "extra": [],
+    "kind": "suffix",
+    "min": 8,
+    "max": 18
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 1 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 2 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "AdditionalFissure",
+    "text": "Skills which create Fissures have a #% chance to create an additional Fissure",
+    "extra": [],
+    "kind": "suffix",
+    "min": 40,
+    "max": 60
+   },
+   {
+    "id": "AftershockChance",
+    "text": "#% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+    "extra": [],
+    "kind": "suffix",
+    "min": 11,
+    "max": 30
+   },
+   {
+    "id": "WarcryEmpowerments",
+    "text": "Warcries Empower an additional Attack",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ArmourBreak",
+    "text": "Break #% increased Armour",
+    "extra": [],
+    "kind": "suffix",
+    "min": 50,
+    "max": 100
+   },
+   {
+    "id": "ChanceForAdditionalEndurance",
+    "text": "#% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
    },
    {
     "id": "base:Aberrant Sledge",
@@ -20089,12 +20884,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -20135,14 +20930,6 @@
     "max": null
    },
    {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
-   },
-   {
     "id": "StunDamageIncrease",
     "text": "Causes #% increased Stun Buildup",
     "extra": [],
@@ -20159,6 +20946,30 @@
     "max": 100
    },
    {
+    "id": "ChanceForAdditionalFrenzy",
+    "text": "#% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
+    "id": "ReducedMovementSpeedPenalty",
+    "text": "#% reduced Movement Speed Penalty from using Skills while moving",
+    "extra": [],
+    "kind": "suffix",
+    "min": -20,
+    "max": -10
+   },
+   {
+    "id": "DamagingAilmentMagnitude",
+    "text": "#% increased Magnitude of Damaging Ailments you inflict",
+    "extra": [],
+    "kind": "suffix",
+    "min": 20,
+    "max": 45
+   },
+   {
     "id": "base:Akoyan Spear",
     "text": "Akoyan Spear",
     "extra": [],
@@ -20169,6 +20980,14 @@
    {
     "id": "base:Barbed Spear",
     "text": "Barbed Spear",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Bladed Spear",
+    "text": "Bladed Spear",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -20423,8 +21242,8 @@
     "max": null
    },
    {
-    "id": "base:Sword Spear",
-    "text": "Sword Spear",
+    "id": "base:Temple Spear",
+    "text": "Temple Spear",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -20667,12 +21486,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -20713,14 +21532,6 @@
     "max": null
    },
    {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
-   },
-   {
     "id": "StunDamageIncrease",
     "text": "Causes #% increased Stun Buildup",
     "extra": [],
@@ -20737,12 +21548,28 @@
     "max": 100
    },
    {
-    "id": "base:Arcane Dirk",
-    "text": "Arcane Dirk",
+    "id": "DamagingAilmentMagnitude",
+    "text": "#% increased Magnitude of Damaging Ailments you inflict",
     "extra": [],
-    "kind": "base",
+    "kind": "suffix",
+    "min": 20,
+    "max": 45
+   },
+   {
+    "id": "MaximumShades",
+    "text": "+1 to Shade Limit",
+    "extra": [],
+    "kind": "suffix",
     "min": null,
     "max": null
+   },
+   {
+    "id": "MaximumDarkness",
+    "text": "+# to Maximum Darkness",
+    "extra": [],
+    "kind": "suffix",
+    "min": 3,
+    "max": 10
    },
    {
     "id": "base:Bloodletting Dagger",
@@ -20753,8 +21580,24 @@
     "max": null
    },
    {
+    "id": "base:Charged Dirk",
+    "text": "Charged Dirk",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Cinquedea",
     "text": "Cinquedea",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Crescent Dagger",
+    "text": "Crescent Dagger",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -20785,8 +21628,16 @@
     "max": null
    },
    {
-    "id": "base:Kris Knife",
-    "text": "Kris Knife",
+    "id": "base:Hexed Blade",
+    "text": "Hexed Blade",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Honed Dagger",
+    "text": "Honed Dagger",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -20795,6 +21646,14 @@
    {
     "id": "base:Mail Breaker",
     "text": "Mail Breaker",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Midnight Dirk",
+    "text": "Midnight Dirk",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -20817,8 +21676,40 @@
     "max": null
    },
    {
+    "id": "base:Ornate Knife",
+    "text": "Ornate Knife",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Parrying Dagger",
     "text": "Parrying Dagger",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Phantom Kris",
+    "text": "Phantom Kris",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Plate Piercer",
+    "text": "Plate Piercer",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Ritual Dagger",
+    "text": "Ritual Dagger",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -20841,64 +21732,402 @@
     "max": null
    },
    {
-    "id": "base:[DNT] Carving Knife",
-    "text": "[DNT] Carving Knife",
+    "id": "base:Spectral Kris",
+    "text": "Spectral Kris",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Crescent Dagger",
-    "text": "[DNT] Crescent Dagger",
+    "id": "base:Storm Dagger",
+    "text": "Storm Dagger",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Crystalline Dagger",
-    "text": "[DNT] Crystalline Dagger",
+    "id": "base:Winged Dagger",
+    "text": "Winged Dagger",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   }
+  ],
+  "Item:Claw": [
+   {
+    "id": "Dexterity",
+    "text": "+# to Dexterity",
+    "extra": [],
+    "kind": "suffix",
+    "min": 5,
+    "max": 33
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "15% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "20% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "25% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "30% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedLocalAttributeRequirements",
+    "text": "35% reduced Attribute Requirements",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "LocalAddedPhysicalDamage",
+    "text": "Adds # to # Physical Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 1,
+    "max": 39
+   },
+   {
+    "id": "LocalAddedFireDamage",
+    "text": "Adds # to # Fire Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 1,
+    "max": 101
+   },
+   {
+    "id": "LocalAddedColdDamage",
+    "text": "Adds # to # Cold Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 1,
+    "max": 81
+   },
+   {
+    "id": "LocalAddedLightningDamage",
+    "text": "Adds 1 to # Lightning Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 1,
+    "max": 1
+   },
+   {
+    "id": "LocalAddedLightningDamage",
+    "text": "Adds # to # Lightning Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 1,
+    "max": 12
+   },
+   {
+    "id": "LocalIncreasedPhysicalDamagePercent",
+    "text": "#% increased Physical Damage",
+    "extra": [
+     "+# to Accuracy Rating"
+    ],
+    "kind": "prefix",
+    "min": 15,
+    "max": 179
+   },
+   {
+    "id": "GlobalMeleeSkillGemLevelWeapon",
+    "text": "+1 to Level of all Melee Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalMeleeSkillGemLevelWeapon",
+    "text": "+2 to Level of all Melee Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalMeleeSkillGemLevelWeapon",
+    "text": "+3 to Level of all Melee Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalMeleeSkillGemLevelWeapon",
+    "text": "+4 to Level of all Melee Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "LifeLeechLocal",
+    "text": "Leeches #% of Physical Damage as Life",
+    "extra": [],
+    "kind": "suffix",
+    "min": 600,
+    "max": 990
+   },
+   {
+    "id": "ManaLeechLocal",
+    "text": "Leeches #% of Physical Damage as Mana",
+    "extra": [],
+    "kind": "suffix",
+    "min": 500,
+    "max": 890
+   },
+   {
+    "id": "LifeGainedFromEnemyDeath",
+    "text": "Gain # Life per enemy killed",
+    "extra": [],
+    "kind": "suffix",
+    "min": 4,
+    "max": 84
+   },
+   {
+    "id": "ManaGainedFromEnemyDeath",
+    "text": "Gain # Mana per enemy killed",
+    "extra": [],
+    "kind": "suffix",
+    "min": 2,
+    "max": 45
+   },
+   {
+    "id": "LifeGainPerTargetLocal",
+    "text": "Grants 2 Life per Enemy Hit",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "LifeGainPerTargetLocal",
+    "text": "Grants 3 Life per Enemy Hit",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "LifeGainPerTargetLocal",
+    "text": "Grants 4 Life per Enemy Hit",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "LifeGainPerTargetLocal",
+    "text": "Grants 5 Life per Enemy Hit",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "LocalIncreasedAttackSpeed",
+    "text": "#% increased Attack Speed",
+    "extra": [],
+    "kind": "suffix",
+    "min": 5,
+    "max": 28
+   },
+   {
+    "id": "LocalIncreasedAccuracy",
+    "text": "+# to Accuracy Rating",
+    "extra": [],
+    "kind": "prefix",
+    "min": 11,
+    "max": 550
+   },
+   {
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
+    "extra": [],
+    "kind": "suffix",
+    "min": 10,
+    "max": 66
+   },
+   {
+    "id": "LocalCriticalMultiplier",
+    "text": "+#% to Critical Damage Bonus",
+    "extra": [],
+    "kind": "suffix",
+    "min": 10,
+    "max": 25
+   },
+   {
+    "id": "LocalLightRadiusAndAccuracy",
+    "text": "5% increased Light Radius",
+    "extra": [
+     "+# to Accuracy Rating"
+    ],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "LocalLightRadiusAndAccuracy",
+    "text": "10% increased Light Radius",
+    "extra": [
+     "+# to Accuracy Rating"
+    ],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "LocalLightRadiusAndAccuracy",
+    "text": "15% increased Light Radius",
+    "extra": [
+     "+# to Accuracy Rating"
+    ],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "StunDamageIncrease",
+    "text": "Causes #% increased Stun Buildup",
+    "extra": [],
+    "kind": "suffix",
+    "min": 21,
+    "max": 80
+   },
+   {
+    "id": "WeaponElementalDamage",
+    "text": "#% increased Elemental Damage with Attacks",
+    "extra": [],
+    "kind": "prefix",
+    "min": 19,
+    "max": 100
+   },
+   {
+    "id": "base:Arced Claw",
+    "text": "Arced Claw",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Hag Knife",
-    "text": "[DNT] Hag Knife",
+    "id": "base:Armoured Claw",
+    "text": "Armoured Claw",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Intricade Knife",
-    "text": "[DNT] Intricade Knife",
+    "id": "base:Crude Claw",
+    "text": "Crude Claw",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Midnight Dagger",
-    "text": "[DNT] Midnight Dagger",
+    "id": "base:Edged Claw",
+    "text": "Edged Claw",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Prominent Dagger",
-    "text": "[DNT] Prominent Dagger",
+    "id": "base:Forked Claw",
+    "text": "Forked Claw",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:[DNT] Ritualistic Dagger",
-    "text": "[DNT] Ritualistic Dagger",
+    "id": "base:Hooked Claw",
+    "text": "Hooked Claw",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Pict Claw",
+    "text": "Pict Claw",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Piercing Claw",
+    "text": "Piercing Claw",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Plated Claw",
+    "text": "Plated Claw",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Razorglass Claw",
+    "text": "Razorglass Claw",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Sharktooth Claw",
+    "text": "Sharktooth Claw",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Talon Claw",
+    "text": "Talon Claw",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Wolfbone Claw",
+    "text": "Wolfbone Claw",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -20968,7 +22197,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 55
+    "max": 51
    },
    {
     "id": "LocalAddedFireDamageTwoHand",
@@ -20976,7 +22205,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 156
+    "max": 143
    },
    {
     "id": "LocalAddedColdDamageTwoHand",
@@ -20984,7 +22213,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 124
+    "max": 114
    },
    {
     "id": "LocalAddedLightningDamageTwoHand1_",
@@ -21000,7 +22229,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 19
+    "max": 18
    },
    {
     "id": "LocalIncreasedPhysicalDamagePercent",
@@ -21125,12 +22354,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -21171,14 +22400,6 @@
     "max": null
    },
    {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
-   },
-   {
     "id": "StunDamageIncrease",
     "text": "Causes #% increased Stun Buildup",
     "extra": [],
@@ -21195,8 +22416,24 @@
     "max": 139
    },
    {
+    "id": "ChanceForAdditionalPower",
+    "text": "#% chance when you gain a Power Charge to gain an additional Power Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
     "id": "base:Aegis Quarterstaff",
     "text": "Aegis Quarterstaff",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Aeonic Quarterstaff",
+    "text": "Aeonic Quarterstaff",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -21317,6 +22554,14 @@
    {
     "id": "base:Lunar Quarterstaff",
     "text": "Lunar Quarterstaff",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Pious Quarterstaff",
+    "text": "Pious Quarterstaff",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -21469,14 +22714,6 @@
    {
     "id": "base:Wrapped Quarterstaff",
     "text": "Wrapped Quarterstaff",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Wyrm Quarterstaff",
-    "text": "Wyrm Quarterstaff",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -21703,12 +22940,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -21747,14 +22984,6 @@
     "kind": "suffix",
     "min": null,
     "max": null
-   },
-   {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
    },
    {
     "id": "StunDamageIncrease",
@@ -21999,284 +23228,196 @@
     "max": null
    },
    {
-    "id": "SpellDamageOnWeapon",
-    "text": "#% increased Spell Damage",
+    "id": "MoreSpellDamageOnWeapon",
+    "text": "#% more Spell Damage",
     "extra": [
      "+# to maximum Mana"
     ],
     "kind": "prefix",
-    "min": 15,
-    "max": 119
+    "min": 9,
+    "max": 57
    },
    {
-    "id": "FireDamagePrefixOnWeapon",
-    "text": "#% increased Fire Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 119
-   },
-   {
-    "id": "ColdDamagePrefixOnWeapon",
-    "text": "#% increased Cold Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 119
-   },
-   {
-    "id": "LightningDamagePrefixOnWeapon1_",
-    "text": "#% increased Lightning Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 119
-   },
-   {
-    "id": "ChaosDamagePrefixOnWeapon",
-    "text": "#% increased Chaos Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 119
-   },
-   {
-    "id": "PhysicalDamagePrefixOnWeapon",
-    "text": "#% increased Spell Physical Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 119
-   },
-   {
-    "id": "GlobalSpellGemsLevelWeapon",
+    "id": "GlobalSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalSpellGemsLevelWeapon",
+    "id": "GlobalSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalSpellGemsLevelWeapon",
+    "id": "GlobalSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalSpellGemsLevelWeapon",
-    "text": "+4 to Level of all Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalFireSpellGemsLevelWeapon",
+    "id": "GlobalFireSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
+    "id": "GlobalFireSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
+    "id": "GlobalFireSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
+    "id": "GlobalFireSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Fire Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalColdSpellGemsLevelWeapon",
+    "id": "GlobalColdSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelWeapon",
+    "id": "GlobalColdSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelWeapon",
+    "id": "GlobalColdSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelWeapon",
+    "id": "GlobalColdSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Cold Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
+    "id": "GlobalLightningSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
+    "id": "GlobalLightningSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
+    "id": "GlobalLightningSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
+    "id": "GlobalLightningSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Lightning Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
+    "id": "GlobalChaosSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
+    "id": "GlobalChaosSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
+    "id": "GlobalChaosSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
+    "id": "GlobalChaosSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Chaos Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Physical Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
@@ -22310,7 +23451,7 @@
     "extra": [],
     "kind": "suffix",
     "min": 9,
-    "max": 35
+    "max": 30
    },
    {
     "id": "SpellCriticalStrikeChance",
@@ -22407,6 +23548,70 @@
     "max": 30
    },
    {
+    "id": "ChanceForAdditionalPower",
+    "text": "#% chance when you gain a Power Charge to gain an additional Power Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
+    "id": "CurseMagnitude",
+    "text": "#% increased Curse Magnitudes",
+    "extra": [],
+    "kind": "suffix",
+    "min": 13,
+    "max": 25
+   },
+   {
+    "id": "WitherEffect",
+    "text": "#% increased Withered Magnitude",
+    "extra": [],
+    "kind": "suffix",
+    "min": 19,
+    "max": 37
+   },
+   {
+    "id": "DecayGain",
+    "text": "#% increased Decay inflicted",
+    "extra": [],
+    "kind": "suffix",
+    "min": 31,
+    "max": 57
+   },
+   {
+    "id": "ExposureEffect",
+    "text": "#% increased Exposure Effect",
+    "extra": [],
+    "kind": "suffix",
+    "min": 25,
+    "max": 55
+   },
+   {
+    "id": "MaximumInfusions",
+    "text": "+1 to maximum number of Elemental Infusions",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumInfusions",
+    "text": "+2 to maximum number of Elemental Infusions",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "SpellChanceForTwoAdditionalProjectiles",
+    "text": "#% chance for Spell Skills to fire 2 additional Projectiles",
+    "extra": [],
+    "kind": "suffix",
+    "min": 10,
+    "max": 20
+   },
+   {
     "id": "base:Acrid Wand",
     "text": "Acrid Wand",
     "extra": [],
@@ -22489,6 +23694,14 @@
    {
     "id": "base:Runic Fork",
     "text": "Runic Fork",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Searing Wand",
+    "text": "Searing Wand",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -22593,244 +23806,244 @@
     "max": null
    },
    {
-    "id": "SpellDamageOnTwoHandWeapon",
-    "text": "#% increased Spell Damage",
+    "id": "MoreSpellDamageOnTwoHandWeapon",
+    "text": "#% more Spell Damage",
     "extra": [
      "+# to maximum Mana"
     ],
     "kind": "prefix",
-    "min": 30,
-    "max": 238
+    "min": 11,
+    "max": 99
    },
    {
-    "id": "FireDamagePrefixOnTwoHandWeapon",
-    "text": "#% increased Fire Damage",
+    "id": "GlobalSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+1 to Level of all Spell Skills",
     "extra": [],
     "kind": "prefix",
-    "min": 50,
-    "max": 238
+    "min": null,
+    "max": null
    },
    {
-    "id": "ColdDamagePrefixOnTwoHandWeapon",
-    "text": "#% increased Cold Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 50,
-    "max": 238
-   },
-   {
-    "id": "LightningDamagePrefixOnTwoHandWeapon",
-    "text": "#% increased Lightning Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 50,
-    "max": 238
-   },
-   {
-    "id": "ChaosDamagePrefixOnTwoHandWeapon",
-    "text": "#% increased Chaos Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 50,
-    "max": 238
-   },
-   {
-    "id": "PhysicalDamagePrefixOnTwoHandWeapon",
-    "text": "#% increased Spell Physical Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 50,
-    "max": 238
-   },
-   {
-    "id": "GlobalSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+2 to Level of all Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+3 to Level of all Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+4 to Level of all Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": 5,
-    "max": 6
-   },
-   {
-    "id": "GlobalFireSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalFireSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+1 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalFireSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+2 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Fire Spell Skills",
+    "id": "GlobalFireSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+3 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
-   },
-   {
-    "id": "GlobalFireSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Fire Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalFireSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+4 to Level of all Fire Spell Skills",
+    "extra": [],
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalFireSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Fire Spell Skills",
+    "extra": [],
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalColdSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+1 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalColdSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+2 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Cold Spell Skills",
+    "id": "GlobalColdSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+3 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
-   },
-   {
-    "id": "GlobalColdSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Cold Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalColdSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+4 to Level of all Cold Spell Skills",
+    "extra": [],
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalColdSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Cold Spell Skills",
+    "extra": [],
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalLightningSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+1 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalLightningSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+2 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Lightning Spell Skills",
+    "id": "GlobalLightningSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+3 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
-   },
-   {
-    "id": "GlobalLightningSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Lightning Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalLightningSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+4 to Level of all Lightning Spell Skills",
+    "extra": [],
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalLightningSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Lightning Spell Skills",
+    "extra": [],
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalChaosSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+1 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalChaosSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+2 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Chaos Spell Skills",
+    "id": "GlobalChaosSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+3 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
-   },
-   {
-    "id": "GlobalChaosSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Chaos Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalChaosSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+4 to Level of all Chaos Spell Skills",
+    "extra": [],
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalChaosSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Chaos Spell Skills",
+    "extra": [],
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+1 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeaponPrefix",
     "text": "+2 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Physical Spell Skills",
+    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+3 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
+    "kind": "prefix",
+    "min": null,
+    "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Physical Spell Skills",
+    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+4 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Physical Spell Skills",
+    "extra": [],
+    "kind": "prefix",
     "min": null,
     "max": null
    },
@@ -22864,7 +24077,7 @@
     "extra": [],
     "kind": "suffix",
     "min": 14,
-    "max": 52
+    "max": 48
    },
    {
     "id": "SpellCriticalStrikeChanceTwoHand",
@@ -22961,6 +24174,70 @@
     "max": 60
    },
    {
+    "id": "ChanceForAdditionalPower",
+    "text": "#% chance when you gain a Power Charge to gain an additional Power Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
+    "id": "CurseMagnitude",
+    "text": "#% increased Curse Magnitudes",
+    "extra": [],
+    "kind": "suffix",
+    "min": 13,
+    "max": 25
+   },
+   {
+    "id": "WitherEffect",
+    "text": "#% increased Withered Magnitude",
+    "extra": [],
+    "kind": "suffix",
+    "min": 19,
+    "max": 37
+   },
+   {
+    "id": "DecayGain",
+    "text": "#% increased Decay inflicted",
+    "extra": [],
+    "kind": "suffix",
+    "min": 31,
+    "max": 57
+   },
+   {
+    "id": "ExposureEffect",
+    "text": "#% increased Exposure Effect",
+    "extra": [],
+    "kind": "suffix",
+    "min": 25,
+    "max": 55
+   },
+   {
+    "id": "MaximumInfusions",
+    "text": "+1 to maximum number of Elemental Infusions",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "MaximumInfusions",
+    "text": "+2 to maximum number of Elemental Infusions",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "SpellChanceForTwoAdditionalProjectiles",
+    "text": "#% chance for Spell Skills to fire 2 additional Projectiles",
+    "extra": [],
+    "kind": "suffix",
+    "min": 10,
+    "max": 20
+   },
+   {
     "id": "base:Ashen Staff",
     "text": "Ashen Staff",
     "extra": [],
@@ -22979,6 +24256,14 @@
    {
     "id": "base:Dark Staff",
     "text": "Dark Staff",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Druidic Staff",
+    "text": "Druidic Staff",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -23073,16 +24358,16 @@
     "max": null
    },
    {
-    "id": "base:Sanctified Staff",
-    "text": "Sanctified Staff",
+    "id": "base:Rotwood Oar",
+    "text": "Rotwood Oar",
     "extra": [],
     "kind": "base",
     "min": null,
     "max": null
    },
    {
-    "id": "base:Spriggan Staff",
-    "text": "Spriggan Staff",
+    "id": "base:Sanctified Staff",
+    "text": "Sanctified Staff",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -23097,16 +24382,8 @@
     "max": null
    },
    {
-    "id": "base:[DNT] Cragbreaker Staff",
-    "text": "[DNT] Cragbreaker Staff",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:[DNT] Driftwood Oar",
-    "text": "[DNT] Driftwood Oar",
+    "id": "base:[DNT-UNUSED] Unused Staff",
+    "text": "[DNT-UNUSED] Unused Staff",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -23235,34 +24512,34 @@
     "max": 119
    },
    {
-    "id": "GlobalMinionSpellSkillGemLevelWeapon",
+    "id": "GlobalMinionSpellSkillGemLevelWeaponPrefix",
     "text": "+1 to Level of all Minion Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalMinionSpellSkillGemLevelWeapon",
+    "id": "GlobalMinionSpellSkillGemLevelWeaponPrefix",
     "text": "+2 to Level of all Minion Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalMinionSpellSkillGemLevelWeapon",
+    "id": "GlobalMinionSpellSkillGemLevelWeaponPrefix",
     "text": "+3 to Level of all Minion Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalMinionSpellSkillGemLevelWeapon",
+    "id": "GlobalMinionSpellSkillGemLevelWeaponPrefix",
     "text": "+4 to Level of all Minion Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
@@ -23379,6 +24656,14 @@
     "max": null
    },
    {
+    "id": "base:Chronal Sceptre",
+    "text": "Chronal Sceptre",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Clasped Sceptre",
     "text": "Clasped Sceptre",
     "extra": [],
@@ -23429,14 +24714,6 @@
    {
     "id": "base:Omen Sceptre",
     "text": "Omen Sceptre",
-    "extra": [],
-    "kind": "base",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "base:Pious Sceptre",
-    "text": "Pious Sceptre",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -23687,12 +24964,12 @@
     "max": 650
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -23734,7 +25011,7 @@
    },
    {
     "id": "AdditionalArrowChance",
-    "text": "+#% Surpassing chance to fire an additional Arrow",
+    "text": "Bow Attacks have +#% Surpassing chance to fire an additional Projectile",
     "extra": [],
     "kind": "suffix",
     "min": 25,
@@ -23747,6 +25024,30 @@
     "kind": "prefix",
     "min": 19,
     "max": 100
+   },
+   {
+    "id": "ChanceForAdditionalFrenzy",
+    "text": "#% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
+    "id": "ReducedMovementSpeedPenalty",
+    "text": "#% reduced Movement Speed Penalty from using Skills while moving",
+    "extra": [],
+    "kind": "suffix",
+    "min": -20,
+    "max": -10
+   },
+   {
+    "id": "DamagingAilmentMagnitude",
+    "text": "#% increased Magnitude of Damaging Ailments you inflict",
+    "extra": [],
+    "kind": "suffix",
+    "min": 20,
+    "max": 45
    },
    {
     "id": "base:Adherent Bow",
@@ -23767,6 +25068,14 @@
    {
     "id": "base:Cavalry Bow",
     "text": "Cavalry Bow",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Chieftain Bow",
+    "text": "Chieftain Bow",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -23997,6 +25306,14 @@
     "max": null
    },
    {
+    "id": "base:Warbow",
+    "text": "Warbow",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Warden Bow",
     "text": "Warden Bow",
     "extra": [],
@@ -24084,7 +25401,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 55
+    "max": 51
    },
    {
     "id": "LocalAddedFireDamageTwoHand",
@@ -24092,7 +25409,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 156
+    "max": 143
    },
    {
     "id": "LocalAddedColdDamageTwoHand",
@@ -24100,7 +25417,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 124
+    "max": 114
    },
    {
     "id": "LocalAddedLightningDamageTwoHand1_",
@@ -24116,7 +25433,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 19
+    "max": 18
    },
    {
     "id": "LocalIncreasedPhysicalDamagePercent",
@@ -24241,12 +25558,12 @@
     "max": 650
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -24311,6 +25628,22 @@
     "max": 139
    },
    {
+    "id": "ReducedMovementSpeedPenalty",
+    "text": "#% reduced Movement Speed Penalty from using Skills while moving",
+    "extra": [],
+    "kind": "suffix",
+    "min": -20,
+    "max": -10
+   },
+   {
+    "id": "DamagingAilmentMagnitude",
+    "text": "#% increased Magnitude of Damaging Ailments you inflict",
+    "extra": [],
+    "kind": "suffix",
+    "min": 20,
+    "max": 45
+   },
+   {
     "id": "GrenadeSkillAdditionalCooldownUse",
     "text": "Grenade Skills have +1 Cooldown Use",
     "extra": [],
@@ -24321,6 +25654,14 @@
    {
     "id": "GrenadeSkillAdditionalCooldownUse",
     "text": "Grenade Skills have +2 Cooldown Uses",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GrenadeSkillAdditionalCooldownUse",
+    "text": "Grenade Skills have +3 Cooldown Uses",
     "extra": [],
     "kind": "suffix",
     "min": null,
@@ -24391,6 +25732,14 @@
     "max": null
    },
    {
+    "id": "base:Conscripted Instrument",
+    "text": "Conscripted Instrument",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Construct Crossbow",
     "text": "Construct Crossbow",
     "extra": [],
@@ -24455,6 +25804,14 @@
     "max": null
    },
    {
+    "id": "base:Extravagant Crossbow",
+    "text": "Extravagant Crossbow",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
     "id": "base:Flexed Crossbow",
     "text": "Flexed Crossbow",
     "extra": [],
@@ -24465,6 +25822,22 @@
    {
     "id": "base:Gemini Crossbow",
     "text": "Gemini Crossbow",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Infernal Crossbow",
+    "text": "Infernal Crossbow",
+    "extra": [],
+    "kind": "base",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "base:Intricate Crossbow",
+    "text": "Intricate Crossbow",
     "extra": [],
     "kind": "base",
     "min": null,
@@ -24686,7 +26059,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 55
+    "max": 51
    },
    {
     "id": "LocalAddedFireDamageTwoHand",
@@ -24694,7 +26067,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 156
+    "max": 143
    },
    {
     "id": "LocalAddedColdDamageTwoHand",
@@ -24702,7 +26075,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 2,
-    "max": 124
+    "max": 114
    },
    {
     "id": "LocalAddedLightningDamageTwoHand1_",
@@ -24718,7 +26091,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 19
+    "max": 18
    },
    {
     "id": "LocalIncreasedPhysicalDamagePercent",
@@ -24843,12 +26216,12 @@
     "max": 550
    },
    {
-    "id": "LocalCriticalStrikeChance",
-    "text": "+#% to Critical Hit Chance",
+    "id": "LocalIncreasedCriticalStrikeChance",
+    "text": "#% increased Critical Hit Chance",
     "extra": [],
     "kind": "suffix",
-    "min": 101,
-    "max": 500
+    "min": 10,
+    "max": 66
    },
    {
     "id": "LocalCriticalMultiplier",
@@ -24889,14 +26262,6 @@
     "max": null
    },
    {
-    "id": "StunDuration",
-    "text": "#% increased Stun Duration",
-    "extra": [],
-    "kind": "suffix",
-    "min": 11,
-    "max": 30
-   },
-   {
     "id": "StunDamageIncrease",
     "text": "Causes #% increased Stun Buildup",
     "extra": [],
@@ -24911,6 +26276,62 @@
     "kind": "prefix",
     "min": 34,
     "max": 139
+   },
+   {
+    "id": "MaximumRageTwoHand",
+    "text": "+# to Maximum Rage",
+    "extra": [],
+    "kind": "suffix",
+    "min": 8,
+    "max": 18
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 1 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GloryOnKill",
+    "text": "Generate 2 Glory when you kill an enemy",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "WarcryEmpowerments",
+    "text": "Warcries Empower an additional Attack",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ChanceForAdditionalEndurance",
+    "text": "#% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
+    "id": "ChanceForAdditionalPower",
+    "text": "#% chance when you gain a Power Charge to gain an additional Power Charge",
+    "extra": [],
+    "kind": "suffix",
+    "min": 30,
+    "max": 50
+   },
+   {
+    "id": "DruidShapeshiftEffect",
+    "text": "#% increased bonuses gained from Shapeshifting forms",
+    "extra": [],
+    "kind": "suffix",
+    "min": 10,
+    "max": 30
    },
    {
     "id": "base:Alpha Talisman",
@@ -25224,7 +26645,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 10,
-    "max": 214
+    "max": 250
    },
    {
     "id": "LocalIncreasedArmourAndLife",
@@ -25453,14 +26874,6 @@
     "max": 28
    },
    {
-    "id": "CriticalMultiplier",
-    "text": "#% increased Critical Damage Bonus",
-    "extra": [],
-    "kind": "suffix",
-    "min": 10,
-    "max": 39
-   },
-   {
     "id": "MovementVelocity",
     "text": "10% increased Movement Speed",
     "extra": [],
@@ -25515,54 +26928,6 @@
     "kind": "suffix",
     "min": 3,
     "max": 18
-   },
-   {
-    "id": "ReducedExtraDamageFromCrits1___",
-    "text": "Hits against you have #% reduced Critical Damage Bonus",
-    "extra": [],
-    "kind": "suffix",
-    "min": 21,
-    "max": 54
-   },
-   {
-    "id": "AdditionalPhysicalDamageReduction",
-    "text": "4% additional Physical Damage Reduction",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "AdditionalPhysicalDamageReduction",
-    "text": "5% additional Physical Damage Reduction",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "AdditionalPhysicalDamageReduction",
-    "text": "6% additional Physical Damage Reduction",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "AdditionalPhysicalDamageReduction",
-    "text": "7% additional Physical Damage Reduction",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "AdditionalPhysicalDamageReduction5_",
-    "text": "8% additional Physical Damage Reduction",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
    },
    {
     "id": "MaximumFireResist",
@@ -25677,68 +27042,68 @@
     "max": null
    },
    {
-    "id": "SpellDamageOnWeapon",
-    "text": "#% increased Spell Damage",
-    "extra": [
-     "+# to maximum Mana"
-    ],
-    "kind": "prefix",
-    "min": 3,
-    "max": 238
-   },
-   {
-    "id": "FireDamagePrefixOnWeapon",
-    "text": "#% increased Fire Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 3,
-    "max": 238
-   },
-   {
-    "id": "ColdDamagePrefixOnWeapon",
-    "text": "#% increased Cold Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 3,
-    "max": 238
-   },
-   {
-    "id": "LightningDamagePrefixOnWeapon1_",
-    "text": "#% increased Lightning Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 3,
-    "max": 238
-   },
-   {
-    "id": "ChaosDamagePrefixOnWeapon",
-    "text": "#% increased Chaos Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 3,
-    "max": 238
-   },
-   {
-    "id": "PhysicalDamagePrefixOnWeapon",
-    "text": "#% increased Spell Physical Damage",
-    "extra": [],
-    "kind": "prefix",
-    "min": 25,
-    "max": 238
-   },
-   {
-    "id": "GlobalSpellGemsLevel",
-    "text": "+1 to Level of all Spell Skills",
+    "id": "AdditionalPhysicalDamageReduction",
+    "text": "4% additional Physical Damage Reduction",
     "extra": [],
     "kind": "suffix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalSpellGemsLevel",
-    "text": "+2 to Level of all Spell Skills",
+    "id": "AdditionalPhysicalDamageReduction",
+    "text": "5% additional Physical Damage Reduction",
     "extra": [],
     "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "AdditionalPhysicalDamageReduction",
+    "text": "6% additional Physical Damage Reduction",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "AdditionalPhysicalDamageReduction",
+    "text": "7% additional Physical Damage Reduction",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "AdditionalPhysicalDamageReduction5_",
+    "text": "8% additional Physical Damage Reduction",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "ReducedExtraDamageFromCrits1___",
+    "text": "Hits against you have #% reduced Critical Damage Bonus",
+    "extra": [],
+    "kind": "suffix",
+    "min": 21,
+    "max": 54
+   },
+   {
+    "id": "MoreSpellDamageOnFocus",
+    "text": "#% more Spell Damage",
+    "extra": [
+     "+# to maximum Mana"
+    ],
+    "kind": "prefix",
+    "min": 9,
+    "max": 99
+   },
+   {
+    "id": "GlobalSpellGemsLevelFociPrefix",
+    "text": "+1 to Level of all Spell Skills",
+    "extra": [],
+    "kind": "prefix",
     "min": null,
     "max": null
    },
@@ -25748,7 +27113,7 @@
     "extra": [],
     "kind": "suffix",
     "min": 9,
-    "max": 52
+    "max": 48
    },
    {
     "id": "SpellCriticalStrikeMultiplier",
@@ -25765,6 +27130,38 @@
     "kind": "suffix",
     "min": 2,
     "max": 24
+   },
+   {
+    "id": "FireDamagePercent",
+    "text": "#% increased Fire Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 8,
+    "max": 40
+   },
+   {
+    "id": "ColdDamagePercent",
+    "text": "#% increased Cold Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 8,
+    "max": 40
+   },
+   {
+    "id": "LightningDamagePercent",
+    "text": "#% increased Lightning Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 8,
+    "max": 40
+   },
+   {
+    "id": "ChaosDamagePercent",
+    "text": "#% increased Chaos Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 8,
+    "max": 40
    },
    {
     "id": "MaximumLifeIncrease",
@@ -25784,6 +27181,14 @@
    },
    {
     "id": "GlobalSpellGemsLevel",
+    "text": "+2 to Level of all Spell Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalSpellGemsLevel",
     "text": "+3 to Level of all Spell Skills",
     "extra": [],
     "kind": "suffix",
@@ -25793,6 +27198,30 @@
    {
     "id": "GlobalMinionSpellSkillGemLevel",
     "text": "+3 to Level of all Minion Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalTrapSkillGemLevel",
+    "text": "+1 to Level of all Trap Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalTrapSkillGemLevel",
+    "text": "+2 to Level of all Trap Skills",
+    "extra": [],
+    "kind": "suffix",
+    "min": null,
+    "max": null
+   },
+   {
+    "id": "GlobalTrapSkillGemLevel",
+    "text": "+3 to Level of all Trap Skills",
     "extra": [],
     "kind": "suffix",
     "min": null,
@@ -25831,6 +27260,14 @@
     "max": null
    },
    {
+    "id": "CriticalMultiplier",
+    "text": "#% increased Critical Damage Bonus",
+    "extra": [],
+    "kind": "suffix",
+    "min": 10,
+    "max": 39
+   },
+   {
     "id": "DamageTakenGainedAsLife1___",
     "text": "#% of Damage taken Recouped as Life",
     "extra": [],
@@ -25847,6 +27284,14 @@
     "max": 24
    },
    {
+    "id": "SpellDamage",
+    "text": "#% increased Spell Damage",
+    "extra": [],
+    "kind": "prefix",
+    "min": 9,
+    "max": 45
+   },
+   {
     "id": "AttackCriticalStrikeMultiplier",
     "text": "#% increased Critical Damage Bonus for Attack Damage",
     "extra": [],
@@ -25860,7 +27305,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 11,
-    "max": 59
+    "max": 45
    },
    {
     "id": "LocalAddedPhysicalDamage",
@@ -25868,7 +27313,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 55
+    "max": 51
    },
    {
     "id": "LocalAddedFireDamage",
@@ -25876,7 +27321,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 156
+    "max": 143
    },
    {
     "id": "LocalAddedColdDamage",
@@ -25884,7 +27329,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 124
+    "max": 114
    },
    {
     "id": "LocalAddedLightningDamage",
@@ -25900,7 +27345,7 @@
     "extra": [],
     "kind": "prefix",
     "min": 1,
-    "max": 19
+    "max": 18
    },
    {
     "id": "LocalIncreasedPhysicalDamagePercent",
@@ -25969,210 +27414,170 @@
     "max": null
    },
    {
-    "id": "GlobalSpellGemsLevelWeapon",
-    "text": "+4 to Level of all Spell Skills",
+    "id": "ReducedMovementSpeedPenalty",
+    "text": "#% reduced Movement Speed Penalty from using Skills while moving",
     "extra": [],
     "kind": "suffix",
-    "min": null,
-    "max": null
+    "min": -20,
+    "max": -10
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
+    "id": "GlobalFireSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
+    "id": "GlobalFireSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
+    "id": "GlobalFireSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
+    "id": "GlobalFireSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalFireSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Fire Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalColdSpellGemsLevelWeapon",
+    "id": "GlobalColdSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelWeapon",
+    "id": "GlobalColdSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelWeapon",
+    "id": "GlobalColdSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelWeapon",
+    "id": "GlobalColdSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Cold Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
+    "id": "GlobalLightningSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
+    "id": "GlobalLightningSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
+    "id": "GlobalLightningSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
+    "id": "GlobalLightningSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Lightning Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
+    "id": "GlobalChaosSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
+    "id": "GlobalChaosSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
+    "id": "GlobalChaosSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
+    "id": "GlobalChaosSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Chaos Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelWeaponPrefix",
     "text": "+1 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelWeaponPrefix",
     "text": "+2 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelWeaponPrefix",
     "text": "+3 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
+    "id": "GlobalPhysicalSpellGemsLevelWeaponPrefix",
     "text": "+4 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": null,
-    "max": null
-   },
-   {
-    "id": "GlobalPhysicalSpellGemsLevelWeapon",
-    "text": "+5 to Level of all Physical Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
@@ -26201,90 +27606,50 @@
     "max": 60
    },
    {
-    "id": "GlobalSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Spell Skills",
+    "id": "GlobalSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+4 to Level of all Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 5,
-    "max": 6
-   },
-   {
-    "id": "GlobalFireSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Fire Spell Skills",
-    "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
-   },
-   {
-    "id": "GlobalFireSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Fire Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalColdSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Cold Spell Skills",
+    "id": "GlobalFireSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Fire Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
-   },
-   {
-    "id": "GlobalColdSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Cold Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalLightningSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Lightning Spell Skills",
+    "id": "GlobalColdSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Cold Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
-   },
-   {
-    "id": "GlobalLightningSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Lightning Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalChaosSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Chaos Spell Skills",
+    "id": "GlobalLightningSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Lightning Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
-   },
-   {
-    "id": "GlobalChaosSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Chaos Spell Skills",
-    "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeapon",
-    "text": "+# to Level of all Physical Spell Skills",
+    "id": "GlobalChaosSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Chaos Spell Skills",
     "extra": [],
-    "kind": "suffix",
-    "min": 3,
-    "max": 6
+    "kind": "prefix",
+    "min": null,
+    "max": null
    },
    {
-    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeapon",
-    "text": "+7 to Level of all Physical Spell Skills",
+    "id": "GlobalPhysicalSpellGemsLevelTwoHandWeaponPrefix",
+    "text": "+5 to Level of all Physical Spell Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },
@@ -26345,10 +27710,10 @@
     "max": 119
    },
    {
-    "id": "GlobalMinionSpellSkillGemLevelWeapon",
+    "id": "GlobalMinionSpellSkillGemLevelWeaponPrefix",
     "text": "+4 to Level of all Minion Skills",
     "extra": [],
-    "kind": "suffix",
+    "kind": "prefix",
     "min": null,
     "max": null
    },

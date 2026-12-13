@@ -139,11 +139,12 @@ public static class RegexEngine
     // ---- groups ("any skill level") ----------------------------------------
     private const string SkillLevelMarker = "to level of all";
 
-    /// <summary>One entry that stands for every skill-level mod of the given kind ("+N to Level of all X Skills") in the pool,
-    /// whatever the skill type. Null when the pool has fewer than two of them (a group would add nothing).</summary>
-    public static ModEntry? SkillLevelGroup(IReadOnlyList<ModEntry> pool, string kind = "suffix")
+    /// <summary>One entry that stands for every skill-level mod ("+N to Level of all X Skills") in the pool, whatever the skill type and
+    /// whether it is a prefix or a suffix (in 1.0 the spell ones are prefixes on weapons and suffixes on jewellery, and the game's text does
+    /// not tell them apart). Null when the pool has fewer than two of them (a group would add nothing).</summary>
+    public static ModEntry? SkillLevelGroup(IReadOnlyList<ModEntry> pool)
     {
-        var members = pool.Where(m => m.Kind == kind && m.AllLines.Any(l => l.Contains(SkillLevelMarker, StringComparison.OrdinalIgnoreCase))).ToList();
+        var members = pool.Where(m => m.Kind is "prefix" or "suffix" && m.AllLines.Any(l => l.Contains(SkillLevelMarker, StringComparison.OrdinalIgnoreCase))).ToList();
         if (members.Count < 2) return null;
         return new ModEntry("group:skill-levels", "+# to Level of all Skills (any type)", members[0].Category, true,
             new[] { "Matches any \"+# to Level of all … Skills\" modifier, whatever the skill type. The minimum applies to the level bonus." },
