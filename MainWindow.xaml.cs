@@ -49,6 +49,7 @@ public partial class MainWindow : Window
             Updates = new UpdateService(_settings, new SafeDownloader(SafeDownloader.CreateClient(AppInfo.UserAgent))),
             PriceCheck = new PriceCheckController(_settings, economy)
         };
+        TradeRouter.Handler = url => Dispatcher.BeginInvoke(new Action(() => OpenTrade(url)));
         _app.Summon = Summon;
         _app.Restart = RestartApp;
         _app.QuitAll = QuitAllCopies;
@@ -67,6 +68,7 @@ public partial class MainWindow : Window
             new("pob", "Path of Building", "PB", () => _pob = new PobView(_settings)),
             new("ninja", "poe.ninja", "NJ", () => Web("poeninja")),
             new("price", "Price Check", "PC", () => new PriceCheckTab(_app)),
+            new("trade", "Trade", "TR", () => Trade()),
             new("filterblade", "FilterBlade", "FB", () => Web("filterblade")),
             new("settings", "Settings", "⚙", () => new SettingsView(_app), Bottom: true),
         };
@@ -81,6 +83,18 @@ public partial class MainWindow : Window
         Loaded += async (_, _) => await _app.PriceCheck.WarmEconomyAsync();
         if (_settings.RunInTray) EnsureTray();
         _ = RunUpdatesLaterAsync();
+    }
+
+    private UIElement Trade() =>
+        _manifests.TryGetValue("trade", out var m) ? new TradeBrowserView(m, _settings)
+        : new TextBlock { Text = "Missing tool manifest: tools/trade.json", Foreground = (Brush)FindResource("BadBrush"), Margin = new Thickness(16) };
+
+    /// <summary>Brings the app forward, switches to the Trade tab and opens the address in a new tab there.</summary>
+    private void OpenTrade(string url)
+    {
+        BringToCurrentContext(useCursor: false);
+        Select("trade");
+        (_views.TryGetValue("trade", out var v) ? v as TradeBrowserView : null)?.Open(url);
     }
 
     private UIElement Web(string id) =>

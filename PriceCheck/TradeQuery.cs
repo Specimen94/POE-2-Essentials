@@ -11,6 +11,8 @@ public sealed class FilterRow
     public bool Enabled { get; set; }
     public double? Min { get; set; }
     public double? Max { get; set; }
+    /// <summary>A combined value (for example total resistance) rather than one line of the item.</summary>
+    public bool IsTotal { get; init; }
     public bool Usable => Mod.Match is { } m && m.IdsFor(Mod.Kind).Count > 0;
 }
 
@@ -22,6 +24,8 @@ public sealed class TradeOptions
     public bool MatchBase { get; set; } = true;
     public int? MinItemLevel { get; set; }
     public bool MatchCorrupted { get; set; }
+    /// <summary>Show one listing per seller account, so one seller with many listings cannot set the price.</summary>
+    public bool CollapseAccounts { get; set; } = true;
 
     // crafting-base mode
     public string? Rarity { get; set; }       // "nonunique" | "normal" | "magic" | "rare"
@@ -39,7 +43,8 @@ public sealed class TradeOptions
     public int? MaxTier { get; set; }
 }
 
-/// <summary>A waystone property filter such as pack size. FilterId is the key under map_filters.</summary>
+/// <summary>A property filter: a waystone's pack size, an armour's defence, a weapon's damage per second. FilterId is the key under
+/// the filter group named by <see cref="Group"/> (map_filters or equipment_filters).</summary>
 public sealed class PropertyRow
 {
     public required string Label { get; init; }
@@ -47,12 +52,34 @@ public sealed class PropertyRow
     public double Value { get; init; }
     public bool Enabled { get; set; }
     public double? Min { get; set; }
+    public string Group { get; init; } = "map_filters";
+    /// <summary>Decimal places kept in the minimum (0 for whole numbers).</summary>
+    public int Decimals { get; init; }
+    /// <summary>False for values that must match exactly, such as socket counts.</summary>
+    public bool UseSlack { get; init; } = true;
 }
 
 /// <summary>Builds the JSON body for POST /api/trade2/search/{league}. Written from the public API shape.</summary>
 public static class TradeQuery
 {
     public static double Slack(SearchMode m) => m switch { SearchMode.Exact => 0, SearchMode.Close => 0.10, _ => 0.25 };
+
+    /// <summary>The item's own lines, followed (when the stat data is given) by combined totals such as total resistance, unticked.</summary>
+    public static List<FilterRow> DefaultRows(ParsedItem item, SearchMode mode, StatDatabase? db)
+    {
+        var rows = DefaultRows(item, mode);
+        if (db is null) return rows;
+        foreach (var t in PseudoStats.Compute(item))
+        {
+            var mod = new ModLine { Kind = ModKind.Pseudo, Raw = $"{t.Label}: {t.Total.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}  (from {t.Lines} lines)", Normalised = t.StatText, Values = { new ModValue(t.Total, null, null) } };
+            mod.Match = db.Find(mod);
+            if (mod.Match is null) continue;
+            var row = new FilterRow { Mod = mod, IsTotal = true };
+            ApplyMode(row, mode);
+            rows.Add(row);
+        }
+        return rows;
+    }
 
     public static List<FilterRow> DefaultRows(ParsedItem item, SearchMode mode)
     {
@@ -84,6 +111,14 @@ public static class TradeQuery
         else { row.Max = Math.Ceiling(v + slack); row.Min = null; }
     }
 
+    /// <summary>Sets the minimum of a property row from its value and the search mode (rounded down, so the item itself always matches).</summary>
+    public static void ApplyMode(PropertyRow p, SearchMode mode)
+    {
+        double raw = p.Value - (p.UseSlack ? Slack(mode) * Math.Abs(p.Value) : 0);
+        double scale = Math.Pow(10, p.Decimals);
+        p.Min = Math.Floor(raw * scale + 1e-9) / scale;
+    }
+
     public static readonly (string Property, string FilterId)[] WaystoneProperties =
     {
         ("Revives Available", "map_revives"), ("Pack Size", "map_packsize"), ("Magic Monsters", "map_magic_monsters"),
@@ -95,7 +130,7 @@ public static class TradeQuery
         var rows = new List<PropertyRow>();
         foreach (var (prop, id) in WaystoneProperties)
             if (item.NumberProperty(prop) is { } v)
-                rows.Add(new PropertyRow { Label = $"{prop}: {v:0.##}", FilterId = id, Value = v, Min = Math.Floor(v - Slack(mode) * Math.Abs(v)) });
+                { var row = new PropertyRow { Label = $"{prop}: {v:0.##}", FilterId = id, Value = v }; ApplyMode(row, mode); rows.Add(row); }
         return rows;
     }
 
@@ -173,6 +208,7 @@ public static class TradeQuery
         var trade = new JsonObject();
         if (!string.IsNullOrEmpty(opt.Currency)) trade["price"] = new JsonObject { ["option"] = opt.Currency };
         if (!string.IsNullOrEmpty(opt.Indexed)) trade["indexed"] = new JsonObject { ["option"] = opt.Indexed };
+        if (opt.CollapseAccounts) trade["collapse"] = new JsonObject { ["option"] = "true" };
         if (trade.Count > 0) filters["trade_filters"] = new JsonObject { ["filters"] = trade };
 
         var misc = new JsonObject();
@@ -196,8 +232,12 @@ public static class TradeQuery
             if (opt.MaxTier is { } b) tier["max"] = b;
             map["map_tier"] = tier;
         }
-        foreach (var p in props?.Where(p => p.Enabled && p.Min is not null) ?? Enumerable.Empty<PropertyRow>())
-            map[p.FilterId] = new JsonObject { ["min"] = p.Min!.Value };
+        foreach (var g in (props ?? Enumerable.Empty<PropertyRow>()).Where(p => p.Enabled && p.Min is not null).GroupBy(p => p.Group))
+        {
+            var target = g.Key == "map_filters" ? map : new JsonObject();
+            foreach (var p in g) target[p.FilterId] = new JsonObject { ["min"] = p.Min!.Value };
+            if (g.Key != "map_filters") filters[g.Key] = new JsonObject { ["filters"] = target };
+        }
         if (map.Count > 0) filters["map_filters"] = new JsonObject { ["filters"] = map };
 
         var query = new JsonObject { ["status"] = new JsonObject { ["option"] = opt.Status }, ["stats"] = stats, ["filters"] = filters };

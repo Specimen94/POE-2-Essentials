@@ -61,3 +61,8 @@ mismatching checksums, oversized files, look-alike domains, private-network addr
 
 ## Reporting a problem
 Open an issue in the project's GitHub repository, or describe it privately to the maintainer if it could be abused. Do not post sign-in data or logs with personal details.
+
+## Trade tab (0.3.0)
+- Pages load only from pathofexile.com trade paths (`TradeRouter.IsTradeUrl`); typed addresses on other sites open in the user's browser; saved tab lists are re-checked on load and capped at 12.
+- The tab's manifest allows in-app sign-in (same session store as poe.ninja and FilterBlade), but navigation policy is the strict same-site one, so a page cannot take the tab to another site.
+- Item pictures come from a data file mapping names to paths on web.poecdn.com; the path check refuses anything that is not a plain relative path, so a data file cannot make the app contact another host.

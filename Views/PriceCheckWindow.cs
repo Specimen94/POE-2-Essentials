@@ -18,6 +18,10 @@ public sealed class PriceCheckWindow : Window
     private readonly TextBlock _title = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
     private readonly DispatcherTimer _saveTimer = new() { Interval = TimeSpan.FromMilliseconds(500) };
     private bool _closing;
+    private readonly List<ParsedItem> _history = new();   // the last items checked, newest last
+    private int _at = -1;
+    private readonly Button _prev = new() { Content = "◀", ToolTip = "Previous item checked", Padding = new Thickness(8, 2, 8, 2), BorderThickness = new Thickness(0), IsEnabled = false };
+    private readonly Button _next = new() { Content = "▶", ToolTip = "Next item checked", Padding = new Thickness(8, 2, 8, 2), BorderThickness = new Thickness(0), IsEnabled = false };
 
     public PriceCheckWindow(TradeClient client, CurrencyRates rates, StatDatabase stats, EconomyService? economy, PriceCache cache, Settings settings)
     {
@@ -32,11 +36,17 @@ public sealed class PriceCheckWindow : Window
         WindowChrome.SetWindowChrome(this, new WindowChrome { CaptionHeight = 28, ResizeBorderThickness = new Thickness(6), GlassFrameThickness = new Thickness(0), CornerRadius = new CornerRadius(0) });
 
         _panel = new PriceCheckPanel(client, rates, stats, economy, cache);
+        _panel.TradeOpened += () => Hide();   // the search is now open in the Trade tab; get out of its way
         var close = new Button { Content = "✕", Padding = new Thickness(10, 2, 10, 2), BorderThickness = new Thickness(0) };
         WindowChrome.SetIsHitTestVisibleInChrome(close, true);
         close.Click += (_, _) => Hide();
         var bar = new DockPanel { Background = (Brush)Application.Current.FindResource("PanelBrush"), Height = 28 };
-        DockPanel.SetDock(close, Dock.Right); bar.Children.Add(close); bar.Children.Add(_title);
+        DockPanel.SetDock(close, Dock.Right); bar.Children.Add(close);
+        // Right-docked items stack leftwards in the order added: close, then next, then previous reads ◀ ▶ ✕ from the left.
+        foreach (var b in new[] { _next, _prev }) { WindowChrome.SetIsHitTestVisibleInChrome(b, true); DockPanel.SetDock(b, Dock.Right); bar.Children.Add(b); }
+        _prev.Click += async (_, _) => await GoAsync(-1);
+        _next.Click += async (_, _) => await GoAsync(1);
+        bar.Children.Add(_title);
 
         var root = new DockPanel();
         DockPanel.SetDock(bar, Dock.Top); root.Children.Add(bar);
@@ -61,7 +71,20 @@ public sealed class PriceCheckWindow : Window
         }
         else if (!IsVisible) WindowStartupLocation = WindowStartupLocation.CenterScreen;
         if (!IsVisible) Show();
+        _history.Add(item); if (_history.Count > 10) _history.RemoveAt(0);
+        _at = _history.Count - 1; UpdateNav();
         await _panel.ShowAsync(item);
+    }
+
+    private void UpdateNav() { _prev.IsEnabled = _at > 0; _next.IsEnabled = _at >= 0 && _at < _history.Count - 1; }
+
+    /// <summary>Steps through the recent checks without searching the game again (filters go back to their defaults).</summary>
+    private async Task GoAsync(int step)
+    {
+        int to = _at + step;
+        if (to < 0 || to >= _history.Count) return;
+        _at = to; UpdateNav();
+        await _panel.ShowAsync(_history[to]);
     }
 
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)

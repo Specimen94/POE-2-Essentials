@@ -23,6 +23,7 @@
     <Compile Include="../../Services/AppLifecycle.cs" />
     <Compile Include="../../Services/RegexPresets.cs" />
     <Compile Include="../../Services/WebPolicy.cs" />
+    <Compile Include="../../Services/TradeRouter.cs" />
     <Compile Include="../../Updater/SafeDownloader.cs" />
     <Compile Include="../../Updater/SafeZip.cs" />
     <Compile Include="../../Updater/GitHubReleases.cs" />

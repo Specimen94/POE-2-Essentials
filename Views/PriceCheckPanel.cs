@@ -36,8 +36,15 @@ public sealed class PriceCheckPanel : StackPanel
     private readonly Border _ninjaBox = new(), _estimateBox = new();
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
     private readonly Button _search = new() { Content = "Search again", Margin = new Thickness(0, 0, 6, 0), ToolTip = "Ignore the saved result and ask the trade site again" };
-    private readonly Button _open = new() { Content = "Open on trade site", IsEnabled = false };
-    private Border _modsSection = null!, _propsSection = null!, _gemSection = null!, _craftSection = null!, _modeSection = null!;
+    private readonly Button _open = new() { Content = "Open on trade site", IsEnabled = false, ToolTip = "Open this search in the Trade tab" };
+    private Border _modsSection = null!, _propsSection = null!, _gemSection = null!, _craftSection = null!, _modeSection = null!, _eqSection = null!, _itemSection = null!;
+    private readonly StackPanel _eqList = new();
+    private readonly TextBox _ilvl = Small(), _eqQuality = Small();
+    private readonly ComboBox _corrupt = new() { MinWidth = 90, ItemsSource = new[] { "Any", "Yes", "No" }, SelectedIndex = 0 };
+    private readonly CheckBox _collapseCb = new() { Content = "One listing per account", IsChecked = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0), ToolTip = "Show only the cheapest listing of each seller, so one seller with many listings cannot set the price" };
+
+    /// <summary>Raised after "Open on trade site" has sent the search to the Trade tab (the overlay hides itself then).</summary>
+    public event Action? TradeOpened;
     private readonly RadioButton _rbExact = new() { Content = "Exact", Margin = new Thickness(0, 0, 12, 0) };
     private readonly RadioButton _rbClose = new() { Content = "Close (-10%)", IsChecked = true, Margin = new Thickness(0, 0, 12, 0) };
     private readonly RadioButton _rbBroad = new() { Content = "Broad (-25%)", Margin = new Thickness(0, 0, 12, 0) };
@@ -68,16 +75,19 @@ public sealed class PriceCheckPanel : StackPanel
 
         _auto.Tick += async (_, _) => { _auto.Stop(); await SearchAsync(false); };
 
+        // Order on screen: the item's image, then the listings, then the estimated price. The filters follow underneath.
         Children.Add(_header);
+        Children.Add(_status);
+        Children.Add(_results);
+        Children.Add(_estimateBox);
         Children.Add(_ninjaBox);
+        Children.Add(_itemSection = Section("Item", BuildItemFilters()));
+        Children.Add(_eqSection = Section("Item properties", _eqList));
         Children.Add(_gemSection = Section("Gem filters", BuildGemFilters()));
         Children.Add(_propsSection = Section("Waystone", BuildWaystoneFilters()));
         Children.Add(_modsSection = Section("Filters", _modsList));
         Children.Add(_craftSection = Section("Crafting base", BuildCraftingControls()));
         Children.Add(BuildOptions());
-        Children.Add(_estimateBox);
-        Children.Add(_status);
-        Children.Add(_results);
     }
 
     private static Border Section(string title, UIElement body)
@@ -108,6 +118,18 @@ public sealed class PriceCheckPanel : StackPanel
         _gemCorrupted.Checked += (_, _) => { _opt.MatchCorrupted = true; Changed(); };
         _gemCorrupted.Unchecked += (_, _) => { _opt.MatchCorrupted = false; Changed(); };
         return p;
+    }
+
+    private UIElement BuildItemFilters()
+    {
+        var row = new StackPanel { Orientation = Orientation.Horizontal };
+        row.Children.Add(Lbl("Min item level")); row.Children.Add(_ilvl);
+        row.Children.Add(Lbl("Min quality")); row.Children.Add(_eqQuality);
+        row.Children.Add(Lbl("Corrupted")); _corrupt.Margin = new Thickness(4, 0, 0, 0); row.Children.Add(_corrupt);
+        _ilvl.TextChanged += (_, _) => { if (_crafting) return; var v = ParseInt(_ilvl.Text); if (v != _opt.MinItemLevel) { _opt.MinItemLevel = v; Changed(); } };
+        _eqQuality.TextChanged += (_, _) => { var v = ParseInt(_eqQuality.Text); if (v != _opt.MinQuality) { _opt.MinQuality = v; Changed(); } };
+        _corrupt.SelectionChanged += (_, _) => { if (_crafting) return; _opt.RequireCorrupted = _corrupt.SelectedIndex switch { 1 => true, 2 => false, _ => null }; Changed(); };
+        return row;
     }
 
     private UIElement BuildWaystoneFilters()
@@ -161,7 +183,9 @@ public sealed class PriceCheckPanel : StackPanel
         cur.SelectionChanged += (_, _) => { _opt.Currency = Currencies[Math.Max(0, cur.SelectedIndex)].Value; Changed(); };
         _baseCb.Checked += (_, _) => { _opt.MatchBase = true; Changed(); };
         _baseCb.Unchecked += (_, _) => { _opt.MatchBase = false; Changed(); };
-        row2.Children.Add(status); row2.Children.Add(cur); row2.Children.Add(_baseCb);
+        _collapseCb.Checked += (_, _) => { _opt.CollapseAccounts = true; Changed(); };
+        _collapseCb.Unchecked += (_, _) => { _opt.CollapseAccounts = false; Changed(); };
+        row2.Children.Add(status); row2.Children.Add(cur); row2.Children.Add(_baseCb); row2.Children.Add(_collapseCb);
         panel.Children.Add(row2);
 
         var row3 = new StackPanel { Orientation = Orientation.Horizontal };
@@ -169,6 +193,8 @@ public sealed class PriceCheckPanel : StackPanel
         _open.Click += (_, _) =>
         {
             if (_lastUrl is null) return;
+            // The search opens in a tab of the Trade tab. Only when that is not available does it go to the user's browser.
+            if (TradeRouter.Open(_lastUrl)) { TradeOpened?.Invoke(); return; }
             if (WebPolicy.IsSafeExternalUrl(_lastUrl, out var openUri)) try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(openUri.AbsoluteUri) { UseShellExecute = true }); } catch { }
         };
         row3.Children.Add(_search); row3.Children.Add(_open);
@@ -187,6 +213,7 @@ public sealed class PriceCheckPanel : StackPanel
         _opt.MinGemLevel = _opt.MaxGemLevel = _opt.MinQuality = _opt.MinTier = _opt.MaxTier = null;
         _opt.WaystoneCategory = false; _opt.MatchBase = true; _baseCb.IsChecked = true;
         _rows = new(); _props = new();
+        _ilvl.Text = ""; _eqQuality.Text = ""; _corrupt.SelectedIndex = 0; _opt.CollapseAccounts = _collapseCb.IsChecked == true;
         _headerIcon = ResolveIcon(item);
 
         switch (item.Kind)
@@ -204,13 +231,16 @@ public sealed class PriceCheckPanel : StackPanel
                 _rows = TradeQuery.DefaultRows(item, _mode);
                 break;
             case ItemKind.Equipment or ItemKind.Tablet:
-                _rows = TradeQuery.DefaultRows(item, _mode);
+                _rows = TradeQuery.DefaultRows(item, _mode, _stats);
+                _props = ItemProperties.Rows(item, _mode);
                 break;
         }
 
         bool equip = item.Kind is ItemKind.Equipment or ItemKind.Tablet;
         _modsSection.Visibility = item.Kind is ItemKind.Equipment or ItemKind.Tablet or ItemKind.Waystone ? Visibility.Visible : Visibility.Collapsed;
         _propsSection.Visibility = item.Kind == ItemKind.Waystone ? Visibility.Visible : Visibility.Collapsed;
+        _itemSection.Visibility = item.Kind == ItemKind.Equipment ? Visibility.Visible : Visibility.Collapsed;
+        _eqSection.Visibility = item.Kind == ItemKind.Equipment && _props.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         _gemSection.Visibility = item.Kind == ItemKind.Gem ? Visibility.Visible : Visibility.Collapsed;
         _craftSection.Visibility = Visibility.Collapsed;
         _rbCraft.Visibility = equip ? Visibility.Visible : Visibility.Collapsed;
@@ -229,10 +259,11 @@ public sealed class PriceCheckPanel : StackPanel
     /// <summary>Icon from poe.ninja data when the item is known there; listings fill it in later for everything else.</summary>
     private string? ResolveIcon(ParsedItem item)
     {
-        if (_economy is null) return null;
-        PriceLine? line = item.TradeTag is not null ? _economy.Unit(item.TradeTag) ?? _economy.FindByName(item.Name)
+        PriceLine? line = _economy is null ? null
+                        : item.TradeTag is not null ? _economy.Unit(item.TradeTag) ?? _economy.FindByName(item.Name)
                         : item.IsUnique ? _economy.FindByName(item.Name) : null;
-        return line?.Icon;
+        // poe.ninja's picture when it has one; otherwise the game's own artwork for the item or its base, so there is always an image first.
+        return line?.Icon ?? ItemIcons.Default.Find(item);
     }
 
     private string? CurrencyIcon(string id) => _economy?.Unit(id)?.Icon;
@@ -252,15 +283,17 @@ public sealed class PriceCheckPanel : StackPanel
         }
         else if (wasCrafting)
         {
-            _rows = TradeQuery.DefaultRows(_item, mode);
+            _rows = TradeQuery.DefaultRows(_item, mode, _stats);
             _opt.Rarity = null; _opt.RequireCorrupted = null; _opt.RequireMirrored = null; _opt.MinItemLevel = null;
+            _ilvl.Text = ""; _corrupt.SelectedIndex = 0;
         }
         else
         {
             foreach (var r in _rows.Where(r => r.Usable)) TradeQuery.ApplyMode(r, mode);
-            foreach (var p in _props) p.Min = Math.Floor(p.Value - TradeQuery.Slack(mode) * Math.Abs(p.Value));
+            foreach (var p in _props) TradeQuery.ApplyMode(p, mode);
         }
         _craftSection.Visibility = crafting ? Visibility.Visible : Visibility.Collapsed;
+        if (_item.Kind == ItemKind.Equipment) _itemSection.Visibility = crafting ? Visibility.Collapsed : Visibility.Visible;
         RenderMods(); RenderProps();
         _loading = false;
         Changed();
@@ -278,14 +311,14 @@ public sealed class PriceCheckPanel : StackPanel
         var box = new Border { BorderBrush = RarityBrush(it.Rarity), BorderThickness = new Thickness(1), Background = Res("PanelBrush"), Padding = new Thickness(8) };
         var s = new StackPanel();
 
-        var top = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
-        var icon = ItemIcon.Create(_headerIcon, it.Name, 44); icon.Margin = new Thickness(0, 0, 10, 0);
-        top.Children.Add(icon);
-        var names = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        names.Children.Add(new TextBlock { Text = it.Name, FontSize = 18, Foreground = RarityBrush(it.Rarity) });
-        if (it.BaseType.Length > 0 && it.BaseType != it.Name) names.Children.Add(new TextBlock { Text = it.BaseType, Foreground = RarityBrush(it.Rarity) });
-        top.Children.Add(names);
-        s.Children.Add(top);
+        // The item's picture first, large and centred, then its name.
+        var icon = ItemIcon.Create(_headerIcon, it.Name, 96, zoom: false);
+        icon.Margin = new Thickness(0, 0, 0, 6); icon.HorizontalAlignment = HorizontalAlignment.Center;
+        s.Children.Add(icon);
+        var names = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center };
+        names.Children.Add(new TextBlock { Text = it.Name, FontSize = 18, Foreground = RarityBrush(it.Rarity), HorizontalAlignment = HorizontalAlignment.Center });
+        if (it.BaseType.Length > 0 && it.BaseType != it.Name) names.Children.Add(new TextBlock { Text = it.BaseType, Foreground = RarityBrush(it.Rarity), HorizontalAlignment = HorizontalAlignment.Center });
+        s.Children.Add(names);
 
         var info = new List<string>();
         switch (it.Kind)
@@ -339,7 +372,8 @@ public sealed class PriceCheckPanel : StackPanel
 
     private void RenderProps()
     {
-        _propsList.Children.Clear();
+        _propsList.Children.Clear(); _eqList.Children.Clear();
+        var target = _item?.Kind == ItemKind.Equipment ? _eqList : _propsList;
         foreach (var p in _props)
         {
             var g = new Grid { Margin = new Thickness(0, 2, 0, 2) };
@@ -352,7 +386,7 @@ public sealed class PriceCheckPanel : StackPanel
             tb.TextChanged += (_, _) => { var v = ParseD(tb.Text); if (v != p.Min) { p.Min = v; if (p.Enabled) Changed(); } };
             Grid.SetColumn(tb, 1);
             g.Children.Add(cb); g.Children.Add(tb);
-            _propsList.Children.Add(g);
+            target.Children.Add(g);
         }
     }
 
@@ -377,7 +411,7 @@ public sealed class PriceCheckPanel : StackPanel
 
             var tier = new Border { Margin = new Thickness(0, 0, 6, 0), Padding = new Thickness(2), HorizontalAlignment = HorizontalAlignment.Stretch,
                 BorderBrush = Res("LineBrush"), BorderThickness = new Thickness(1), Background = Res("BgBrush"), VerticalAlignment = VerticalAlignment.Center };
-            var kindTag = row.Mod.Kind switch { ModKind.Implicit => "IMP", ModKind.Rune => "RUN", ModKind.Desecrated => "DES", ModKind.Fractured => "FRA", ModKind.Crafted => "CRF", ModKind.Enchant => "ENC", ModKind.Pseudo => "OPEN", _ => "" };
+            var kindTag = row.IsTotal ? "SUM" : row.Mod.Kind switch { ModKind.Implicit => "IMP", ModKind.Rune => "RUN", ModKind.Desecrated => "DES", ModKind.Fractured => "FRA", ModKind.Crafted => "CRF", ModKind.Enchant => "ENC", ModKind.Pseudo => "OPEN", _ => "" };
             tier.Child = new TextBlock { Text = row.Mod.Tier is { } t ? $"T{t}" : kindTag, FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center,
                 Foreground = row.Mod.Tier == 1 ? Res("GoodBrush") : Res("DimTextBrush") };
             Grid.SetColumn(tier, 1); g.Children.Add(tier);
@@ -440,7 +474,7 @@ public sealed class PriceCheckPanel : StackPanel
 
     private async Task SearchItemsAsync(CancellationToken ct, bool force)
     {
-        var body = TradeQuery.Build(_item!, _rows, _opt, _item!.Kind == ItemKind.Waystone ? _props : null);
+        var body = TradeQuery.Build(_item!, _rows, _opt, _item!.Kind is ItemKind.Waystone or ItemKind.Equipment ? _props : null);
         var key = PriceCache.Key(_client.League, body.ToJsonString());
 
         if (!force && _cache.Get(key) is { Listings.Count: > 0 } hit)
@@ -616,9 +650,26 @@ public sealed class PriceCheckPanel : StackPanel
         _results.Children.Add(Section(title, grid));
     }
 
+    private UIElement SellerCell(Listing l)
+    {
+        var sp = new StackPanel { Orientation = Orientation.Horizontal };
+        var dot = new System.Windows.Shapes.Ellipse { Width = 8, Height = 8, Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center,
+            Fill = l.Online ? (l.Afk ? Res("RareBrush") : Res("GoodBrush")) : Res("DimTextBrush"), ToolTip = l.Online ? (l.Afk ? "Away" : "Online") : "Offline" };
+        sp.Children.Add(dot);
+        sp.Children.Add(new TextBlock { Text = l.Account, TextTrimming = TextTrimming.CharacterEllipsis, Foreground = Res("TextBrush"), VerticalAlignment = VerticalAlignment.Center });
+        return sp;
+    }
+
+    private UIElement WhisperCell(Listing l)
+    {
+        var b = new Button { Content = "Copy", Padding = new Thickness(6, 0, 6, 0), IsEnabled = !string.IsNullOrEmpty(l.Whisper), ToolTip = "Copy the whisper message to the clipboard; paste it in the game chat" };
+        b.Click += (_, _) => { try { Clipboard.SetText(l.Whisper!); b.Content = "Copied"; } catch { b.Content = "Failed"; } };
+        return b;
+    }
+
     private void RenderListings(IReadOnlyList<Listing> listings) =>
-        RenderTable("Listings (cheapest first)", new[] { "Price", "iLvl", "Q%", "Account", "Listed" }, new[] { 110.0, 44, 44, 0, 50 },
-            listings.Select(l => new object[] { PriceCell(l.Amount, l.Currency), l.ItemLevel?.ToString() ?? "", l.Quality is { } q ? $"{q}%" : "", l.Account, Ago(l.Indexed) }));
+        RenderTable("Listings (cheapest first)", new[] { "Price", "iLvl", "Q%", "Seller", "Listed", "Whisper" }, new[] { 110.0, 44, 44, 0, 50, 64 },
+            listings.Select(l => new object[] { PriceCell(l.Amount, l.Currency), l.ItemLevel?.ToString() ?? "", l.Quality is { } q ? $"{q}%" : "", SellerCell(l), Ago(l.Indexed), WhisperCell(l) }));
 
     private void RenderOffers(IReadOnlyList<ExchangeOffer> offers) =>
         RenderTable("Offers (cheapest first)", new[] { "Price per 1", "Stock", "Account", "Listed" }, new[] { 150.0, 60, 0, 50 },

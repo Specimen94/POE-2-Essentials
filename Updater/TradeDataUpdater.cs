@@ -53,6 +53,7 @@ public sealed class TradeDataUpdater
                 var (bases, tags) = DeriveLists(items);
                 File.WriteAllText(Path.Combine(staging, "bases.json"), JsonSerializer.Serialize(bases));
                 File.WriteAllText(Path.Combine(staging, "trade_tags.json"), JsonSerializer.Serialize(tags));
+                File.WriteAllText(Path.Combine(staging, PoE2Modpack.PriceCheck.ItemIcons.FileName), JsonSerializer.Serialize(PoE2Modpack.PriceCheck.ItemIcons.Derive(items)));
                 foreach (var keep in new[] { "golden-lines.json", "LICENSE-ExiledExchange2.txt" })
                     if (File.Exists(Path.Combine(StatDatabase.DataDir, keep))) File.Copy(Path.Combine(StatDatabase.DataDir, keep), Path.Combine(staging, keep), true);
 

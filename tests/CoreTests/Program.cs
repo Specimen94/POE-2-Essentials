@@ -95,6 +95,69 @@ ParsedItem Load(string needle)
     Directory.Delete(dir, true);
 }
 
+// ---------- 3c. Trade tab routing, item pictures, totals, property filters ----------
+{
+    Check(TradeRouter.IsTradeUrl("https://www.pathofexile.com/trade2/search/poe2/Standard/abc", out _) && TradeRouter.IsTradeUrl("https://pathofexile.com/trade2", out _)
+          && TradeRouter.IsTradeUrl("https://www.pathofexile.com/trade2/exchange/poe2/Standard/x", out _), "trade pages are accepted by the Trade tab");
+    Check(!TradeRouter.IsTradeUrl("http://www.pathofexile.com/trade2", out _) && !TradeRouter.IsTradeUrl("https://evilpathofexile.com/trade2", out _)
+          && !TradeRouter.IsTradeUrl("https://www.pathofexile.com/account/login", out _) && !TradeRouter.IsTradeUrl("https://www.pathofexile.com/trade2evil", out _)
+          && !TradeRouter.IsTradeUrl("file:///c:/x", out _) && !TradeRouter.IsTradeUrl("javascript:alert(1)", out _) && !TradeRouter.IsTradeUrl(null, out _), "other addresses are refused");
+    var cleaned = TradeRouter.CleanTabs(new[] { "https://www.pathofexile.com/trade2/search/poe2/Std/a", "https://example.com/", "file:///x", "https://www.pathofexile.com/trade2" });
+    Check(cleaned.Count == 2, "saved tab list keeps only trade pages");
+    Check(TradeRouter.CleanTabs(Enumerable.Range(0, 40).Select(i => "https://www.pathofexile.com/trade2/search/poe2/Std/" + i)).Count == TradeRouter.MaxTabs, "saved tab list is capped");
+    string? opened = null; TradeRouter.Handler = u => opened = u;
+    Check(TradeRouter.Open("https://www.pathofexile.com/trade2/search/poe2/Std/q1") && opened!.EndsWith("/q1") && !TradeRouter.Open("https://example.com/trade2"), "Open sends trade pages to the registered tab only");
+    TradeRouter.Handler = null;
+    Check(!TradeRouter.Open("https://www.pathofexile.com/trade2"), "Open reports failure when no tab is registered");
+
+    var icons = ItemIcons.Load(StatDatabase.DataDir);
+    Check(icons is { Count: > 2000 }, "item picture map loads: " + icons?.Count);
+    var bow = ItemParser.Parse(File.ReadAllText(Path.Combine(FixDir, "ee2_001.txt")), db); db.Annotate(bow);
+    string? iconUrl = icons?.Find(bow);
+    Check(iconUrl is not null && iconUrl.StartsWith("https://web.poecdn.com/") && WebPolicy.IsSafeImageUrl(iconUrl, out _), "an equipment item gets a picture from its name or base: " + bow.BaseType);
+    Check(!ItemIcons.IsSafePath("../x.png") && !ItemIcons.IsSafePath("https://evil/x.png") && !ItemIcons.IsSafePath("/x") && ItemIcons.IsSafePath("gen/image/Wz/abc/Name.png"), "picture paths cannot leave the image host");
+    var derived = ItemIcons.Derive("{\"name\":\"A\",\"icon\":\"https://web.poecdn.com/gen/a.png\"}\n{\"name\":\"B\",\"icon\":\"%NOT_FOUND%\"}\n{\"name\":\"C\",\"icon\":\"https://evil.example/c.png\"}\nnot json\n");
+    Check(derived.Count == 1 && derived["A"] == "gen/a.png", "picture map derivation keeps only game-server pictures");
+
+    ParsedItem Ring(params (string text, double value)[] mods)
+    {
+        var it = new ParsedItem { Rarity = "Rare", Name = "R", BaseType = "Iron Ring", ItemClass = "Rings" };
+        foreach (var (t, v) in mods) it.Mods.Add(new ModLine { Kind = ModKind.Explicit, Raw = t, Normalised = t, Values = { new ModValue(v, null, null) } });
+        return it;
+    }
+    var totals = PseudoStats.Compute(Ring(("#% to Fire Resistance", 20), ("#% to Cold Resistance", 25), ("#% to Chaos Resistance", 10), ("# to maximum Life", 50), ("# to maximum Mana", 30)));
+    Check(totals.Any(t => t.StatText == "#% total Elemental Resistance" && t.Total == 45) && totals.Any(t => t.StatText == "#% total Resistance" && t.Total == 55), "resistance totals add up");
+    Check(!totals.Any(t => t.StatText.Contains("Life")) && !totals.Any(t => t.StatText.Contains("Mana")), "one line is not a total");
+    var all3 = PseudoStats.Compute(Ring(("#% to all Elemental Resistances", 10), ("#% to Fire Resistance", 5)));
+    Check(all3.Single(t => t.StatText == "#% total Elemental Resistance").Total == 35, "all-elemental counts for three");
+    var attrs = PseudoStats.Compute(Ring(("# to all Attributes", 10), ("# to Strength and Dexterity", 20), ("# to Intelligence", 5)));
+    Check(attrs.Single(t => t.StatText == "# total to Attributes").Total == 75, "attribute totals add up");
+    var rows = TradeQuery.DefaultRows(Ring(("#% to Fire Resistance", 20), ("#% to Cold Resistance", 25)), SearchMode.Close, db);
+    var sum = rows.SingleOrDefault(r => r.IsTotal && r.Mod.Normalised == "#% total Elemental Resistance");
+    Check(sum is { Usable: true, Enabled: false } && sum.Min == 40, "a total row is added with the data's pseudo stat, unticked, minimum from the search mode");
+    sum!.Enabled = true;
+    var tq = TradeQuery.Build(Ring(), new[] { sum }, new TradeOptions()).ToJsonString();
+    Check(tq.Contains("pseudo.pseudo_total_elemental_resistance") && tq.Contains("\"min\":40"), "the pseudo filter reaches the query");
+
+    var bowRows = ItemProperties.Rows(bow, SearchMode.Exact);
+    Check(bowRows.Any(r => r.FilterId == "pdps") && bowRows.Any(r => r.FilterId == "aps") && bowRows.Any(r => r.FilterId == "crit") && bowRows.All(r => r.Group == "equipment_filters"), "weapon properties become rows: " + string.Join(",", bowRows.Select(r => r.FilterId)));
+    var pdps = bowRows.First(r => r.FilterId == "pdps");
+    Check(pdps.Min == pdps.Value && Math.Abs(pdps.Value - 150) < 1000, "exact mode starts at the item's own value");
+    foreach (var r in bowRows) r.Enabled = true;
+    var wq = TradeQuery.Build(bow, new List<FilterRow>(), new TradeOptions(), bowRows).ToJsonString();
+    Check(wq.Contains("\"equipment_filters\"") && wq.Contains("\"pdps\"") && wq.Contains("\"collapse\":{\"option\":\"true\"}"), "property filters and account collapse reach the query");
+    Check(!TradeQuery.Build(bow, new List<FilterRow>(), new TradeOptions { CollapseAccounts = false }).ToJsonString().Contains("collapse"), "account collapse can be switched off");
+    var sock = new ParsedItem { Rarity = "Rare", Name = "S", BaseType = "X", Kind = ItemKind.Equipment }; sock.Properties.Add(new("Sockets", "S S S"));
+    var sockRow = ItemProperties.Rows(sock, SearchMode.Broad).Single();
+    Check(sockRow.FilterId == "rune_sockets" && sockRow.Min == 3, "socket counts are matched exactly even in broad mode");
+    var armour = new ParsedItem { Rarity = "Rare", Name = "A", BaseType = "X", Kind = ItemKind.Equipment }; armour.Properties.Add(new("Armour", "1000 (augmented)"));
+    Check(ItemProperties.Rows(armour, SearchMode.Close).Single().Min == 900, "defence minimum follows the search mode");
+    var way = new ParsedItem { Kind = ItemKind.Waystone, Name = "W", BaseType = "W", Rarity = "Rare" }; way.Properties.Add(new("Pack Size", "+30%"));
+    Check(TradeQuery.WaystonePropertyRows(way, SearchMode.Exact).Single().Min == 30, "waystone property rows still work");
+    var lst = TradeClient.ParseListings(System.Text.Json.Nodes.JsonNode.Parse("{\"result\":[{\"id\":\"1\",\"listing\":{\"price\":{\"amount\":5,\"currency\":\"exalted\"},\"account\":{\"name\":\"Bob\",\"online\":{\"status\":\"afk\"}},\"whisper\":\"@Bob hi\"},\"item\":{}},{\"id\":\"2\",\"listing\":{\"price\":{\"amount\":6,\"currency\":\"chaos\"},\"account\":{\"name\":\"Al\"}},\"item\":{}}]}")!);
+    Check(lst[0].Online && lst[0].Afk && lst[0].Whisper == "@Bob hi" && !lst[1].Online && lst[1].Whisper is null, "listing parsing keeps seller status and whisper text");
+}
+
 // ---------- 3. Hate Pelt (rare body armour, advanced copy) ----------
 {
     var it = Load("Hate Pelt");

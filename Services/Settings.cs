@@ -44,6 +44,9 @@ public sealed class Settings
     /// <summary>Closing or minimising hides the app in the system tray instead of ending it.</summary>
     public bool RunInTray { get; set; } = true;
     public string LastTab { get; set; } = "economy";
+    /// <summary>The pages open in the Trade tab, restored the next time the app starts.</summary>
+    public List<string> TradeTabs { get; set; } = new();
+    public int TradeTabIndex { get; set; }
     public double MainWidth { get; set; } = 1400;
     public double MainHeight { get; set; } = 860;
     public double? MainLeft { get; set; }

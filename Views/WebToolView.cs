@@ -21,13 +21,23 @@ public sealed class WebToolView : Grid
     private readonly ToolManifest _tool;
     private readonly TextBlock _banner = new() { Margin = new Thickness(8, 4, 8, 4), Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _address = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 8, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly TextBox _addr = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 2, 4, 2), Padding = new Thickness(4, 2, 4, 2) };
+    private readonly bool _tabbed;
+    private string? _pendingUrl;
     private bool _started;
+
+    /// <summary>The page's title changed (used for the label of a browser-style tab).</summary>
+    public event Action<string>? TitleChanged;
+    /// <summary>The page wants to open a link in a new window. Only raised in tabbed mode, for pages of the tool's own site.</summary>
+    public event Action<string>? NewTabRequested;
+    /// <summary>The address of the page now shown (or the one it will start with).</summary>
+    public string CurrentUrl => _web.Source?.ToString() ?? _pendingUrl ?? _tool.Source.Url!;
 
     private static Brush Res(string k) => (Brush)Application.Current.FindResource(k);
 
-    public WebToolView(ToolManifest tool)
+    public WebToolView(ToolManifest tool, string? startUrl = null, bool tabbed = false)
     {
-        _tool = tool;
+        _tool = tool; _tabbed = tabbed; _pendingUrl = startUrl;
         RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         RowDefinitions.Add(new RowDefinition());
@@ -42,15 +52,44 @@ public sealed class WebToolView : Grid
         bar.Children.Add(external);
         foreach (var b in new[] { back, fwd, reload }) { DockPanel.SetDock(b, Dock.Left); bar.Children.Add(b); }
         _address.Foreground = Res("DimTextBrush");
-        bar.Children.Add(_address);
+        if (_tabbed)
+        {
+            // In a browser-style tab the address can be typed. Only pages of the tool's own site are loaded here.
+            _addr.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) { GoTo(_addr.Text); e.Handled = true; } };
+            bar.Children.Add(_addr);
+        }
+        else bar.Children.Add(_address);
         Children.Add(bar);
 
         _banner.Foreground = Res("RareBrush");
         SetRow(_banner, 1); Children.Add(_banner);
         SetRow(_web, 2); Children.Add(_web);
 
-        Loaded += async (_, _) => await StartAsync();
+        // A WebView2 only finishes starting once it is on screen, so a tab that is created hidden starts when it is first shown.
+        Loaded += async (_, _) => { if (IsVisible) await StartAsync(); };
+        IsVisibleChanged += async (_, e) => { if (e.NewValue is true && IsLoaded) await StartAsync(); };
     }
+
+    /// <summary>Opens an address in this page. Before the page has started it becomes the first page shown.</summary>
+    public void Navigate(string url)
+    {
+        if (!_started || _web.CoreWebView2 is null) { _pendingUrl = url; return; }
+        try { _web.CoreWebView2.Navigate(url); } catch (Exception ex) { AppLog.Write("web", "navigate failed: " + ex.Message); }
+    }
+
+    private void GoTo(string text)
+    {
+        text = text.Trim();
+        if (text.Length == 0) return;
+        if (!text.Contains("://")) text = "https://" + text;
+        if (!Uri.TryCreate(text, UriKind.Absolute, out var u) || u.Scheme != Uri.UriSchemeHttps) { ShowBanner("Only https addresses can be opened."); return; }
+        if (!WebPolicy.SameSite(u.Host, new Uri(_tool.Source.Url!).Host)) { OpenExternal(u.AbsoluteUri); ShowBanner("That site is not part of this tab, so it opened in your browser."); return; }
+        _banner.Visibility = Visibility.Collapsed;
+        Navigate(u.AbsoluteUri);
+    }
+
+    /// <summary>Releases the browser control. Call when the tab is closed.</summary>
+    public void Shutdown() { try { _web.Dispose(); } catch { } }
 
     private async Task StartAsync()
     {
@@ -83,7 +122,8 @@ public sealed class WebToolView : Grid
             }
             Decide(e, uri);
         };
-        core.SourceChanged += (_, _) => _address.Text = _web.Source?.ToString() ?? "";
+        core.SourceChanged += (_, _) => { var src = _web.Source?.ToString() ?? ""; _address.Text = src; if (!_addr.IsKeyboardFocusWithin) _addr.Text = src; };
+        core.DocumentTitleChanged += (_, _) => TitleChanged?.Invoke(core.DocumentTitle ?? "");
 
         if (_tool.Theme is { Mode: "css-inject", Css: { } cssRel })
         {
@@ -96,13 +136,24 @@ public sealed class WebToolView : Grid
                     $"s.id='essentials-skin';s.textContent={css};document.head.appendChild(s);}});");
             }
         }
-        _web.Source = new Uri(_tool.Source.Url!);
+        _web.Source = new Uri(_pendingUrl ?? _tool.Source.Url!);
     }
 
     /// <summary>Pop-ups. For sites that may sign in here, the pop-up opens in a small window of our own that shares the same browser
     /// profile (so the sign-in finishes inside the app and the site's page is told about it). Everything else opens in the normal browser.</summary>
     private async void OnNewWindowRequested(object? sender, CoreWebView2NewWindowRequestedEventArgs e)
     {
+        if (_tabbed)
+        {
+            // Links that want a new window become tabs of our own (pages of the same site) or open in the user's browser.
+            e.Handled = true;
+            if (Uri.TryCreate(e.Uri, UriKind.Absolute, out var nu) && nu.Scheme == Uri.UriSchemeHttps)
+            {
+                if (WebPolicy.SameSite(nu.Host, new Uri(_tool.Source.Url!).Host)) NewTabRequested?.Invoke(nu.AbsoluteUri);
+                else OpenExternal(nu.AbsoluteUri);
+            }
+            return;
+        }
         if (!_tool.AllowSignIn) { e.Handled = true; OpenExternal(e.Uri); return; }
         if (!Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttps && e.Uri != "about:blank"))
         { e.Handled = true; return; }
@@ -160,7 +211,7 @@ public sealed class WebToolView : Grid
     private void Decide(CoreWebView2NavigationStartingEventArgs e, Uri uri)
     {
         var home = Uri.TryCreate(_tool.Source.Url, UriKind.Absolute, out var h) ? h : uri;
-        switch (WebPolicy.Navigation(uri, home, _tool.AllowSignIn))
+        switch (WebPolicy.Navigation(uri, home, _tool.AllowSignIn && !_tabbed))
         {
             case NavDecision.OpenExternally: e.Cancel = true; OpenExternal(e.Uri); break;
             case NavDecision.Block: e.Cancel = true; AppLog.Write("web", $"blocked a navigation to a \"{uri.Scheme}:\" address"); break;

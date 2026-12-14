@@ -10,7 +10,7 @@ interface compiles but is only checked by hand, and several behaviours are not y
 ## Game version 1.0 (app 0.3.0)
 - **Modifier data** is regenerated from RePoE 1.0.0.3.3. Shields are now three item classes (Crest Shield, Tower Shield, Targe) next to Buckler, and Claw is new, on the Vendor and Items pages. The "+# to Level of all Skills (any type)" entry now covers prefixes and suffixes, because spell skill levels are prefixes on weapons in 1.0.
 - **Price-check stat data** is the Exiled Exchange 2 data of 13 Dec 2026. The app now understands its `select`, `filter`, `only-type` and `with-ref` groups (where the item's category, rarity or name decides which trade stat a line means), so the in-app trade-data update is no longer refused for those. `percent-merge` and `flag-merge` groups are still refused (upstream has none today).
-- **Not checked against the live game or live sites:** poe.ninja categories and leagues for 1.0, the parser's handling of 1.0 item wording, and the stat categories for the new shield classes (the data's "Shield" tests only match the old class; the new ones follow the data's default stat).
+- **Not checked against the live game or live sites (also the whole Trade tab, the new price-check layout, the pseudo-total and property filters and the whisper text, which rest on the trade site's filter names as seen in Exiled Exchange 2's source):** poe.ninja categories and leagues for 1.0, the parser's handling of 1.0 item wording, and the stat categories for the new shield classes (the data's "Shield" tests only match the old class; the new ones follow the data's default stat).
 
 ## Tabs
 | Tab | What it is |
@@ -21,10 +21,13 @@ interface compiles but is only checked by hand, and several behaviours are not y
 | Path of Building | PoB (PoE 2 version) launched unmodified and embedded by Win32 window reparenting. |
 | poe.ninja | poe.ninja in an embedded browser. |
 | Price Check | Native. Hotkey item check with an always-on-top overlay, plus a paste box. |
+| Trade | The official trade site (pathofexile.com/trade2) in browser-style tabs: several searches open at once, new tab, close tab, back/forward/reload, typed address, "Open in browser". |
 | FilterBlade | filterblade.xyz in an embedded browser. |
 | Settings | Hotkeys, league, price-check options, app options. |
 
 Tabs are created only when first opened.
+
+**Trade tab.** Every page is its own embedded browser inside a tab strip (the `+` button opens a new trade search; middle-click or ✕ closes a tab; the open pages are remembered between runs, up to 12). All tabs share the app's browser profile, so signing in to pathofexile.com once (needed for the site's whisper and travel-to-hideout features) works in every tab. Only pathofexile.com pages load in these tabs: links to other sites open in your normal browser, and third-party sign-in pages (Steam, Discord and so on) open in your normal browser too, so use the account's own login on pathofexile.com. Signing in is your own decision and carries the usual account risk of using any embedded browser; "Sign out of all sites" in Settings deletes the saved session. "Open on trade site" in the price checker opens its search in a new tab here, brings the app forward and hides the overlay.
 
 **Sign-in.** poe.ninja and FilterBlade can be signed in to inside the app (their manifests in `tools/` set `"allow_sign_in": true`). Sign-in
 pop-ups open in a small window that shares the app's own browser profile, and the session is kept in
@@ -159,6 +162,9 @@ Hotkey (default Ctrl+D, active only while the game window is focused) sends one 
 matches mod lines to trade stats, builds a trade2 query and searches. You can also paste item text into the tab (works without the game).
 - Kinds: equipment and tablets (mod filters with tier badges and min/max boxes; modes Exact / Close / Broad / Crafting base),
   waystones (tier range, property filters, mods), gems, currency and other stackables (bulk exchange offers).
+- Layout, top to bottom: the item's picture (large, shown at once from the game's own artwork for the item or its base, or poe.ninja's picture), the listings, the estimated price, then the filters.
+- Filters (functionally modelled on Exiled Exchange 2, written independently): per-line min/max with tier badges; **totals** (total elemental resistance, total resistance with chaos, total attributes, total life, total mana) added as unticked "SUM" rows when an item has two or more contributing lines; **item properties** (armour, evasion, energy shield, block, spirit, physical/elemental/total DPS, crit chance, attacks per second, rune sockets); minimum item level and quality; corrupted yes/no; "one listing per account" (on by default); status, currency and same-base options.
+- Listings show the seller's status (online, away, offline) and a Copy button for the whisper message. The overlay's ◀ ▶ buttons step back through the last ten items checked.
 - Any filter change restarts the search automatically. Results are cached (10 hours by default).
 - Estimate: median of listed prices converted using poe.ninja rates first, falling back to rates measured from the official exchange.
   It is a plain heuristic, not a model.
@@ -168,7 +174,7 @@ matches mod lines to trade stats, builds a trade2 query and searches. You can al
 - If the trade site answers 400 ("Invalid query"), the app writes the exact request and response to `app.log`, checks your league against the site's list,
   and re-sends the same query with one part changed at a time (status, stat filters, item name and base) so the error message says which part is rejected.
   This self-check runs at most three times per session.
-- "Open on trade site" is greyed out until a search succeeds, except that it is now enabled as soon as a search starts and then opens the trade site with the same query,
+- "Open on trade site" now opens in the Trade tab (see above). It is greyed out until a search succeeds, except that it is now enabled as soon as a search starts and then opens the trade site with the same query,
   so that when our own search fails you can see whether the website accepts the filters. (The site's `q` parameter is assumed from how the site behaves; not yet verified.)
 - Rate limiting follows the server's headers with a sliding window. The client identifies itself with a User-Agent that includes your contact email from Settings.
 

@@ -7,7 +7,7 @@ using PoE2Modpack.Services;
 
 namespace PoE2Modpack.PriceCheck;
 
-public sealed record Listing(string Id, double Amount, string Currency, string Account, DateTimeOffset? Indexed, int? ItemLevel, int? Quality, string? IconUrl = null);
+public sealed record Listing(string Id, double Amount, string Currency, string Account, DateTimeOffset? Indexed, int? ItemLevel, int? Quality, string? IconUrl = null, bool Online = false, bool Afk = false, string? Whisper = null);
 public sealed record ExchangeOffer(string HaveCurrency, double HaveAmount, double ItemAmount, int Stock, string Account, DateTimeOffset? Indexed)
 {
     /// <summary>How much of the "have" currency you pay for one unit of the wanted item.</summary>
@@ -232,7 +232,8 @@ public sealed class TradeClient
                     if (digits.Length > 0) quality = int.Parse(digits);
                 }
             all.Add(new Listing(n["id"]?.GetValue<string>() ?? "", price["amount"]?.GetValue<double>() ?? 0, price["currency"]?.GetValue<string>() ?? "",
-                n["listing"]?["account"]?["name"]?.GetValue<string>() ?? "", indexed, n["item"]?["ilvl"]?.GetValue<int>(), quality, n["item"]?["icon"]?.GetValue<string>()));
+                n["listing"]?["account"]?["name"]?.GetValue<string>() ?? "", indexed, n["item"]?["ilvl"]?.GetValue<int>(), quality, n["item"]?["icon"]?.GetValue<string>(),
+                n["listing"]?["account"]?["online"] is not null, n["listing"]?["account"]?["online"]?["status"]?.GetValue<string>() == "afk", n["listing"]?["whisper"]?.GetValue<string>()));
         }
         return all;
     }
