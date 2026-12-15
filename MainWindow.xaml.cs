@@ -194,6 +194,7 @@ public partial class MainWindow : Window
             _views[key] = view;
         }
         foreach (var (k, v) in _views) v.Visibility = k == key ? Visibility.Visible : Visibility.Collapsed;
+        if (_current == "pob" && key != "pob") _pob?.PrepareHide();   // queue the hide for Path of Building before the tab goes away
         if (_current == "trade" || key == "trade") TouchTrade();     // entering or leaving the Trade tab counts as a visit
         _current = key; _settings.LastTab = key;
         StatusText.Text = def.Title;
@@ -370,6 +371,7 @@ public partial class MainWindow : Window
     {
         if (!IsVisible) return;
         SaveBounds();
+        if (_current == "pob") _pob?.PrepareHide();
         Hide();
     }
 

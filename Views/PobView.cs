@@ -80,11 +80,17 @@ public sealed class PobView : Grid
     }
 
     /// <summary>Called when the tab becomes active (keyboard focus handoff per section 5.2).</summary>
+    /// <summary>Call just before this tab is hidden (see <see cref="ExternalWindowHost.PrepareHide"/>).</summary>
+    public void PrepareHide() => _host.PrepareHide();
+
     public void OnActivated() => Dispatcher.BeginInvoke(() => _host.Nudge(), System.Windows.Threading.DispatcherPriority.Input);
 
     /// <summary>Airspace workaround: hide the native child while a WPF overlay needs to cover its rectangle.</summary>
-    public void SetAirspaceHidden(bool hidden) =>
+    public void SetAirspaceHidden(bool hidden)
+    {
+        if (hidden) _host.PrepareHide();
         _host.Visibility = hidden ? Visibility.Hidden : Visibility.Visible;
+    }
 
     public void Shutdown() { _installCts?.Cancel(); _host.Shutdown(); }
 }

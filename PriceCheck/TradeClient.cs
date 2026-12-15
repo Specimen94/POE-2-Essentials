@@ -153,7 +153,19 @@ public sealed class TradeClient
     public async Task<SearchResult> SearchAsync(JsonObject body, CancellationToken ct = default)
     {
         JsonNode json;
-        try { json = await PostSearchAsync(body, ct); }
+        try
+        {
+            try { json = await PostSearchAsync(body, ct); }
+            catch (TradeException ex) when (ex.Status == 400 && ex.Body?.Contains("Unknown item name", StringComparison.OrdinalIgnoreCase) == true && body["query"]?["name"] is { } unknownName)
+            {
+                // The site does not know this item name (its name list can lag behind a patch, and some names in item text are not
+                // searchable). With a base type to fall back on, search by that instead of failing; without one there is nothing sensible to search.
+                var fallback = WithoutItemName(body);
+                AppLog.Write("trade", $"the trade site does not know the item name {unknownName}; " + (fallback is null ? "no base type to fall back on" : "searching by base type instead"));
+                if (fallback is null) throw new TradeException($"The trade site does not recognise the item name {unknownName}, and the item has no base type to search by instead.") { Status = 400, Body = ex.Body };
+                json = await PostSearchAsync(fallback, ct);
+            }
+        }
         catch (TradeException ex) when (ex.Status == 400 && _diagnoses < 3)
         {
             _diagnoses++;
@@ -165,6 +177,15 @@ public sealed class TradeClient
         }
         var ids = json["result"]?.AsArray().Select(n => n!.GetValue<string>()).ToList() ?? new();
         return new SearchResult(json["id"]?.GetValue<string>() ?? "", json["total"]?.GetValue<int>() ?? ids.Count, ids);
+    }
+
+    /// <summary>A copy of a search without its item name, keeping the base type; null when there is no name to drop or no base type to keep.</summary>
+    public static JsonObject? WithoutItemName(JsonObject body)
+    {
+        if (body["query"] is not JsonObject q || q["name"] is null || q["type"] is null) return null;
+        var copy = (JsonObject)body.DeepClone();
+        ((JsonObject)copy["query"]!).Remove("name");
+        return copy;
     }
 
     /// <summary>Called when the trade site answers 400 to a search. Logs the exact request, checks the league against the site's own list,

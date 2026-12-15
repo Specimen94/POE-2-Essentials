@@ -27,6 +27,9 @@ public sealed class ExternalWindowHost : HwndHost
     private DateTime _candidateSince;
     private int _reclaims;
     private DateTime _launchedAt;
+    private uint _attachedTid;          // thread of the hosted program while its input queue is shared with ours (0 = not shared)
+    private bool _mouseWasDown;
+    private readonly DispatcherTimer _clickPoll = new(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(40) };
     private static readonly TimeSpan MinProcessAge = TimeSpan.FromSeconds(3);   // PoB restyles or replaces its first window while it starts up
 
     public bool IsEmbedded { get; private set; }
@@ -38,6 +41,7 @@ public sealed class ExternalWindowHost : HwndHost
     {
         _titleHint = titleHint;
         _monitor.Tick += (_, _) => Watch();
+        _clickPoll.Tick += (_, _) => PollClick();
         IsVisibleChanged += (_, e) => { if ((bool)e.NewValue) OnShown(); else OnHidden(); };
     }
 
@@ -208,6 +212,7 @@ public sealed class ExternalWindowHost : HwndHost
             Fit(); Redraw();
             GetWindowThreadProcessId(_child, out var pid);
             TunePid(pid, IsVisible);
+            StartInput();
             AppLog.Write("pob", $"embedded hwnd {_child} (pid {pid})");
             Report("Embedded.");
         }
@@ -267,7 +272,8 @@ public sealed class ExternalWindowHost : HwndHost
         if (w <= 0 || h <= 0) return;
         // Resizing makes the program rebuild its drawing surface, which is slow, so only do it when the size really differs.
         if (GetClientRect(_child, out var cur) && cur.Right - cur.Left == w && cur.Bottom - cur.Top == h && GetParentOrigin(_child)) return;
-        MoveWindow(_child, 0, 0, w, h, true);
+        // Asynchronous: the request is queued for the hosted program, so a busy program can never make this window wait.
+        SetWindowPos(_child, IntPtr.Zero, 0, 0, w, h, SWP_NOZORDER | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
     }
 
     /// <summary>True when the child sits at the top-left corner of the host (so only its size needed checking).</summary>
@@ -291,7 +297,7 @@ public sealed class ExternalWindowHost : HwndHost
         if (!IsEmbedded || _child == IntPtr.Zero || !IsWindow(_child)) return;
         var child = _child;
         Fit();                                   // only changes anything if the size differs
-        ShowWindow(child, SW_SHOWNA);
+        SetWindowPos(child, IntPtr.Zero, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_SHOWWINDOW | SWP_ASYNCWINDOWPOS);
         Redraw();
         // Tell the program it is active. This waits for the program, which may be busy for a while, so it is done off the UI thread
         // and with a time limit: switching tabs must never wait for Path of Building.
@@ -308,6 +314,7 @@ public sealed class ExternalWindowHost : HwndHost
         if (!IsEmbedded) return;
         GetWindowThreadProcessId(_child, out var pid);
         Task.Run(() => TunePid(pid, true));      // opening the process and setting its priority is not UI work
+        StartInput();
         Dispatcher.BeginInvoke(Nudge, DispatcherPriority.Loaded);
     }
 
@@ -316,6 +323,63 @@ public sealed class ExternalWindowHost : HwndHost
         if (!IsEmbedded) return;
         GetWindowThreadProcessId(_child, out var pid);
         Task.Run(() => TunePid(pid, false));
+        StopInput();
+    }
+
+    /// <summary>Called just before this tab is hidden. Hiding the tab hides the program's window too, and hiding a window that belongs to
+    /// another program normally waits until that program answers (which can take a whole frame or more while it is busy). Asking for
+    /// the program's window to be hidden first, as a queued request, means the tab switch itself does not have to wait for it.</summary>
+    public void PrepareHide()
+    {
+        StopInput();
+        if (IsEmbedded && _child != IntPtr.Zero && IsWindow(_child))
+            SetWindowPos(_child, IntPtr.Zero, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_HIDEWINDOW | SWP_ASYNCWINDOWPOS);
+    }
+
+    // ---- Keyboard focus -----------------------------------------------------
+    // Keystrokes go to the program that owns the focused window. For a window of another program inside ours, that only works while
+    // the two programs share one input queue, so while this tab is in front the queues are joined (and separated again when it is hidden,
+    // so a busy Path of Building cannot hold up the other tabs).
+    private void StartInput()
+    {
+        if (!IsEmbedded || _child == IntPtr.Zero || !IsVisible) return;
+        AttachInput();
+        _clickPoll.Start();
+    }
+
+    private void StopInput()
+    {
+        _clickPoll.Stop(); _mouseWasDown = false;
+        DetachInput();
+    }
+
+    private void AttachInput()
+    {
+        uint tid = GetWindowThreadProcessId(_child, out _);
+        if (tid == 0 || tid == _attachedTid) return;
+        DetachInput();
+        if (AttachThreadInput(GetCurrentThreadId(), tid, true)) _attachedTid = tid;
+        else AppLog.Write("pob", "could not share the input queue with the program; typing may not reach it");
+    }
+
+    private void DetachInput()
+    {
+        if (_attachedTid == 0) return;
+        AttachThreadInput(GetCurrentThreadId(), _attachedTid, false);
+        _attachedTid = 0;
+    }
+
+    /// <summary>A click inside the program's area gives it the keyboard focus, as a click does for any window.</summary>
+    private void PollClick()
+    {
+        if (!IsEmbedded || !IsVisible || _child == IntPtr.Zero) return;
+        bool down = (GetAsyncKeyState(0x01) & 0x8000) != 0;   // VK_LBUTTON
+        if (down && !_mouseWasDown && GetCursorPos(out var pt))
+        {
+            var under = WindowFromPoint(pt);
+            if (under == _child || (under != IntPtr.Zero && IsChild(_child, under))) FocusChild();
+        }
+        _mouseWasDown = down;
     }
 
     /// <summary>Windows 11 puts programs whose windows are hidden or covered into "efficiency mode" and also stops honouring their
@@ -354,17 +418,14 @@ public sealed class ExternalWindowHost : HwndHost
         if (target == IntPtr.Zero) return;
         if (!IsEmbedded) { ShowWindow(target, SW_RESTORE); SetForegroundWindow(target); return; }
 
-        uint tid = GetWindowThreadProcessId(target, out _);
-        uint me = GetCurrentThreadId();
-        AttachThreadInput(me, tid, true);
+        if (IsVisible) AttachInput();      // stays joined while the tab is in front, so the focus (and the typing) stays with the program
         SetFocus(target);
-        AttachThreadInput(me, tid, false);
     }
 
     // ---- Shutdown ----------------------------------------------------------
     public void Shutdown()
     {
-        _monitor.Stop();
+        _monitor.Stop(); StopInput();
         try
         {
             if (IsEmbedded && IsWindow(_child)) SetParent(_child, IntPtr.Zero); // detach so host teardown can't kill it

@@ -58,6 +58,15 @@ ParsedItem Load(string needle)
     throw new Exception("fixture not found: " + needle);
 }
 
+// ---------- 3f. unknown item names fall back to the base type ----------
+{
+    var withBoth = System.Text.Json.Nodes.JsonNode.Parse("{\"query\":{\"name\":\"Odd Name\",\"type\":\"Iron Ring\",\"status\":{\"option\":\"securable\"}},\"sort\":{\"price\":\"asc\"}}")!.AsObject();
+    var dropped = TradeClient.WithoutItemName(withBoth);
+    Check(dropped is not null && dropped["query"]!["name"] is null && dropped["query"]!["type"]!.GetValue<string>() == "Iron Ring" && withBoth["query"]!["name"] is not null, "an unknown item name is dropped, the base type kept, the original left alone");
+    var nameOnly = System.Text.Json.Nodes.JsonNode.Parse("{\"query\":{\"name\":\"Odd Name\"}}")!.AsObject();
+    Check(TradeClient.WithoutItemName(nameOnly) is null, "without a base type there is nothing to fall back on");
+}
+
 // ---------- 3e. trade pages expire after 48 hours unseen ----------
 {
     var now = new DateTime(2026, 12, 14, 12, 0, 0, DateTimeKind.Utc);
