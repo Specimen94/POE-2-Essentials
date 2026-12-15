@@ -50,6 +50,8 @@ public partial class MainWindow : Window
             PriceCheck = new PriceCheckController(_settings, economy)
         };
         TradeRouter.Handler = url => Dispatcher.BeginInvoke(new Action(() => OpenTrade(url)));
+        _app.InstallUpdate = InstallUpdateAsync;
+        StartTradeExpiry();
         _app.Summon = Summon;
         _app.Restart = RestartApp;
         _app.QuitAll = QuitAllCopies;
@@ -83,6 +85,27 @@ public partial class MainWindow : Window
         Loaded += async (_, _) => await _app.PriceCheck.WarmEconomyAsync();
         if (_settings.RunInTray) EnsureTray();
         _ = RunUpdatesLaterAsync();
+    }
+
+    private void TouchTrade() { _settings.TradeLastSeenUtc = DateTime.UtcNow; _settings.Save(); }
+
+    private System.Windows.Threading.DispatcherTimer? _tradeExpiry;
+
+    /// <summary>Every half hour: while the Trade tab is the one in front it stays "visited"; if it has been out of sight for 48 hours
+    /// all its pages are closed (and a copy that was never opened this run drops its saved pages).</summary>
+    private void StartTradeExpiry()
+    {
+        void Check()
+        {
+            if (_current == "trade") { TouchTrade(); return; }
+            if (!TradeRouter.IsStale(_settings.TradeLastSeenUtc, DateTime.UtcNow)) return;
+            if (_views.TryGetValue("trade", out var v) && v is TradeBrowserView tb) tb.CloseAll();
+            _settings.TradeTabs = new(); _settings.TradeTabIndex = 0; _settings.TradeLastSeenUtc = DateTime.UtcNow; _settings.Save();
+        }
+        _tradeExpiry = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(30) };
+        _tradeExpiry.Tick += (_, _) => Check();
+        _tradeExpiry.Start();
+        Check();
     }
 
     private UIElement Trade() =>
@@ -171,6 +194,7 @@ public partial class MainWindow : Window
             _views[key] = view;
         }
         foreach (var (k, v) in _views) v.Visibility = k == key ? Visibility.Visible : Visibility.Collapsed;
+        if (_current == "trade" || key == "trade") TouchTrade();     // entering or leaving the Trade tab counts as a visit
         _current = key; _settings.LastTab = key;
         StatusText.Text = def.Title;
         Highlight();
@@ -260,6 +284,7 @@ public partial class MainWindow : Window
 
     private void ExitForReal()
     {
+        if (_current == "trade") TouchTrade();
         _exiting = true;
         Close();
         Application.Current.Shutdown();
@@ -280,8 +305,44 @@ public partial class MainWindow : Window
     private void OnUpdatesCompleted(UpdateReport r)
     {
         if (r.GameDataUpdated) _regex?.ReloadData();
-        // a quiet hint in the title bar; details and the download are in Settings
-        TitleText.Text = r.AppUpdate is { } u ? $"PoE 2 Essentials  ·  update available: {u.Tag} (see Settings)" : "PoE 2 Essentials";
+        // one button in the title bar: click it to update
+        UpdateButton.Visibility = r.AppUpdate is null ? Visibility.Collapsed : Visibility.Visible;
+        if (r.AppUpdate is { } u) UpdateButton.Content = $"Update to {u.Tag}";
+    }
+
+    private async void Update_Click(object sender, RoutedEventArgs e) => await InstallUpdateAsync();
+
+    private bool _installing;
+
+    /// <summary>The whole update in one go: ask, download, check the checksum, then close this app and let the installer replace the
+    /// files and start the new version. Settings and data are kept. Without a verified installer, the release page is opened instead.</summary>
+    private async Task InstallUpdateAsync()
+    {
+        if (_installing || _app.Updates.Last?.AppUpdate is not { } u) return;
+        if (u.Installer?.Sha256 is null)
+        {
+            if (WebPolicy.IsSafeExternalUrl(u.PageUrl, out var page)) try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(page.AbsoluteUri) { UseShellExecute = true }); } catch { }
+            return;
+        }
+        if (MessageBox.Show(this, $"Install version {u.Tag} now?\n\nThe update is downloaded and checked against its published checksum. Then this app closes, updates and starts again. Your settings are kept.",
+                            "Update", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        _installing = true; UpdateButton.IsEnabled = false;
+        try
+        {
+            var progress = new Progress<DownloadProgress>(p => StatusText.Text = p.Total > 0 ? $"Downloading {u.Tag}… {100.0 * p.Done / p.Total:F0}%" : "Downloading the update…");
+            var path = await _app.Updates.DownloadInstallerAsync(u, progress, CancellationToken.None);
+            var start = UpdateService.CreateInstallerStart(path);
+            if (start is null) { StatusText.Text = "The downloaded installer was not in the expected place."; return; }
+            StatusText.Text = "Starting the installer…";
+            System.Diagnostics.Process.Start(start);
+            _app.Exit();
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text = "The update could not be installed: " + ex.Message;
+            AppLog.Write("update", "install failed: " + ex.Message);
+        }
+        finally { _installing = false; UpdateButton.IsEnabled = true; }
     }
 
     // ---- system tray -------------------------------------------------------------------------

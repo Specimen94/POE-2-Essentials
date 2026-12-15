@@ -11,7 +11,7 @@ namespace PoE2Modpack.Hosting;
 /// <summary>
 /// Hosts the main window of an UNMODIFIED external program (Path of Building) inside a tab by reparenting it.
 /// It waits for the real window to settle before embedding, keeps checking afterwards (the program may recreate its window),
-/// stops Windows from throttling it while it sits in a hidden tab, and wakes it up again when the tab is shown.
+/// stops Windows from throttling it while it sits in a hidden tab (without taking CPU from this app), and wakes it up again when the tab is shown.
 /// If embedding fails the program keeps running as a normal window (fallback mode).
 /// </summary>
 public sealed class ExternalWindowHost : HwndHost
@@ -26,6 +26,7 @@ public sealed class ExternalWindowHost : HwndHost
     private bool _launching;
     private DateTime _candidateSince;
     private int _reclaims;
+    private DateTime _launchedAt;
     private static readonly TimeSpan MinProcessAge = TimeSpan.FromSeconds(3);   // PoB restyles or replaces its first window while it starts up
 
     public bool IsEmbedded { get; private set; }
@@ -73,13 +74,21 @@ public sealed class ExternalWindowHost : HwndHost
             _process = Process.Start(new ProcessStartInfo(exePath) { WorkingDirectory = Path.GetDirectoryName(exePath)!, UseShellExecute = false });
             if (_process is null) { Report("Failed to start process."); return; }
             AppLog.Write("pob", $"started pid {_process.Id}");
+            _launchedAt = DateTime.UtcNow;
             _monitor.Start();
 
             var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(45));
+            bool dumped5 = false, dumped20 = false, surfaced = false;
             while (DateTime.UtcNow < deadline && !IsEmbedded)
             {
-                await Task.Delay(250);
+                await Task.Delay(100);
                 TryEmbed();
+                var age = DateTime.UtcNow - _launchedAt;
+                // Evidence for the log, in case embedding does not work: which windows does the program have, and what are they like?
+                if (!dumped5 && age.TotalSeconds >= 5 && !IsEmbedded) { dumped5 = true; DumpWindows("5 s after start"); }
+                if (!dumped20 && age.TotalSeconds >= 20 && !IsEmbedded) { dumped20 = true; DumpWindows("20 s after start"); }
+                // If it is still not inside the tab after a while, do not leave it hidden behind this window: show it.
+                if (!surfaced && age.TotalSeconds >= 25 && !IsEmbedded) { surfaced = true; SurfaceUnembedded("It could not be placed inside this tab yet, so it is shown in its own window. It will still be moved in if possible."); }
             }
             if (!IsEmbedded) Report("Could not find the tool's window yet. It will be embedded as soon as it appears (or use Focus PoB).");
         }
@@ -113,17 +122,61 @@ public sealed class ExternalWindowHost : HwndHost
         uint pid = _process is null ? 0 : (uint)_process.Id;
         // A window that only matches by title could belong to another copy of the program, so it is used only when our own process is gone.
         bool allowTitle = _process is null || _process.HasExited;
+        // Normally only unowned windows count. If the program has shown nothing like that for a while, a big owned window of our own process counts too.
+        bool relaxed = pid != 0 && DateTime.UtcNow - _launchedAt > TimeSpan.FromSeconds(15);
         EnumWindows((h, _) =>
         {
-            if (!IsWindowVisible(h) || GetWindow(h, GW_OWNER) != IntPtr.Zero || h == _host) return true;
+            if (!IsWindowVisible(h) || h == _host) return true;
+            GetWindowThreadProcessId(h, out var p);
+            bool owned = GetWindow(h, GW_OWNER) != IntPtr.Zero;
+            if (owned && !(relaxed && p == pid && IsBig(h))) return true;
             var title = GetTitle(h);
             if (title.Length == 0) return true;
-            GetWindowThreadProcessId(h, out var p);
             if (p == pid && pid != 0 && byPid == IntPtr.Zero) byPid = h;
             if (allowTitle && byTitle == IntPtr.Zero && title.Contains(_titleHint, StringComparison.OrdinalIgnoreCase)) byTitle = h;
             return true;
         }, IntPtr.Zero);
         return byPid != IntPtr.Zero ? byPid : byTitle;
+    }
+
+    private static bool IsBig(IntPtr h) => GetWindowRect(h, out var r) && r.Right - r.Left >= 300 && r.Bottom - r.Top >= 200;
+
+    /// <summary>Writes every window of the program to the log (visible, owner, size, title), to see why one was not embedded.</summary>
+    private void DumpWindows(string when)
+    {
+        if (_process is null) return;
+        uint pid = (uint)_process.Id;
+        var lines = new List<string>();
+        EnumWindows((h, _) =>
+        {
+            GetWindowThreadProcessId(h, out var p);
+            if (p != pid) return true;
+            GetWindowRect(h, out var r);
+            lines.Add($"hwnd {h} visible={IsWindowVisible(h)} owner={GetWindow(h, GW_OWNER)} iconic={IsIconic(h)} rect={r.Left},{r.Top},{r.Right},{r.Bottom} title=\"{GetTitle(h)}\"");
+            return true;
+        }, IntPtr.Zero);
+        AppLog.Write("pob", $"windows of pid {pid} {when}: " + (lines.Count == 0 ? "none" : string.Join(" | ", lines)));
+    }
+
+    /// <summary>Brings the program's own window to the front. Used when it cannot be placed in the tab, so that it is never left
+    /// behind this window where nobody can see it.</summary>
+    private void SurfaceUnembedded(string message)
+    {
+        if (_process is null || _process.HasExited) return;
+        uint pid = (uint)_process.Id;
+        IntPtr target = IntPtr.Zero;
+        EnumWindows((h, _) =>
+        {
+            GetWindowThreadProcessId(h, out var p);
+            if (p == pid && IsWindowVisible(h) && IsBig(h) && GetAncestor(h, GA_PARENT) != _host) { target = h; return false; }
+            return true;
+        }, IntPtr.Zero);
+        if (target == IntPtr.Zero) return;
+        if (IsIconic(target)) ShowWindow(target, SW_RESTORE);
+        SetWindowPos(target, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
+        ForceForeground(target);
+        AppLog.Write("pob", $"brought window {target} to the front (not embedded)");
+        Report(message);
     }
 
     private void Embed(IntPtr hwnd)
@@ -150,6 +203,7 @@ public sealed class ExternalWindowHost : HwndHost
 
             SetWindowPos(_child, IntPtr.Zero, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED | SWP_NOACTIVATE);
             ShowWindow(_child, SW_SHOWNA);
+            SetWindowPos(_child, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);   // on top of anything else inside the tab
             IsEmbedded = true;
             Fit(); Redraw();
             GetWindowThreadProcessId(_child, out var pid);
@@ -183,7 +237,7 @@ public sealed class ExternalWindowHost : HwndHost
         {
             if (_reclaims >= 5)
             {
-                if (_reclaims == 5) { _reclaims++; AppLog.Write("pob", "the window keeps leaving the tab; giving up on re-embedding it"); Report("Path of Building keeps leaving this tab. Use Focus PoB, or Relaunch."); }
+                if (_reclaims == 5) { _reclaims++; AppLog.Write("pob", "the window keeps leaving the tab; giving up on re-embedding it"); SurfaceUnembedded("Path of Building keeps leaving this tab, so it is shown in its own window. Use Relaunch to try again."); }
                 return;
             }
             _reclaims++;
@@ -211,13 +265,22 @@ public sealed class ExternalWindowHost : HwndHost
         GetClientRect(_host, out var r);
         int w = r.Right - r.Left, h = r.Bottom - r.Top;
         if (w <= 0 || h <= 0) return;
+        // Resizing makes the program rebuild its drawing surface, which is slow, so only do it when the size really differs.
+        if (GetClientRect(_child, out var cur) && cur.Right - cur.Left == w && cur.Bottom - cur.Top == h && GetParentOrigin(_child)) return;
         MoveWindow(_child, 0, 0, w, h, true);
+    }
+
+    /// <summary>True when the child sits at the top-left corner of the host (so only its size needed checking).</summary>
+    private bool GetParentOrigin(IntPtr child)
+    {
+        if (!GetWindowRect(child, out var c) || !GetWindowRect(_host, out var h)) return false;
+        return c.Left == h.Left && c.Top == h.Top;
     }
 
     private void Redraw()
     {
         if (_child != IntPtr.Zero && IsWindow(_child))
-            RedrawWindow(_child, IntPtr.Zero, IntPtr.Zero, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW | RDW_FRAME);
+            RedrawWindow(_child, IntPtr.Zero, IntPtr.Zero, RDW_INVALIDATE | RDW_ALLCHILDREN);   // asks for a repaint; does not wait for it
     }
 
     // ---- tab shown / hidden ------------------------------------------------
@@ -226,13 +289,17 @@ public sealed class ExternalWindowHost : HwndHost
     public void Nudge()
     {
         if (!IsEmbedded || _child == IntPtr.Zero || !IsWindow(_child)) return;
-        GetClientRect(_host, out var r);
-        int w = r.Right - r.Left, h = r.Bottom - r.Top;
-        if (w > 1 && h > 1) { MoveWindow(_child, 0, 0, w + 1, h, true); MoveWindow(_child, 0, 0, w, h, true); }
-        ShowWindow(_child, SW_SHOWNA);
+        var child = _child;
+        Fit();                                   // only changes anything if the size differs
+        ShowWindow(child, SW_SHOWNA);
         Redraw();
-        SendMessage(_child, WM_ACTIVATE, (IntPtr)1, IntPtr.Zero);
-        SendMessage(_child, WM_SETFOCUS, IntPtr.Zero, IntPtr.Zero);
+        // Tell the program it is active. This waits for the program, which may be busy for a while, so it is done off the UI thread
+        // and with a time limit: switching tabs must never wait for Path of Building.
+        Task.Run(() =>
+        {
+            SendMessageTimeout(child, WM_ACTIVATE, (IntPtr)1, IntPtr.Zero, SMTO_ABORTIFHUNG, 150, out _);
+            SendMessageTimeout(child, WM_SETFOCUS, IntPtr.Zero, IntPtr.Zero, SMTO_ABORTIFHUNG, 150, out _);
+        });
         FocusChild();
     }
 
@@ -240,7 +307,7 @@ public sealed class ExternalWindowHost : HwndHost
     {
         if (!IsEmbedded) return;
         GetWindowThreadProcessId(_child, out var pid);
-        TunePid(pid, true);
+        Task.Run(() => TunePid(pid, true));      // opening the process and setting its priority is not UI work
         Dispatcher.BeginInvoke(Nudge, DispatcherPriority.Loaded);
     }
 
@@ -248,13 +315,13 @@ public sealed class ExternalWindowHost : HwndHost
     {
         if (!IsEmbedded) return;
         GetWindowThreadProcessId(_child, out var pid);
-        TunePid(pid, false);
+        Task.Run(() => TunePid(pid, false));
     }
 
     /// <summary>Windows 11 puts programs whose windows are hidden or covered into "efficiency mode" and also stops honouring their
     /// high-resolution timer request. A program that asked for that timer once at start-up (as many game-style render loops do) then
-    /// stays slow after it comes back, until it is restarted. Opt the program out of both, and run it slightly above normal priority
-    /// while its tab is in front.</summary>
+    /// stays slow after it comes back, until it is restarted. Opt the program out of both, and run it at normal priority while its
+    /// tab is in front and slightly lower while the tab is hidden.</summary>
     private static void TunePid(uint pid, bool active)
     {
         if (pid == 0) return;
@@ -272,7 +339,9 @@ public sealed class ExternalWindowHost : HwndHost
                 ok = SetProcessInformation(p.Handle, 4, ref state, Marshal.SizeOf<PROCESS_POWER_THROTTLING_STATE>());
             }
             if (!ok) AppLog.Write("pob", $"power-throttling opt-out failed (Win32 error {Marshal.GetLastWin32Error()})");
-            p.PriorityClass = active ? ProcessPriorityClass.AboveNormal : ProcessPriorityClass.Normal;
+            // Never above normal: at a higher priority Path of Building (which uses a full core while drawing) took CPU time away from this
+            // app's own window and made every tab switch stutter. In a hidden tab it only gets what is left over.
+            p.PriorityClass = active ? ProcessPriorityClass.Normal : ProcessPriorityClass.BelowNormal;
         }
         catch (Exception ex) { AppLog.Write("pob", "could not tune process: " + ex.Message); }
     }

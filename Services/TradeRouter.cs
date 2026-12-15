@@ -6,6 +6,11 @@ public static class TradeRouter
 {
     public const string HomeUrl = "https://www.pathofexile.com/trade2";
     public const int MaxTabs = 12;
+    /// <summary>If the Trade tab has not been opened for this long, its saved pages are closed.</summary>
+    public static readonly TimeSpan StaleAfter = TimeSpan.FromHours(48);
+
+    /// <summary>True when the Trade tab was last visited at least <see cref="StaleAfter"/> ago. Unknown (null) counts as fresh.</summary>
+    public static bool IsStale(DateTime? lastSeenUtc, DateTime nowUtc) => lastSeenUtc is { } t && nowUtc - t >= StaleAfter;
 
     /// <summary>Set by the main window. Opens the address in a new tab of the Trade tab and brings the app forward.</summary>
     public static Action<string>? Handler { get; set; }

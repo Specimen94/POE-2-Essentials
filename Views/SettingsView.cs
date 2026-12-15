@@ -189,28 +189,11 @@ public sealed class SettingsView : ScrollViewer
             if (_app.Updates.Last?.AppUpdate is { } u && WebPolicy.IsSafeExternalUrl(u.PageUrl, out var uri))
                 try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true }); } catch { }
         };
-        install.Click += async (_, _) =>
-        {
-            if (_app.Updates.Last?.AppUpdate is not { } u) return;
-            if (MessageBox.Show($"Download version {u.Tag} and check it against the checksum GitHub shows for it?", "Update", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-            install.IsEnabled = false;
-            try
-            {
-                var progress = new Progress<DownloadProgress>(p => status.Text = p.Total > 0 ? $"Downloading {u.Tag}… {100.0 * p.Done / p.Total:F0}%" : "Downloading…");
-                var path = await _app.Updates.DownloadInstallerAsync(u, progress, CancellationToken.None);
-                status.Text = "The download is verified.";
-                if (!WebPolicy.IsAcceptableProgramPath(path)) { status.Text = "The downloaded installer was not in the expected place."; return; }
-                if (MessageBox.Show("The installer is ready. This app will close and the installer will start. Continue?", "Update", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
-                _app.Exit();
-            }
-            catch (Exception ex) { status.Text = "The update could not be downloaded: " + ex.Message; AppLog.Write("update", "installer download failed: " + ex.Message); }
-            finally { install.IsEnabled = true; }
-        };
+        install.Click += async (_, _) => { install.IsEnabled = false; try { await _app.InstallUpdate(); } finally { install.IsEnabled = true; } };
 
-        return Card("Updates", checkApp, Row("GitHub project of this app", repo), autoData, buttons, status,
+        return Card("Updates", checkApp, Row("GitHub project of this app (built in; change only for a fork)", repo), autoData, buttons, status,
             Note("Game and trade data come from GitHub projects (RePoE and Exiled Exchange 2), not from the official game API, which has no such lists. " +
-                 "New data is used only if it passes checks against known item lines; otherwise the data already in use stays. A new version of the app is never installed without your confirmation, " +
+                 "New data is used only if it passes checks against known item lines; otherwise the data already in use stays. A new version of the app is never installed without your confirmation (use the Update button in the title bar or here), " +
                  "and its installer is checked against the SHA-256 checksum GitHub shows for it."));
     }
 

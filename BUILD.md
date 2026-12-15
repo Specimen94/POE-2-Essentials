@@ -42,13 +42,31 @@ Files a PC needs to run everything, and who provides them:
 
    It runs the tests, publishes to `publish\`, zips it, builds the installer if Inno Setup is installed, and writes `dist\SHA256SUMS.txt`.
 
-## Let GitHub build and publish releases
-1. Put the project folder in a GitHub repository (the repository root must be the folder with `PoE2Modpack.csproj`; `.github\workflows\release.yml` is already there).
-2. Raise `<Version>` in `PoE2Modpack.csproj`, for example to `0.3.0`, and commit.
-3. Tag and push: `git tag v0.3.0` then `git push origin v0.3.0`. The workflow checks that the tag matches the version, runs the tests, builds, and attaches the files to a new release.
-4. In the app, open **Settings → Updates** and enter the repository as `owner/name`. From then on the app checks once a day, shows "update available" in its title bar, and offers
-   *Download and install the update*, which downloads `PoE2Essentials-Setup-<version>.exe`, verifies it against the published checksum and asks before starting it.
-   Releases whose tag is not newer than the running version are ignored.
+## Releasing a new version (easiest first)
+Your repository is `Specimen94/POE-2-Essentials`, and the app already looks there for updates (no setup for anyone). Pick one way to release:
+
+**A. Two clicks on GitHub, no command line.** Open the repository on GitHub, then *Actions → release → Run workflow*, type the new version (for example `0.3.1`) and press the green button.
+GitHub runs the tests, builds the installer and the portable zip, writes `SHA256SUMS.txt`, creates the tag `v0.3.1` and publishes the release with everything attached. It takes roughly 10 minutes.
+
+**B. One command on your PC.**
+
+    powershell -ExecutionPolicy Bypass -File build\release.ps1 0.3.1
+
+It refuses to run if you have uncommitted changes, writes the version into `PoE2Modpack.csproj` and the installer script, runs the tests, commits, tags `v0.3.1` and pushes. GitHub then does the same build as in A.
+
+**C. Create a release by hand on GitHub** (*Releases → Draft a new release*, new tag `v0.3.1`, publish). The workflow attaches the files to it.
+
+Notes:
+- The program's version comes from the tag (or the number you typed), so you do not have to edit any file for A or C. Use B if you also want `PoE2Modpack.csproj` to show the new number.
+- A version with a dash, such as `0.4.0-beta.1`, is published as a pre-release; the app's update check only looks at normal releases, so testers can have it without everyone being offered it.
+- `.github\workflows\tests.yml` runs the logic tests on every push, so a broken change shows up (red cross on GitHub) before you release.
+
+### What your users see
+- Within a day of a release (the app checks once a day, 30 seconds after start-up) a **Update to v0.3.1** button appears in the title bar. **Settings → Updates → Check now** looks immediately.
+- Pressing it asks once, downloads `PoE2Essentials-Setup-<version>.exe`, checks it against its published SHA-256 (from GitHub's release page, or from `SHA256SUMS.txt` of the same release), then closes the app, installs silently over the old version and starts the new one. Settings, hotkeys, saved sign-ins and downloaded data are kept (they live in `%LOCALAPPDATA%\PoE2Essentials`).
+- If a release has no installer with a checksum, the button opens the release page instead.
+- Game data and trade data refresh by themselves, separately from app versions (see README, "Updates").
+- Someone running a fork can change the project name under *Settings → Updates*. The installer's `AppId` must never change, or Windows treats an update as a second program.
 
 ## Before sharing widely
 - **Test on a clean PC** (Windows Sandbox is enough): install, start, open every tab, download PoB, run a price check in the game, restart, update.
@@ -66,5 +84,7 @@ Files a PC needs to run everything, and who provides them:
 | The website tabs stay blank | WebView2 runtime missing or blocked: install it from Microsoft. |
 | "Path of Building was not found" | Use **Download Path of Building**, or **Locate PoB…**. The program is named `Path of Building-PoE2.exe` in the current portable package. |
 | PoB opens as its own window instead of inside the tab | See `logs\app.log` (lines starting `[pob]`) and README, "Path of Building embedding". |
-| The update check says "Not set up yet" | Enter the GitHub project (owner/name) under Settings → Updates. |
-| The update check says there are no releases | Nothing has been published on GitHub yet (see "Let GitHub build and publish releases"). |
+| The update check says "Not set up yet" | Only in older copies (before 0.3.0): enter `Specimen94/POE-2-Essentials` under Settings → Updates. Newer copies have it built in. |
+| The update check says there are no releases | Nothing has been published on GitHub yet (see "Releasing a new version"). Pre-releases and drafts do not count. |
+| The release workflow fails at "Releasing version" | The number is not like `0.3.1` (a leading `v` is fine). |
+| No "Update" button although a release exists | The app checks once a day; press Settings → Updates → Check now. The release must be published (not a draft) and have a Setup-*.exe file. |

@@ -20,6 +20,8 @@ public sealed class AppServices
     public required PriceCheckController PriceCheck { get; init; }
 
     /// <summary>Filled in by the main window.</summary>
+    /// <summary>Downloads the newest version, verifies it and runs the installer (asks the user first). Filled in by the main window.</summary>
+    public Func<Task> InstallUpdate { get; set; } = () => Task.CompletedTask;
     public Action Summon { get; set; } = () => { };
     public Action Restart { get; set; } = () => { };
     public Action QuitAll { get; set; } = () => { };

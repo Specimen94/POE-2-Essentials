@@ -24,6 +24,9 @@
           <TextBlock x:Name="TitleText" Text="PoE 2 Essentials" Margin="8,0,0,0" FontSize="13" Foreground="{StaticResource RareBrush}" VerticalAlignment="Center"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="UpdateButton" Visibility="Collapsed" Click="Update_Click" WindowChrome.IsHitTestVisibleInChrome="True"
+                  Margin="0,6,8,6" Padding="12,0" Foreground="{StaticResource RareBrush}" Content="Update available"
+                  ToolTip="Download the new version, check it, and install it (asks first)"/>
           <Button x:Name="PinButton" Style="{StaticResource CaptionButton}" Click="Pin_Click" WindowChrome.IsHitTestVisibleInChrome="True"
                   ToolTip="Keep on top of other windows">
             <Path x:Name="PinIcon" Data="M3,0 H9 L8,5 L11,8 H6.5 V13 H5.5 V8 H1 L4,5 Z" Stroke="#FFB4B4B4" StrokeThickness="1" Fill="Transparent" Stretch="None"/>

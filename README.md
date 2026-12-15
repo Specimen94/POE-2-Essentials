@@ -27,7 +27,7 @@ interface compiles but is only checked by hand, and several behaviours are not y
 
 Tabs are created only when first opened.
 
-**Trade tab.** Every page is its own embedded browser inside a tab strip (the `+` button opens a new trade search; middle-click or ✕ closes a tab; the open pages are remembered between runs, up to 12). All tabs share the app's browser profile, so signing in to pathofexile.com once (needed for the site's whisper and travel-to-hideout features) works in every tab. Only pathofexile.com pages load in these tabs: links to other sites open in your normal browser, and third-party sign-in pages (Steam, Discord and so on) open in your normal browser too, so use the account's own login on pathofexile.com. Signing in is your own decision and carries the usual account risk of using any embedded browser; "Sign out of all sites" in Settings deletes the saved session. "Open on trade site" in the price checker opens its search in a new tab here, brings the app forward and hides the overlay.
+**Trade tab.** Every page is its own embedded browser inside a tab strip (the `+` button opens a new trade search; middle-click or ✕ closes a tab; the open pages are remembered between runs, up to 12, and if the Trade tab is not opened for 48 hours they are all closed and it starts fresh). All tabs share the app's browser profile, so signing in to pathofexile.com once (needed for the site's whisper and travel-to-hideout features) works in every tab. Only pathofexile.com pages load in these tabs: links to other sites open in your normal browser, and third-party sign-in pages (Steam, Discord and so on) open in your normal browser too, so use the account's own login on pathofexile.com. Signing in is your own decision and carries the usual account risk of using any embedded browser; "Sign out of all sites" in Settings deletes the saved session. "Open on trade site" in the price checker opens its search in a new tab here, brings the app forward and hides the overlay.
 
 **Sign-in.** poe.ninja and FilterBlade can be signed in to inside the app (their manifests in `tools/` set `"allow_sign_in": true`). Sign-in
 pop-ups open in a small window that shares the app's own browser profile, and the session is kept in
@@ -76,7 +76,7 @@ Windows will show a SmartScreen warning for the unsigned program: choose **More 
 ### First start
 - **Path of Building:** the **Path of Building** tab offers **Download Path of Building** the first time (verified download of about 400 MB into `%LOCALAPPDATA%\PoE2Essentials\tools\pob2`), or use **Locate PoB...** if it is already installed. The program is named `Path of Building-PoE2.exe` in the current portable package; `Path of Building.exe` is accepted too.
 - If Path of Building will not start on a fresh PC with a "VCRUNTIME / MSVCP not found" message, install the **Microsoft Visual C++ Redistributable 2015-2022 (x64)** from Microsoft.
-- **Settings:** set your league and hotkeys under Settings. To use the update check, enter your GitHub project as `owner/name` under Settings, then Updates.
+- **Settings:** set your league and hotkeys under Settings. The update check is already pointed at this project (Settings → Updates); nothing to enter.
 
 ### Troubleshooting the build
 | Message | Fix |
@@ -136,6 +136,8 @@ case showed PoB drawn at the top-left of the screen without a title bar. The hos
 only matches a window by title when its own process is gone, checks that the window is a real child (not just owned) and still styled as a child and inside the tab,
 and repairs it if not (at most five times per launch, each logged as `window left the tab`). Not yet confirmed to fix it.
 
+**Window placement and speed (0.3.0).** While Path of Building starts, the app watches for its window every 0.1 s and embeds it as soon as it has been stable for a moment. If it is still not inside the tab after 25 seconds, or keeps leaving the tab, it is brought to the front as a normal window instead of staying hidden behind this app, and the log (`[pob]` lines in `app.log`) lists the program's windows (visible, owner, size, title) so a failure can be diagnosed. Switching tabs no longer resizes the embedded window or waits for it: the "wake up" messages are sent with a time limit from a background thread, and Path of Building runs at normal priority in front and slightly below normal while its tab is hidden (before, it ran above normal and could starve this app's own window). Web tabs (poe.ninja, FilterBlade, PoE2DB) that have been out of sight for 10 seconds are put to sleep by the browser engine and wake the moment you return; Trade tabs are never put to sleep so live searches keep running.
+
 ## PoE 2 Regex tab
 Mod data comes from RePoE (MIT, https://github.com/repoe-fork/poe2). A snapshot is bundled in `data/mods.json`; "Update data"
 downloads the latest into the cache folder. The pattern engine is original code. Game text belongs to Grinding Gear Games.
@@ -181,6 +183,10 @@ matches mod lines to trade stats, builds a trade2 query and searches. You can al
 **Trade-site risk.** The listing search uses pathofexile.com trade endpoints. GGG's developer page says only documented resources are
 supported and that reverse-engineering others violates the Terms of Use. These endpoints are widely used by other tools but are not documented,
 so treat this as a risk you accept. Settings has a switch ("Live trade-site lookups"), on by default. With it off, only poe.ninja reference prices are used.
+
+## Updating the app
+When a new version is released on GitHub, an **Update to vX.Y.Z** button appears in the title bar (the app checks once a day; Settings → Updates → Check now checks at once). Press it: the app downloads the installer, checks it against its published SHA-256, closes, installs over the old version and starts again. Settings and data are kept. Nothing is installed without that confirmation.
+To publish a version, see `BUILD.md` ("Releasing a new version"): *Actions → release → Run workflow* and type the version.
 
 ## Updates
 **Settings → Updates** controls three jobs, run automatically about 30 seconds after start-up at most once a day (and on **Check now**):

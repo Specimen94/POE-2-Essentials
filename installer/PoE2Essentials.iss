@@ -43,6 +43,8 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyExe}"; Tasks: desktopic
 
 [Run]
 Filename: "{app}\{#MyExe}"; Description: "Start {#MyAppName}"; Flags: nowait postinstall skipifsilent
+; A silent install is what the app's own "Update" button runs; start the new version again when it finishes.
+Filename: "{app}\{#MyExe}"; Flags: nowait runasoriginaluser; Check: WizardSilent
 
 ; The app's settings, logs and downloaded data live in %LOCALAPPDATA%\PoE2Essentials and are left in place when uninstalling,
 ; so a reinstall keeps them. Delete that folder by hand for a complete removal.

@@ -42,6 +42,9 @@ public sealed class TradeBrowserView : Grid
         Children.Add(bar);
         SetRow(_host, 1); Children.Add(_host);
 
+        // Not visited for 48 hours: start over with one fresh page instead of restoring old searches.
+        if (TradeRouter.IsStale(settings.TradeLastSeenUtc, DateTime.UtcNow)) { AppLog.Write("trade", "not opened for 48 hours; saved trade pages dropped"); settings.TradeTabs = new(); settings.TradeTabIndex = 0; }
+        settings.TradeLastSeenUtc = DateTime.UtcNow;
         var saved = TradeRouter.CleanTabs(settings.TradeTabs);
         if (saved.Count == 0) saved.Add(TradeRouter.HomeUrl);
         foreach (var url in saved) AddPage(url);
@@ -107,6 +110,15 @@ public sealed class TradeBrowserView : Grid
         page.View.Shutdown();
         if (_pages.Count == 0) { Show(AddPage(TradeRouter.HomeUrl)); return; }
         if (_current == page) Show(_pages[Math.Min(index, _pages.Count - 1)]); else Persist();
+    }
+
+    /// <summary>Closes every page and leaves one fresh trade page. Used when the tab has not been visited for 48 hours.</summary>
+    public void CloseAll()
+    {
+        foreach (var p in _pages.ToList()) { _strip.Children.Remove(p.Tab); _host.Children.Remove(p.View); p.View.Shutdown(); }
+        _pages.Clear(); _current = null;
+        Show(AddPage(TradeRouter.HomeUrl));
+        AppLog.Write("trade", "not opened for 48 hours; all trade pages closed");
     }
 
     private void Persist()

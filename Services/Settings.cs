@@ -35,7 +35,9 @@ public sealed class Settings
 
     // ---- updates ----
     /// <summary>GitHub project (owner/name) that publishes releases of this app. Empty until set; update checks for the app are off while it is empty.</summary>
-    public string UpdateRepo { get; set; } = "";
+    /// <summary>The official project that publishes releases of this app. Used when the setting is empty, so update checks work with no setup.</summary>
+    public const string DefaultUpdateRepo = "Specimen94/POE-2-Essentials";
+    public string UpdateRepo { get; set; } = DefaultUpdateRepo;
     /// <summary>Look for a newer version of this app (never installs by itself: it tells you and offers a verified download).</summary>
     public bool CheckAppUpdates { get; set; } = true;
     /// <summary>Refresh game data (Regex tab) and trade-stat data (price check) in the background, at most once a day, when the new data passes the checks.</summary>
@@ -47,6 +49,8 @@ public sealed class Settings
     /// <summary>The pages open in the Trade tab, restored the next time the app starts.</summary>
     public List<string> TradeTabs { get; set; } = new();
     public int TradeTabIndex { get; set; }
+    /// <summary>When the Trade tab was last open (entered or left). After 48 hours without a visit its pages are closed.</summary>
+    public DateTime? TradeLastSeenUtc { get; set; }
     public double MainWidth { get; set; } = 1400;
     public double MainHeight { get; set; } = 860;
     public double? MainLeft { get; set; }
@@ -57,7 +61,15 @@ public sealed class Settings
 
     public static Settings Load()
     {
-        try { if (File.Exists(FilePath)) return JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath)) ?? Defaults(); }
+        try
+        {
+            if (File.Exists(FilePath) && JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath)) is { } loaded)
+            {
+                // Copies saved before the official project was built in have it empty: fill it in so updates just work.
+                if (string.IsNullOrWhiteSpace(loaded.UpdateRepo)) loaded.UpdateRepo = DefaultUpdateRepo;
+                return loaded;
+            }
+        }
         catch { }
         return Defaults();
     }

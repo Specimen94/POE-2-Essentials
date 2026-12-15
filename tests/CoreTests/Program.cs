@@ -58,6 +58,17 @@ ParsedItem Load(string needle)
     throw new Exception("fixture not found: " + needle);
 }
 
+// ---------- 3e. trade pages expire after 48 hours unseen ----------
+{
+    var now = new DateTime(2026, 12, 14, 12, 0, 0, DateTimeKind.Utc);
+    Check(!TradeRouter.IsStale(null, now) && !TradeRouter.IsStale(now.AddHours(-47), now) && TradeRouter.IsStale(now.AddHours(-48), now) && TradeRouter.IsStale(now.AddDays(-5), now), "trade pages expire exactly after 48 hours without a visit; unknown counts as fresh");
+}
+
+// ---------- 3d. update defaults ----------
+{
+    Check(new Settings().UpdateRepo == "Specimen94/POE-2-Essentials" && GitHubReleases.IsValidRepo(Settings.DefaultUpdateRepo), "update checks point at the official project by default");
+}
+
 // ---------- 3b. stat groups: the item decides which stat a line means ----------
 {
     ModLine Line(string text, ModKind k = ModKind.Explicit) => new() { Kind = k, Raw = text, Normalised = text };
@@ -767,6 +778,19 @@ var tcq = new TradeClient("") { League = "Test League" };
     var svcNew = new UpdateService(settings, FakeAppSite("v99.0.0", installerHtml));
     var rep = await svcNew.RunAsync();
     Check(rep.AppUpdate is { Tag: "v99.0.0", Installer.Name: "PoE2Essentials-Setup-99.0.0.exe" } && rep.App.Contains("99.0.0") && !svcNew.Due, "a newer app version is reported with its installer, and the next automatic check waits a day");
+    // no checksum shown on the release page: the SHA256SUMS.txt attached to the same release is used
+    var noDigestHtml = "<a href=\"/me/app/releases/download/v99.0.0/PoE2Essentials-Setup-99.0.0.exe\">i</a> <a href=\"/me/app/releases/download/v99.0.0/SHA256SUMS.txt\">s</a>";
+    var sumsText = $"{Sha(installerBytes)}  PoE2Essentials-Setup-99.0.0.exe\n{new string('a', 64)}  PoE2Essentials-Portable-99.0.0.zip\n";
+    var svcSums = new UpdateService(settings, new SafeDownloader(new HttpClient(new FakeHandler(r =>
+        r.RequestUri!.AbsolutePath.EndsWith("/releases/latest") ? Found("https://github.com/me/app/releases/tag/v99.0.0")
+        : r.RequestUri.AbsolutePath.Contains("expanded_assets") ? Body(noDigestHtml)
+        : r.RequestUri.AbsolutePath.EndsWith("SHA256SUMS.txt") ? Body(sumsText) : new HttpResponseMessage(System.Net.HttpStatusCode.NotFound)))));
+    Check((await svcSums.RunAsync()).AppUpdate?.Installer?.Sha256 == Sha(installerBytes), "without a checksum on the release page the release's SHA256SUMS.txt supplies it");
+    var parsedSums = GitHubReleases.ParseChecksums(sumsText + "garbage line\n" + new string('b', 63) + "  short.exe\n" + new string('C', 64) + " *Star.exe\r\n");
+    Check(parsedSums.Count == 3 && parsedSums["Star.exe"] == new string('c', 64) && !parsedSums.ContainsKey("short.exe"), "checksum files are read leniently and bad lines are ignored");
+    var fakeExe = Path.Combine(root, "Setup.exe"); File.WriteAllText(fakeExe, "x");
+    var inst = UpdateService.CreateInstallerStart(fakeExe);
+    Check(inst is not null && inst.Arguments.Contains("/SILENT") && inst.UseShellExecute && UpdateService.CreateInstallerStart(Path.Combine(root, "missing.exe")) is null && UpdateService.CreateInstallerStart(@"\\\\host\\share\\a.exe") is null, "the installer is started silently, and only from an existing local exe");
     var svcSame = new UpdateService(new Settings { UpdateRepo = "me/app" }, FakeAppSite("v" + AppInfo.Version, ""));
     Check((await svcSame.RunAsync()).AppUpdate is null, "the same version is not reported as an update");
     Check((await new UpdateService(new Settings { UpdateRepo = "" }, FakeAppSite("v99", "")).RunAsync()).App.Contains("Not set up"), "without a repository the app check says how to set it up");

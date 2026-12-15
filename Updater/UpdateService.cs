@@ -81,12 +81,35 @@ public sealed class UpdateService
             if (release is null) { r.App = "No releases have been published yet."; return; }
             if (!GitHubReleases.IsNewer(release.Tag, AppInfo.Version)) { r.App = $"You have the latest version ({AppInfo.Version})."; return; }
             var installer = release.Assets.FirstOrDefault(a => Regex.IsMatch(a.Name, AppInfo.InstallerPattern, RegexOptions.IgnoreCase));
+            if (installer is not null && installer.Sha256 is null) installer = await WithChecksumFileAsync(installer, release, ct);
             r.AppUpdate = new AppUpdate(release.Tag, release.PageUrl, installer);
             r.App = $"Version {release.Tag} is available (you have {AppInfo.Version})." + (installer?.Sha256 is null ? " Open the release page to download it." : "");
         }
         catch (OperationCanceledException) { throw; }
         catch (Exception ex) { r.App = "Could not check for a new version: " + ex.Message; AppLog.Write("update", "app: " + ex.Message); }
     }
+
+    /// <summary>GitHub normally shows a SHA-256 for every release file. When it does not, use the SHA256SUMS.txt that the release workflow
+    /// attaches to the same release. The download is still refused unless the file matches the checksum.</summary>
+    private async Task<ReleaseAsset> WithChecksumFileAsync(ReleaseAsset installer, LatestRelease release, CancellationToken ct)
+    {
+        var sums = release.Assets.FirstOrDefault(a => a.Name.Equals("SHA256SUMS.txt", StringComparison.OrdinalIgnoreCase));
+        if (sums is null) return installer;
+        try
+        {
+            var text = await _http.GetStringAsync(new Uri(sums.Url), 100_000, ct);
+            return GitHubReleases.ParseChecksums(text).TryGetValue(installer.Name, out var hash) ? installer with { Sha256 = hash } : installer;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException) { AppLog.Write("update", "checksum file: " + ex.Message); return installer; }
+    }
+
+    /// <summary>How to start a downloaded installer so the update needs no clicking: a silent install that closes this app, replaces the
+    /// files and starts the new version (the installer script restarts the app after a silent install). Null if the path is not an
+    /// existing local .exe.</summary>
+    public static System.Diagnostics.ProcessStartInfo? CreateInstallerStart(string path) =>
+        WebPolicy.IsAcceptableProgramPath(path)
+            ? new System.Diagnostics.ProcessStartInfo(path, "/SILENT /NORESTART /CLOSEAPPLICATIONS") { UseShellExecute = true }
+            : null;
 
     /// <summary>Downloads the installer of a newer version into a temporary folder and returns its path, only if it matches the checksum GitHub shows for it.</summary>
     public async Task<string> DownloadInstallerAsync(AppUpdate update, IProgress<DownloadProgress>? progress, CancellationToken ct)

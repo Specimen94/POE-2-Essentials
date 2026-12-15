@@ -67,7 +67,30 @@ public sealed class WebToolView : Grid
 
         // A WebView2 only finishes starting once it is on screen, so a tab that is created hidden starts when it is first shown.
         Loaded += async (_, _) => { if (IsVisible) await StartAsync(); };
-        IsVisibleChanged += async (_, e) => { if (e.NewValue is true && IsLoaded) await StartAsync(); };
+        IsVisibleChanged += async (_, e) =>
+        {
+            if (e.NewValue is true) { if (IsLoaded) await StartAsync(); ResumeIfSuspended(); }
+            else if (!_tabbed) _ = SuspendLaterAsync();
+        };
+    }
+
+    private bool _suspended;
+
+    /// <summary>A page in a tab that has been out of sight for a while is put to sleep (no timers, no animation, memory trimmed), which keeps
+    /// the app light when several heavy sites are open. It wakes up the moment the tab is shown. Pages of the Trade tab are never
+    /// suspended, because live searches there should keep running.</summary>
+    private async Task SuspendLaterAsync()
+    {
+        await Task.Delay(TimeSpan.FromSeconds(10));
+        if (IsVisible || _suspended || _web.CoreWebView2 is null) return;
+        try { _suspended = await _web.CoreWebView2.TrySuspendAsync(); } catch (Exception ex) { AppLog.Write("web", "suspend failed: " + ex.Message); }
+    }
+
+    private void ResumeIfSuspended()
+    {
+        if (!_suspended) return;
+        _suspended = false;
+        try { _web.CoreWebView2?.Resume(); } catch (Exception ex) { AppLog.Write("web", "resume failed: " + ex.Message); }
     }
 
     /// <summary>Opens an address in this page. Before the page has started it becomes the first page shown.</summary>

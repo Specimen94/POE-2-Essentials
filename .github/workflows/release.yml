@@ -1,12 +1,24 @@
-# Builds the app, runs the tests, builds the installer, and attaches everything to a GitHub release.
-# Use: change <Version> in PoE2Modpack.csproj, commit, then   git tag v<Version>   and   git push origin v<Version>
-# The repository root must be this project folder (the one that contains PoE2Modpack.csproj).
+# Builds the app, runs the tests, builds the installer, and publishes a GitHub release with the files attached.
+#
+# Two ways to start it (you never have to edit a file by hand):
+#   1. GitHub -> Actions -> "release" -> Run workflow -> type a version such as 0.3.1.  It creates the tag v0.3.1 and the release.
+#   2. Create a release on GitHub (or push a tag) named v0.3.1.  The workflow then attaches the files to it.
+# The version of the program is taken from the tag/the number you typed, so <Version> in PoE2Modpack.csproj does not have to match.
+# A version with a dash (0.4.0-beta.1) is published as a pre-release, which the app's update check ignores.
 name: release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, for example 0.3.1'
+        required: true
 permissions:
   contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: windows-latest
@@ -15,16 +27,20 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: The tag must match the project version
+      - name: Work out the version
         shell: pwsh
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          $v = (([xml](Get-Content PoE2Modpack.csproj)).Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
-          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match the project version $v" }
-          "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append
+          $raw = if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') { $env:INPUT_VERSION } else { $env:GITHUB_REF_NAME }
+          $v = $raw.Trim().TrimStart('v')
+          if ($v -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { throw "'$raw' is not a version like 0.3.1 or 0.4.0-beta.1" }
+          "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Releasing version $v"
       - name: Tests
         run: dotnet run --project tests/CoreTests -c Release
       - name: Publish
-        run: dotnet publish PoE2Modpack.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
+        run: dotnet publish PoE2Modpack.csproj -c Release -r win-x64 --self-contained true "-p:Version=$env:VERSION" -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
       - name: Installer and zip
         shell: pwsh
         run: |
@@ -33,8 +49,14 @@ jobs:
           Compress-Archive -Path publish\* -DestinationPath "dist\PoE2Essentials-Portable-$env:VERSION.zip" -Force
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$env:VERSION" installer\PoE2Essentials.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
-          Get-ChildItem dist -File | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content dist\SHA256SUMS.txt
+          # The checksum list is what lets the app verify its own update; it must not list itself.
+          $files = Get-ChildItem dist -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' }
+          $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content dist\SHA256SUMS.txt
+          Get-Content dist\SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
           files: dist/*
           generate_release_notes: true
+          prerelease: ${{ contains(env.VERSION, '-') }}

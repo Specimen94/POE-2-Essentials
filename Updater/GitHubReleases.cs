@@ -68,6 +68,19 @@ public static class GitHubReleases
         return true;
     }
 
+    /// <summary>Reads a SHA256SUMS.txt ("&lt;64 hex digits&gt;  &lt;file name&gt;" per line, as written by sha256sum or the release workflow).
+    /// Lines that are not in that shape are ignored. Names are compared case-insensitively.</summary>
+    public static Dictionary<string, string> ParseChecksums(string text)
+    {
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var raw in text.Split('\n'))
+        {
+            var m = Regex.Match(raw.Trim(), @"^([0-9a-fA-F]{64})\s+\*?(\S.*)$");
+            if (m.Success) map[m.Groups[2].Value.Trim()] = m.Groups[1].Value.ToLowerInvariant();
+        }
+        return map;
+    }
+
     public static bool IsNewer(string latestTag, string currentVersion) =>
         TryParseVersion(latestTag, out var latest) && TryParseVersion(currentVersion, out var current) && latest > current;
 }
