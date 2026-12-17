@@ -70,6 +70,18 @@ public static class ItemProperties
 
     private static string? Prop(ParsedItem item, string key) => item.Properties.FirstOrDefault(p => p.Key.Equals(key, StringComparison.OrdinalIgnoreCase)).Value;
 
+    private static readonly string[] NoUsefulQuality = { "Ring", "Amulet", "Belt", "Jewel", "Waystone", "Tablet", "Relic", "Gem", "Currency", "Rune", "Soul Core", "Talisman", "Omen", "Essence" };
+
+    /// <summary>The quality to search for by default: only quality above 20 ("exceptional") is a selling point, on weapons, armour, flasks and charms,
+    /// and not on rare items (their price rests on the modifiers). Charms with 10 or more count too. Null = leave quality out of the search.</summary>
+    public static int? DefaultQuality(ParsedItem item)
+    {
+        if (item.Kind != ItemKind.Equipment || item.Quality is not { } q) return null;
+        if (NoUsefulQuality.Any(w => item.ItemClass.Contains(w, StringComparison.OrdinalIgnoreCase))) return null;
+        if (item.ItemClass.Contains("Charm", StringComparison.OrdinalIgnoreCase)) return q >= 10 ? q : null;
+        return q > 20 && item.Rarity != "Rare" ? q : null;
+    }
+
     public static List<PropertyRow> Rows(ParsedItem item, SearchMode mode)
     {
         var rows = new List<PropertyRow>();
@@ -103,7 +115,7 @@ public static class ItemProperties
         if (Prop(item, "Sockets") is { } sockets)
         {
             int n = sockets.Split(' ', StringSplitOptions.RemoveEmptyEntries).Count(t => t.Length == 1 && char.IsLetter(t[0]));
-            Add("Rune sockets", "rune_sockets", n, 0, slack: false);
+            Add("Rune sockets (total)", "rune_sockets", n, 0, slack: false);
         }
         return rows;
     }

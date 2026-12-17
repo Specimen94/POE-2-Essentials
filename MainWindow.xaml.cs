@@ -235,7 +235,7 @@ public partial class MainWindow : Window
     /// Second press: minimise it (into the tray when the tray is enabled).</summary>
     private void Summon()
     {
-        if (IsVisible && IsActive && WindowState != WindowState.Minimized) { WindowState = WindowState.Minimized; return; }
+        if (IsVisible && (IsActive || _pob?.IsForeground == true) && WindowState != WindowState.Minimized) { WindowState = WindowState.Minimized; return; }
         BringToCurrentContext(useCursor: false);
     }
 

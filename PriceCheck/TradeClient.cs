@@ -7,7 +7,9 @@ using PoE2Modpack.Services;
 
 namespace PoE2Modpack.PriceCheck;
 
-public sealed record Listing(string Id, double Amount, string Currency, string Account, DateTimeOffset? Indexed, int? ItemLevel, int? Quality, string? IconUrl = null, bool Online = false, bool Afk = false, string? Whisper = null);
+public sealed record Listing(string Id, double Amount, string Currency, string Account, DateTimeOffset? Indexed, int? ItemLevel, int? Quality, string? IconUrl = null, bool Online = false, bool Afk = false, string? Whisper = null, IReadOnlyList<ListingMod>? Mods = null);
+/// <summary>One modifier line of a listed item, for the hover preview. Section: implicit, rune, enchant or explicit.</summary>
+public sealed record ListingMod(string Section, string Text);
 public sealed record ExchangeOffer(string HaveCurrency, double HaveAmount, double ItemAmount, int Stock, string Account, DateTimeOffset? Indexed)
 {
     /// <summary>How much of the "have" currency you pay for one unit of the wanted item.</summary>
@@ -236,25 +238,49 @@ public sealed class TradeClient
         return all;
     }
 
+    private static readonly System.Text.RegularExpressions.Regex Markup = new(@"\[(?:[^\]|]*\|)?([^\]]*)\]", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>The trade site wraps some words as [Key|Shown text]; keep only what the game shows.</summary>
+    public static string CleanMarkup(string s) => Markup.Replace(s, "$1");
+
+    // The trade site's answers are read tolerantly: a field that is missing or has an unexpected shape (an object where a string was
+    // expected) is skipped instead of failing the whole search.
+    private static JsonNode? Child(JsonNode? n, string key) => n is JsonObject o && o.TryGetPropertyValue(key, out var v) ? v : null;
+    private static JsonNode? At(JsonNode? n, int i) => n is JsonArray a && i >= 0 && i < a.Count ? a[i] : null;
+    private static string? Str(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
+    private static double? Num(JsonNode? n) => n is JsonValue v && v.TryGetValue<double>(out var d) ? d : null;
+
+    private static List<ListingMod> ReadMods(JsonNode? item)
+    {
+        var mods = new List<ListingMod>();
+        foreach (var (field, section) in new[] { ("implicitMods", "implicit"), ("enchantMods", "enchant"), ("runeMods", "rune"), ("fracturedMods", "explicit"), ("explicitMods", "explicit"), ("desecratedMods", "explicit"), ("craftedMods", "explicit") })
+            if (Child(item, field) is JsonArray arr)
+                foreach (var m in arr)
+                    if (Str(m) is { Length: > 0 } t) mods.Add(new ListingMod(section, CleanMarkup(t)));
+        return mods;
+    }
+
     public static IReadOnlyList<Listing> ParseListings(JsonNode json)
     {
         var all = new List<Listing>();
-        foreach (var n in json["result"]?.AsArray() ?? new JsonArray())
+        foreach (var n in Child(json, "result") as JsonArray ?? new JsonArray())
         {
-            var price = n?["listing"]?["price"];
+            var listing = Child(n, "listing"); var item = Child(n, "item");
+            var price = Child(listing, "price");
             if (n is null || price is null) continue;
-            DateTimeOffset? indexed = DateTimeOffset.TryParse(n["listing"]?["indexed"]?.GetValue<string>(), CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null;
+            DateTimeOffset? indexed = DateTimeOffset.TryParse(Str(Child(listing, "indexed")), CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null;
             int? quality = null;
-            foreach (var prop in n["item"]?["properties"]?.AsArray() ?? new JsonArray())
-                if (prop?["name"]?.GetValue<string>() == "Quality")
+            foreach (var prop in Child(item, "properties") as JsonArray ?? new JsonArray())
+                if (Str(Child(prop, "name")) == "Quality")
                 {
-                    var q = prop["values"]?[0]?[0]?.GetValue<string>() ?? "";
+                    var q = Str(At(At(Child(prop, "values"), 0), 0)) ?? "";
                     var digits = new string(q.Where(char.IsDigit).ToArray());
-                    if (digits.Length > 0) quality = int.Parse(digits);
+                    if (digits.Length > 0 && digits.Length < 9) quality = int.Parse(digits);
                 }
-            all.Add(new Listing(n["id"]?.GetValue<string>() ?? "", price["amount"]?.GetValue<double>() ?? 0, price["currency"]?.GetValue<string>() ?? "",
-                n["listing"]?["account"]?["name"]?.GetValue<string>() ?? "", indexed, n["item"]?["ilvl"]?.GetValue<int>(), quality, n["item"]?["icon"]?.GetValue<string>(),
-                n["listing"]?["account"]?["online"] is not null, n["listing"]?["account"]?["online"]?["status"]?.GetValue<string>() == "afk", n["listing"]?["whisper"]?.GetValue<string>()));
+            var account = Child(listing, "account"); var online = Child(account, "online");
+            all.Add(new Listing(Str(Child(n, "id")) ?? "", Num(Child(price, "amount")) ?? 0, Str(Child(price, "currency")) ?? "",
+                Str(Child(account, "name")) ?? "", indexed, (int?)Num(Child(item, "ilvl")), quality, Str(Child(item, "icon")),
+                online is not null, Str(Child(online, "status")) == "afk", Str(Child(listing, "whisper")), ReadMods(item)));
         }
         return all;
     }

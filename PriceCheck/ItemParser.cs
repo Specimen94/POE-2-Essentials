@@ -9,7 +9,8 @@ public sealed class UnsupportedItemException : Exception { public UnsupportedIte
 /// Written from scratch against the documented format; mod lines are matched to trade stats by <see cref="StatDatabase"/>.</summary>
 public static class ItemParser
 {
-    private static readonly string[] Unsupported = { "Relic" };
+    // Nothing is refused by class any more: items the app has no special handling for are searched by name (ItemKind.Other).
+    private static readonly string[] Unsupported = Array.Empty<string>();
 
     private const string Num = @"-?\d+(?:\.\d+)?";
     private static readonly Regex Ranged = new($@"({Num})\(({Num})-({Num})\)", RegexOptions.Compiled);
@@ -56,8 +57,10 @@ public static class ItemParser
                          || (tag is not null && item.Rarity is not ("Rare" or "Unique" or "Magic" or "Gem"));
         if (stackable)
         {
-            if (tag is null) throw new UnsupportedItemException($"\"{names[0]}\" has no exchange listing that I know of.");
-            item.Kind = ItemKind.Currency; item.Name = item.BaseType = names[^1]; item.TradeTag = tag;
+            item.Name = item.BaseType = names[^1];
+            // With an exchange listing: bulk-exchange prices. Without one (not every stackable item is traded in bulk): an ordinary search by name.
+            if (tag is null) item.Kind = ItemKind.Other;
+            else { item.Kind = ItemKind.Currency; item.TradeTag = tag; }
         }
         else if (item.Rarity == "Gem" || item.ItemClass.Contains("Gem", StringComparison.OrdinalIgnoreCase))
         {
@@ -66,8 +69,11 @@ public static class ItemParser
         else
         {
             if (item.Rarity is not ("Normal" or "Magic" or "Rare" or "Unique"))
-                throw new UnsupportedItemException($"Rarity \"{item.Rarity}\" is not supported yet.");
-            if (item.ItemClass.Contains("Waystone", StringComparison.OrdinalIgnoreCase))
+            {
+                // Quest items and any rarity this app does not know: search by the name on the item.
+                item.Kind = ItemKind.Other; item.Name = item.BaseType = names[^1];
+            }
+            else if (item.ItemClass.Contains("Waystone", StringComparison.OrdinalIgnoreCase))
             {
                 item.Kind = ItemKind.Waystone;
                 var tier = WaystoneTier.Match(string.Join("\n", names));
@@ -117,8 +123,22 @@ public static class ItemParser
         }
 
         if (item.Kind == ItemKind.Gem) item.GemLevel = (int?)item.NumberProperty("Level");
-        if (item.Kind == ItemKind.Currency) item.StackSize = (int?)item.NumberProperty("Stack Size");
+        if (item.Unidentified && item.Kind is ItemKind.Equipment or ItemKind.Tablet) FixUnidentified(item);
+        if (item.Kind is ItemKind.Currency or ItemKind.Other) item.StackSize = (int?)item.NumberProperty("Stack Size");
         return item;
+    }
+
+    /// <summary>An unidentified item shows only its base type on the name line. Use it as the base type (so the search has one), and treat
+    /// numbered lines without a modifier header as implicits: an unidentified item has no explicit modifiers to match.</summary>
+    private static void FixUnidentified(ParsedItem item)
+    {
+        if (item.BaseType.Length == 0) item.BaseType = item.Name;
+        for (int i = 0; i < item.Mods.Count; i++)
+        {
+            var m = item.Mods[i];
+            if (m.Kind == ModKind.Explicit && m.Tier is null && m.Affix is null)
+                item.Mods[i] = new ModLine { Kind = ModKind.Implicit, Raw = m.Raw, Normalised = m.Normalised, Values = m.Values, Tags = m.Tags };
+        }
     }
 
     private static void ResolveNames(ParsedItem item, List<string> names, IReadOnlyList<string> baseTypes)

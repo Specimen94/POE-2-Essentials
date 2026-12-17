@@ -92,7 +92,21 @@ public sealed class SettingsView : ScrollViewer
         var tray = new CheckBox { Content = "Keep running in the system tray when closed or minimised", IsChecked = _app.Settings.RunInTray, Margin = new Thickness(0, 2, 0, 2) };
         tray.Checked += (_, _) => _app.SetTrayEnabled(true);
         tray.Unchecked += (_, _) => _app.SetTrayEnabled(false);
-        return Card("Window", pin, tray,
+        var pobLabel = new TextBlock { Text = "Path of Building tab:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
+        var pobMode = new ComboBox { ItemsSource = new[] { PobDocking.DockedName, PobDocking.EmbeddedName }, MinWidth = 160 };
+        pobMode.SelectedIndex = PobDocking.ParseMode(_app.Settings.PobEmbeddingMode) == PobMode.Embedded ? 1 : 0;
+        pobMode.SelectionChanged += (_, _) =>
+        {
+            var m = pobMode.SelectedIndex == 1 ? PobMode.Embedded : PobMode.Docked;
+            if (PobDocking.ToSetting(m) == _app.Settings.PobEmbeddingMode) return;
+            _app.Settings.PobEmbeddingMode = PobDocking.ToSetting(m); _app.Settings.Save();
+            AppLog.Write("pob", $"embedding mode set to {PobDocking.Label(m)} (applies the next time the app starts)");
+        };
+        var pobRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 2) };
+        pobRow.Children.Add(pobLabel); pobRow.Children.Add(pobMode);
+        return Card("Window", pin, tray, pobRow,
+            Note("Path of Building: \"Docked window\" keeps Path of Building in its own window (its own keyboard input) and places it exactly over the tab; a busy Path of Building cannot slow the app down. " +
+                 "\"Embedded\" is the older method that makes its window part of this app. Takes effect after restarting the app (restart hotkey in the Hotkeys card). Both are logged under [pob] in app.log. "),
             Note("With the tray on, the close and minimise buttons hide the app instead of ending it. Open it again by clicking the tray icon or with the show / hide hotkey; " +
                  "it appears on the desktop and monitor you are using. Right-click the tray icon and choose Exit to quit. The window size, position and sidebar state are remembered automatically."));
     }
@@ -129,6 +143,9 @@ public sealed class SettingsView : ScrollViewer
         var clear = new Button { Content = "Clear saved price results" };
         clear.Click += (_, _) => { _app.PriceCheck.Cache.Clear(); status.Foreground = Res("DimTextBrush"); status.Text = "Saved price results cleared."; };
 
+        var transparent = new CheckBox { Content = "See-through price check window (applies after restarting the app)", IsChecked = S.PriceWindowTransparent };
+        transparent.Checked += (_, _) => { S.PriceWindowTransparent = true; S.Save(); };
+        transparent.Unchecked += (_, _) => { S.PriceWindowTransparent = false; S.Save(); };
         var contact = new TextBox { Text = S.ContactEmail, Width = 260 };
         contact.LostFocus += (_, _) => { S.ContactEmail = contact.Text.Trim(); S.Save(); };
 
@@ -138,6 +155,7 @@ public sealed class SettingsView : ScrollViewer
             live,
             Note("Listings come from the pathofexile.com trade site's search endpoints. Those endpoints are not part of GGG's documented developer API, and GGG's developer terms say only documented resources are supported. " +
                  "Other price checkers use them and requests here are rate-limited and user-triggered, but this is your call: switch this off to use poe.ninja reference prices only."),
+            Row("", transparent),
             Row("Reuse a result for (hours)", hours, new TextBlock { Text = "8 to 12 works well. Prices change, so older saved results are ignored.", Foreground = Res("DimTextBrush"), FontSize = 11, VerticalAlignment = VerticalAlignment.Center }),
             Row("", clear),
             Row("Contact (optional)", contact),

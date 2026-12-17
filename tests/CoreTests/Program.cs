@@ -851,6 +851,120 @@ var tcq = new TradeClient("") { League = "Test League" };
     Console.WriteLine("[21] data-driven vendor layout ok");
 }
 
+// ---------- 22. open slots, unique Exact ticks, unidentified and other items, default quality ----------
+{
+    ParsedItem Rare(string text) { var x = ItemParser.Parse(text, db); db.Annotate(x); return x; }
+    string Adv(string rarity, params string[] mods) =>
+        "Item Class: Rings\nRarity: " + rarity + "\nDoom Loop\nSapphire Ring\n--------\nItem Level: 80\n--------\n" + string.Join("\n", mods) + "\n";
+    var rare = Rare(Adv("Rare",
+        "{ Prefix Modifier \"Glowing\" (Tier: 2) — Mana }\n+60(50-70) to maximum Mana",
+        "{ Suffix Modifier \"of Ice\" (Tier: 1) — Cold, Resistance }\n+30(25-35)% to Cold Resistance",
+        "{ Suffix Modifier \"of Fire\" (Tier: 2) — Fire, Resistance }\n+22(20-30)% to Fire Resistance"));
+    var rows = TradeQuery.DefaultRows(rare, SearchMode.Close, db);
+    var open = rows.Where(r => r.Mod.Kind == ModKind.Pseudo && !r.IsTotal).ToList();
+    Check(open.Count == 2 && open.Any(r => r.Mod.Normalised.Contains("Prefix") && r.Min == 2) && open.Any(r => r.Mod.Normalised.Contains("Suffix") && r.Min == 1), "open prefix (2) and suffix (1) rows are offered in the normal modes");
+    Check(open.All(r => !r.Enabled && r.Usable), "open-slot rows are usable but unticked by default");
+    Check(!TradeQuery.Build(rare, rows, new TradeOptions()).ToJsonString().Contains("empty_"), "unticked open slots stay out of the query");
+    open[0].Enabled = true;
+    Check(TradeQuery.Build(rare, rows, new TradeOptions()).ToJsonString().Contains("pseudo.pseudo_number_of_empty_"), "a ticked open slot goes into the query");
+    var full = Rare(Adv("Rare",
+        "{ Prefix Modifier \"A\" (Tier: 1) — Mana }\n+60(50-70) to maximum Mana", "{ Prefix Modifier \"B\" (Tier: 1) — Life }\n+60(50-70) to maximum Life",
+        "{ Prefix Modifier \"C\" (Tier: 1) — Life }\n+40(30-50) to maximum Life",
+        "{ Suffix Modifier \"D\" (Tier: 1) — Resistance }\n+30(25-35)% to Cold Resistance", "{ Suffix Modifier \"E\" (Tier: 1) — Resistance }\n+22(20-30)% to Fire Resistance",
+        "{ Suffix Modifier \"F\" (Tier: 1) — Resistance }\n+22(20-30)% to Lightning Resistance"));
+    Check(!TradeQuery.DefaultRows(full, SearchMode.Close, db).Any(r => r.Mod.Kind == ModKind.Pseudo && r.Mod.Normalised.Contains("Empty") && !r.IsTotal), "a full rare has no open-slot rows");
+    var magic = Rare(Adv("Magic", "{ Prefix Modifier \"Glowing\" (Tier: 2) — Mana }\n+60(50-70) to maximum Mana"));
+    var mo = TradeQuery.DefaultRows(magic, SearchMode.Close, db).Where(r => r.Mod.Kind == ModKind.Pseudo && !r.IsTotal).ToList();
+    Check(mo.Count == 1 && mo[0].Mod.Normalised.Contains("Suffix"), "a magic item with one prefix has one open suffix");
+    var noAdv = Rare("Item Class: Rings\nRarity: Rare\nDoom Loop\nSapphire Ring\n--------\nItem Level: 80\n--------\n+30% to Cold Resistance\n");
+    Check(!TradeQuery.DefaultRows(noAdv, SearchMode.Close, db).Any(r => r.Mod.Normalised.Contains("Empty")), "no open-slot rows without advanced info (prefix/suffix unknown)");
+    var norm = Rare("Item Class: Rings\nRarity: Normal\nSapphire Ring\n--------\nItem Level: 80\n");
+    Check(!TradeQuery.DefaultRows(norm, SearchMode.Close, db).Any(r => r.Mod.Normalised.Contains("Empty")), "a normal item has no open-slot rows");
+    Check(TradeQuery.CraftingRows(rare, db).Count(r => r.Mod.Kind == ModKind.Pseudo && r.Enabled) == 2, "crafting base still ticks its open slots");
+
+    // uniques: every usable line ticked in Exact
+    var uq = Load("The Eternal Spark");
+    var uClose = TradeQuery.DefaultRows(uq, SearchMode.Close, db);
+    var uExact = TradeQuery.DefaultRows(uq, SearchMode.Exact, db);
+    var usableMods = uExact.Where(r => r.Usable && !r.IsTotal).ToList();
+    Check(usableMods.Count > 0 && usableMods.All(r => r.Enabled), "unique in Exact: every usable modifier is ticked");
+    Check(uExact.Where(r => r.IsTotal).All(r => !r.Enabled), "unique in Exact: combined totals stay unticked");
+    Check(usableMods.Where(r => r.Min is not null).All(r => r.Min == Math.Floor(r.Mod.Values[0].Value)), "unique in Exact: minimum is the exact roll");
+    var synced = TradeQuery.DefaultRows(uq, SearchMode.Close, db);
+    TradeQuery.SyncTicks(synced, uq, SearchMode.Exact);
+    Check(synced.Where(r => r.Usable && !r.IsTotal).All(r => r.Enabled), "switching to Exact ticks every line of a unique");
+    synced.First(r => r.Usable && !r.IsTotal).Enabled = false; synced.First(r => r.Usable && !r.IsTotal).Touched = true;
+    TradeQuery.SyncTicks(synced, uq, SearchMode.Close); TradeQuery.SyncTicks(synced, uq, SearchMode.Exact);
+    Check(!synced.First(r => r.Usable && !r.IsTotal).Enabled, "a line the person unticked stays unticked when the mode changes");
+    TradeQuery.SyncTicks(synced, uq, SearchMode.Close);
+    Check(synced.Where(r => r.Usable && !r.IsTotal && !r.Touched).Select(r => r.Enabled).SequenceEqual(uClose.Where(r => r.Usable && !r.IsTotal).Skip(1).Select(r => r.Enabled)), "leaving Exact restores the normal ticks");
+    var rareLike = Rare(Adv("Rare", "{ Suffix Modifier \"of Ice\" (Tier: 4) — Cold }\n+30(25-35)% to Cold Resistance"));
+    Check(!TradeQuery.DefaultRows(rareLike, SearchMode.Exact, db).First(r => r.Usable).Enabled, "Exact does not tick tier 4+ lines of non-uniques");
+
+    // unidentified
+    var unid = Rare("Item Class: Rings\nRarity: Rare\nSapphire Ring\n--------\nItem Level: 80\n--------\nUnidentified\n");
+    Check(unid.Unidentified && unid.BaseType == "Sapphire Ring", "unidentified rare: the name line is the base type");
+    var uj = TradeQuery.Build(unid, TradeQuery.DefaultRows(unid, SearchMode.Close, db), new TradeOptions()).ToJsonString();
+    Check(uj.Contains("\"type\":\"Sapphire Ring\"") && uj.Contains("\"identified\":{\"option\":\"false\"}") && uj.Contains("\"rarity\":{\"option\":\"rare\"}") && !uj.Contains("\"name\""), "unidentified query: base type, rarity, identified=false, no name");
+    var unidU = Rare("Item Class: Rings\nRarity: Unique\nSapphire Ring\n--------\nItem Level: 80\n--------\nUnidentified\n");
+    Check(!TradeQuery.Build(unidU, TradeQuery.DefaultRows(unidU, SearchMode.Close, db), new TradeOptions()).ToJsonString().Contains("\"name\""), "unidentified unique is searched without a name");
+    var unidTool = Rare("Item Class: Trap Tools\nRarity: Magic\nDeft Trap Tool\n--------\nItem Level: 40\n--------\nUnidentified\n");
+    Check(unidTool.Kind == ItemKind.Equipment && unidTool.Unidentified && unidTool.BaseType.Length > 0, "an unidentified item of any class (trap tool) parses");
+
+    // everything else can be checked
+    var oddCur = ItemParser.Parse("Item Class: Stackable Currency\nRarity: Currency\nSome Brand New Orb\n--------\nStack Size: 3/20\n", db);
+    Check(oddCur.Kind == ItemKind.Other && oddCur.StackSize == 3, "currency without an exchange listing is searched by name (kind Other)");
+    var oj = TradeQuery.Build(oddCur, new List<FilterRow>(), new TradeOptions()).ToJsonString();
+    Check(oj.Contains("\"type\":\"Some Brand New Orb\""), "kind Other: searched by its name as type");
+    var quest = ItemParser.Parse("Item Class: Quest Items\nRarity: Quest\nAn Odd Key\n--------\nSomething.\n", db);
+    Check(quest.Kind == ItemKind.Other, "an unknown rarity is searched by name");
+    var relic = ItemParser.Parse("Item Class: Relics\nRarity: Rare\nOld Thing\nAmber Relic\n--------\nItem Level: 75\n", db);
+    Check(relic.Kind == ItemKind.Equipment, "relics are no longer refused");
+
+    // default quality
+    ParsedItem Q(string cls, string rarity, int q) => new() { ItemClass = cls, Rarity = rarity, Quality = q, Kind = ItemKind.Equipment };
+    Check(ItemProperties.DefaultQuality(Q("Body Armours", "Normal", 28)) == 28 && ItemProperties.DefaultQuality(Q("Body Armours", "Normal", 20)) is null, "quality counts only above 20");
+    Check(ItemProperties.DefaultQuality(Q("Bows", "Rare", 28)) is null && ItemProperties.DefaultQuality(Q("Bows", "Unique", 28)) == 28, "quality is left out on rare items");
+    Check(ItemProperties.DefaultQuality(Q("Charms", "Magic", 12)) == 12 && ItemProperties.DefaultQuality(Q("Charms", "Magic", 5)) is null, "charms count from 10");
+    Check(ItemProperties.DefaultQuality(Q("Rings", "Unique", 28)) is null, "jewellery quality is ignored");
+    Console.WriteLine("[22] open slots, unique Exact ticks, unidentified, other items, default quality ok");
+}
+
+// ---------- 23. PoB docking helpers ----------
+{
+    Check(PobDocking.ParseMode(null) == PobMode.Docked && PobDocking.ParseMode("") == PobMode.Docked && PobDocking.ParseMode("garbage") == PobMode.Docked, "PoB mode: empty or unknown means Docked");
+    Check(PobDocking.ParseMode("Embedded") == PobMode.Embedded && PobDocking.ParseMode(" embedded ") == PobMode.Embedded && PobDocking.ParseMode("Docked") == PobMode.Docked, "PoB mode: parsing is case-insensitive and trimmed");
+    Check(PobDocking.ToSetting(PobMode.Embedded) == "Embedded" && PobDocking.ParseMode(PobDocking.ToSetting(PobMode.Docked)) == PobMode.Docked, "PoB mode: setting round trip");
+    Check(new Settings().PobEmbeddingMode == "Docked", "PoB mode: default setting is Docked");
+    var r = PobDocking.ToScreenRect(100.4, 50.6, 800, 600, 1.5, 1.5);
+    Check(r == (100, 51, 1200, 900), "rectangle: DPI 150% scales the size, the origin is already in pixels");
+    Check(PobDocking.ToScreenRect(-1920, 0, 0, 0, 1, 1) is (-1920, 0, 1, 1), "rectangle: a second monitor to the left keeps negative coordinates; size never below 1");
+    Check(!PobDocking.Differs((10, 10, 800, 600), (11, 9, 801, 600)) && PobDocking.Differs((10, 10, 800, 600), (10, 10, 700, 600)), "rectangle comparison tolerance");
+    Console.WriteLine("[23] PoB docking helpers ok");
+}
+
+// ---------- 24. tolerant listing parsing ----------
+{
+    var odd = System.Text.Json.Nodes.JsonNode.Parse("""
+    { "result": [
+      { "id": "a", "listing": { "indexed": "2026-12-01T10:00:00Z", "price": { "amount": 5, "currency": "exalted" }, "account": { "name": "Bob", "online": { "status": "afk" } }, "whisper": "@Bob hi" },
+        "item": { "ilvl": 80, "icon": "x", "properties": [ { "name": "Quality", "values": [ ["+28%", 1] ] } ],
+                  "explicitMods": [ "+30% to [Resistances|Cold Resistance]", { "unexpected": "object" }, [ "array" ], 7 ],
+                  "runeMods": { "not": "an array" }, "implicitMods": [ "Implicit line" ] } },
+      { "id": "b", "listing": { "price": { "amount": "x", "currency": { "weird": 1 } }, "account": "plain string" }, "item": "not an object" },
+      { "id": "c" }
+    ] }
+    """)!;
+    IReadOnlyList<Listing> ls = Array.Empty<Listing>();
+    bool threw = false;
+    try { ls = TradeClient.ParseListings(odd); } catch { threw = true; }
+    Check(!threw && ls.Count == 2, "listings with odd field shapes are parsed instead of failing the search");
+    Check(ls[0].Quality == 28 && ls[0].Afk && ls[0].Account == "Bob" && ls[0].ItemLevel == 80, "normal listing fields still read");
+    Check(ls[0].Mods is { Count: 2 } && ls[0].Mods!.Any(m => m.Section == "explicit" && m.Text == "+30% to Cold Resistance"), "listing modifiers: markup removed, odd entries skipped");
+    Check(ls[0].Mods!.Any(m => m.Section == "implicit"), "listing modifiers keep their section");
+    Console.WriteLine("[24] tolerant listing parsing ok");
+}
+
 // ---------- 15. sign-in detection ----------
 {
     foreach (var u in new[] { "https://accounts.google.com/o/oauth2/v2/auth?x=1", "https://www.pathofexile.com/oauth/authorize?client_id=a", "https://www.pathofexile.com/login", "https://discord.com/oauth2/authorize?x", "https://www.patreon.com/oauth2/authorize", "https://github.com/login/oauth/authorize", "https://poe.ninja/login", "https://example.com/oauth/authorize?a=1", "https://login.live.com/oauth20_authorize.srf" })

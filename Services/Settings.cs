@@ -6,6 +6,9 @@ public sealed class Settings
 {
     // tools
     public string PobExePath { get; set; } = "";
+    /// <summary>How Path of Building is shown in its tab: "Docked" (its own window kept over the tab; default) or "Embedded" (reparented child window).
+    /// Read when the PoB tab is first opened, so a change applies after restarting the app.</summary>
+    public string PobEmbeddingMode { get; set; } = "Docked";
 
     // price check
     public string League { get; set; } = "Standard";
@@ -18,6 +21,8 @@ public sealed class Settings
     public int PriceCacheHours { get; set; } = 10;
     public double PriceWindowWidth { get; set; } = 580;
     public double PriceWindowHeight { get; set; } = 760;
+    /// <summary>The price-check overlay has a faintly see-through background. Read when the window is created, so a change applies after restarting the app.</summary>
+    public bool PriceWindowTransparent { get; set; } = true;
 
     // economy
     public string EconomyLeague { get; set; } = "";

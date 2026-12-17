@@ -18,7 +18,7 @@ interface compiles but is only checked by hand, and several behaviours are not y
 | Economy | Native. poe.ninja price data: overview, category tables, converter, search. |
 | PoE2DB | poe2db.tw in an embedded browser (WebView2). |
 | PoE 2 Regex | Native. Builds short in-game search strings from game data. |
-| Path of Building | PoB (PoE 2 version) launched unmodified and embedded by Win32 window reparenting. |
+| Path of Building | PoB (PoE 2 version) launched unmodified and shown over the tab: as a docked, owned window (default) or embedded by Win32 window reparenting (Settings → Window). |
 | poe.ninja | poe.ninja in an embedded browser. |
 | Price Check | Native. Hotkey item check with an always-on-top overlay, plus a paste box. |
 | Trade | The official trade site (pathofexile.com/trade2) in browser-style tabs: several searches open at once, new tab, close tab, back/forward/reload, typed address, "Open in browser". |
@@ -122,7 +122,10 @@ A folder from an older name (`PoE2Modpack`) is moved there automatically on firs
 
 The app does not stop a second copy from being started, so with the tray enabled it is possible to end up with several; "Close every copy" is the way to clear them.
 
-## Path of Building embedding
+## Path of Building: docked window (default) or embedded
+Settings → Window → "Path of Building tab" chooses the mode; it applies after restarting the app. **Docked window:** Path of Building stays its own top-level window with its own input queue. The app removes its caption and border, takes it off the taskbar and Alt+Tab, makes it *owned* by the main window (so Windows keeps it just above the main window and hides it with it) and keeps it placed exactly over the tab, with queued (asynchronous) placement requests only. Calls that can wait for Path of Building run on a worker thread, so a busy Path of Building cannot freeze the app or slow tab switching. Typing works because it is a normal window with focus; entering the tab gives it focus when this app is in front. A new size is applied once the size has stopped changing for 60 ms. Honest limits: PoB trails by a frame or two while the app window is dragged or resized; app menus, tooltips and dialogs drawn over the tab's area appear behind PoB; brief mismatch moving between monitors with different scaling; the window-order behaviour (owner above main window, on-top pin) rests on Windows rules that were not tried here. If docking does not work the window is given back its frame and shown normally. `[pob]` lines in `app.log` record the mode, the window's style/owner/z-order before and after docking, every correction, slow checks, UI-thread work longer than 30 ms on tab switches, and after each focus request whether the keyboard focus really went to Path of Building. **Embedded** (below) is kept as the fallback.
+
+### Embedded mode details
 PoB runs as its own process and its window is reparented into the tab. To keep it responsive the host waits for the
 real window to settle before embedding, re-checks every second and re-embeds if the window is lost, opts the PoB process out of
 Windows power throttling, raises its priority while its tab is in front, and nudges it awake whenever the tab is shown.
@@ -166,7 +169,11 @@ Hotkey (default Ctrl+D, active only while the game window is focused) sends one 
 matches mod lines to trade stats, builds a trade2 query and searches. You can also paste item text into the tab (works without the game).
 - Kinds: equipment and tablets (mod filters with tier badges and min/max boxes; modes Exact / Close / Broad / Crafting base),
   waystones (tier range, property filters, mods), gems, currency and other stackables (bulk exchange offers).
-- Layout, top to bottom: the item's picture (large, shown at once from the game's own artwork for the item or its base, or poe.ninja's picture), the listings, the estimated price, then the filters.
+- Layout, top to bottom: the item card (picture, name, then the filter list: one compact row per modifier with its tag P1 / S2 / IMP / RUN / OPEN next to it; click a row to include it, shown with a dim highlight, and its min / max boxes appear only while it is included), the search mode, the estimated price, the listings block (results source, ⟳ search again, Open on trade site, currency / status / time drop-downs, then the table), then the item / property filters. The overlay window and its panels are faintly see-through (Settings → Price check, applies after a restart); scroll bars and drop-down lists are dark. In the table, hovering a row (eye icon) shows that listing's modifiers. The search itself is unchanged and still automatic. The time drop-down uses the trade site's `indexed` option (ids best-guessed, not checked live).
+- **Open slots.** For magic and rare items copied with Ctrl+Alt+C (which marks prefixes and suffixes), "OPEN" rows for the empty prefix and suffix slots are offered in every mode, unticked; tick one to search for items with at least that many open slots. Crafting base mode still ticks them. The slot limits are 3 + 3 (rare) and 1 + 1 (magic) for every item class.
+- **Uniques in Exact mode:** every usable modifier line (implicit, explicit, rune) is ticked, with the minimum at the exact roll. Switching mode puts the normal ticks back, except for lines you ticked or unticked yourself. Lines that are fixed on every copy of a unique are marked in their tooltip (they do not narrow the search, but are still ticked as asked).
+- **Quality:** searched by default when above 20 on weapons, armour and flasks (not on rare items), or 10+ on charms. **Rune sockets:** the "Rune sockets (total)" row (unticked), and RUN lines (runes already socketed) can be ticked to require that rune. Choosing a rune for an empty socket is not built.
+- **Unidentified items** of any class (trap tools included) are searched by base type, rarity and "identified = false". An unidentified unique cannot be told apart from other uniques of its base, so its listings may be any of them. **Other items:** relics, quest items and stackable items with no exchange listing are searched by name instead of being refused.
 - Filters (functionally modelled on Exiled Exchange 2, written independently): per-line min/max with tier badges; **totals** (total elemental resistance, total resistance with chaos, total attributes, total life, total mana) added as unticked "SUM" rows when an item has two or more contributing lines; **item properties** (armour, evasion, energy shield, block, spirit, physical/elemental/total DPS, crit chance, attacks per second, rune sockets); minimum item level and quality; corrupted yes/no; "one listing per account" (on by default); status, currency and same-base options.
 - Listings show the seller's status (online, away, offline) and a Copy button for the whisper message. The overlay's ◀ ▶ buttons step back through the last ten items checked.
 - Any filter change restarts the search automatically. Results are cached (10 hours by default).
@@ -221,6 +228,7 @@ uses ETag requests and a disk cache, spaces out requests, and serves a saved cop
 - poe.ninja asks desktop apps to use their own backend. Before wide distribution, run a small caching proxy and set `NinjaBaseUrl` in `settings.json`.
 
 ## Unverified
+- **See-through overlay window (needs `AllowsTransparency` together with the custom window frame; if resizing or dragging misbehaves, switch it off in Settings), dark scroll bars, the in-card filter rows, the tolerant listing parser (fixes the "node must be of type JsonValue" error as far as can be told without the live reply), Docked-window mode for Path of Building, the new price-check layout, hover previews, open-slot rows, unique Exact ticks, unidentified and other-item searches, default quality, the time drop-down and the `identified` filter id: compiled only as a syntax check, never run on Windows or against the live trade site.**
 - Trade-site endpoint behaviour and some filter ids (map filters, gem level, rarity `nonunique`, pseudo ids) against the live site.
 - That `!`, `^`, `$` work in the game's search box, and the 250-character limit.
 - The game window title "Path of Exile 2" (setting `GameWindowTitle`) and the copy timing of the price-check hotkey.
@@ -237,7 +245,7 @@ hotkey parsing, PoB keyword colours, sign-in rules, app paths, settings) is cove
 
 Set `REPOE_DIR` to the `data` folder of a clone of github.com/repoe-fork/poe2 to also run the importer comparison (otherwise it is skipped and says so).
 Fixtures in `tests/fixtures` come from Exiled Exchange 2's tests (MIT) plus one hand-written currency sample.
-Last run (Linux, .NET SDK 10.0.116, with the RePoE 1.0.0.3.3 files for the importer check): 367 of 367 checks passed. The WPF files are not covered by tests.
+Last run (Linux, .NET SDK 10.0.116; the importer check was skipped): 437 of 437 checks passed. The WPF files are not covered by tests.
 
 ## Known data fix
 The Vendor list previously left out "#% increased Attack Speed" and "+# to all Attributes" because the filter looked at the raw game text (`[Attack|Attack] Speed`) instead of the cleaned text.

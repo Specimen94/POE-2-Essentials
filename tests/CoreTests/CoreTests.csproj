@@ -31,6 +31,7 @@
     <Compile Include="../../Updater/TradeDataUpdater.cs" />
     <Compile Include="../../Updater/UpdateService.cs" />
     <Compile Include="../../Services/AppInfo.cs" />
+    <Compile Include="../../Services/PobDocking.cs" />
 
     <None Include="../../data/**" Link="data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../fixtures/*.txt" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

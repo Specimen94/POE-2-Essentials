@@ -9,6 +9,8 @@ public sealed class FilterRow
 {
     public required ModLine Mod { get; init; }
     public bool Enabled { get; set; }
+    /// <summary>The person ticked or unticked this row themselves; changing the search mode then leaves it alone.</summary>
+    public bool Touched { get; set; }
     public double? Min { get; set; }
     public double? Max { get; set; }
     /// <summary>A combined value (for example total resistance) rather than one line of the item.</summary>
@@ -69,6 +71,8 @@ public static class TradeQuery
     {
         var rows = DefaultRows(item, mode);
         if (db is null) return rows;
+        // Open prefix / suffix slots: offered in every mode but never ticked by themselves (tick them to ask for items with that much room to craft).
+        rows.AddRange(OpenSlotRows(item, db, tickWhenFound: false));
         foreach (var t in PseudoStats.Compute(item))
         {
             var mod = new ModLine { Kind = ModKind.Pseudo, Raw = $"{t.Label}: {t.Total.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}  (from {t.Lines} lines)", Normalised = t.StatText, Values = { new ModValue(t.Total, null, null) } };
@@ -89,14 +93,30 @@ public static class TradeQuery
             var row = new FilterRow { Mod = mod };
             if (row.Usable)
             {
-                // Preselect real affixes; leave implicits and runes off unless the user ticks them.
-                row.Enabled = mod.Kind is ModKind.Explicit or ModKind.Desecrated or ModKind.Fractured or ModKind.Crafted
-                              && (mod.Tier is null || mod.Tier <= 3);
+                row.Enabled = DefaultTick(item, mod, mode);
                 ApplyMode(row, mode);
             }
             rows.Add(row);
         }
         return rows;
+    }
+
+    /// <summary>Whether a line is ticked when the item is first shown. Real affixes are preselected; implicits and runes stay off unless ticked,
+    /// except on a unique in Exact mode, where every usable line is ticked, and on an unidentified unique, whose implicit is all there is to go by.</summary>
+    public static bool DefaultTick(ParsedItem item, ModLine mod, SearchMode mode)
+    {
+        if (item.IsUnique && mode == SearchMode.Exact) return true;
+        if (item.IsUnique && item.Unidentified && mod.Kind == ModKind.Implicit) return true;
+        return mod.Kind is ModKind.Explicit or ModKind.Desecrated or ModKind.Fractured or ModKind.Crafted
+               && (mod.Tier is null || mod.Tier <= 3);
+    }
+
+    /// <summary>After the search mode changed: re-applies the default ticks to every line the person has not touched themselves.
+    /// This is what ticks all lines of a unique when Exact is chosen, and puts them back when another mode is chosen.</summary>
+    public static void SyncTicks(IEnumerable<FilterRow> rows, ParsedItem item, SearchMode mode)
+    {
+        foreach (var r in rows)
+            if (r.Usable && !r.IsTotal && !r.Touched && r.Mod.Kind != ModKind.Pseudo) r.Enabled = DefaultTick(item, r.Mod, mode);
     }
 
     /// <summary>Recomputes min/max from the rolled value. Lower-is-better stats get a max instead of a min.</summary>
@@ -134,24 +154,30 @@ public static class TradeQuery
         return rows;
     }
 
+    /// <summary>Rows for the open (empty) prefix and suffix slots of a magic or rare item: the minimum is the number of open slots.
+    /// Needs the advanced copy (it says which line is a prefix and which a suffix).</summary>
+    public static List<FilterRow> OpenSlotRows(ParsedItem item, StatDatabase db, bool tickWhenFound)
+    {
+        var rows = new List<FilterRow>();
+        int? maxAffix = item.Rarity switch { "Rare" => 3, "Magic" => 1, _ => null };
+        if (maxAffix is not { } max || !item.HasAdvancedInfo) return rows;
+        foreach (var (affix, text) in new[] { ("Prefix", "# Empty Prefix Modifiers"), ("Suffix", "# Empty Suffix Modifiers") })
+        {
+            int used = item.Mods.Count(m => m.Affix == affix);
+            int open = Math.Max(0, max - used);
+            if (open == 0) continue;
+            var mod = new ModLine { Kind = ModKind.Pseudo, Raw = $"{open} open {affix.ToLowerInvariant()} slot{(open > 1 ? "s" : "")}", Normalised = text, Values = { new ModValue(open, null, null) } };
+            mod.Match = db.Find(mod);
+            rows.Add(new FilterRow { Mod = mod, Enabled = tickWhenFound && mod.Match is not null, Min = open });
+        }
+        return rows;
+    }
+
     /// <summary>Crafting-base mode: look for the same base with a high enough item level and as many open affixes as this item has.
     /// Existing mods stay available but unticked.</summary>
     public static List<FilterRow> CraftingRows(ParsedItem item, StatDatabase db)
     {
-        var rows = new List<FilterRow>();
-        int? maxAffix = item.Rarity switch { "Rare" => 3, "Magic" => 1, _ => null };
-        if (maxAffix is { } max && item.HasAdvancedInfo)
-        {
-            foreach (var (affix, text) in new[] { ("Prefix", "# Empty Prefix Modifiers"), ("Suffix", "# Empty Suffix Modifiers") })
-            {
-                int used = item.Mods.Count(m => m.Affix == affix);
-                int open = Math.Max(0, max - used);
-                if (open == 0) continue;
-                var mod = new ModLine { Kind = ModKind.Pseudo, Raw = $"{open} open {affix.ToLowerInvariant()} slot{(open > 1 ? "s" : "")}", Normalised = text, Values = { new ModValue(open, null, null) } };
-                mod.Match = db.Find(mod);
-                rows.Add(new FilterRow { Mod = mod, Enabled = mod.Match is not null, Min = open });
-            }
-        }
+        var rows = OpenSlotRows(item, db, tickWhenFound: true);
         foreach (var mod in item.Mods)
         {
             var row = new FilterRow { Mod = mod };
@@ -201,6 +227,8 @@ public static class TradeQuery
         var typeFilters = new JsonObject();
         if (opt.MinItemLevel is { } il) typeFilters["ilvl"] = new JsonObject { ["min"] = il };
         if (opt.MinQuality is { } q) typeFilters["quality"] = new JsonObject { ["min"] = q };
+        if (item.Unidentified && string.IsNullOrEmpty(opt.Rarity) && item.Rarity is "Normal" or "Magic" or "Rare" or "Unique")
+            typeFilters["rarity"] = new JsonObject { ["option"] = item.Rarity.ToLowerInvariant() };
         if (opt.WaystoneCategory) typeFilters["category"] = new JsonObject { ["option"] = "map.waystone" };
         if (!string.IsNullOrEmpty(opt.Rarity)) typeFilters["rarity"] = new JsonObject { ["option"] = opt.Rarity };
         if (typeFilters.Count > 0) filters["type_filters"] = new JsonObject { ["filters"] = typeFilters };
@@ -214,6 +242,7 @@ public static class TradeQuery
         var misc = new JsonObject();
         if (opt.RequireCorrupted is { } rc) misc["corrupted"] = new JsonObject { ["option"] = rc ? "true" : "false" };
         else if (opt.MatchCorrupted) misc["corrupted"] = new JsonObject { ["option"] = item.Corrupted ? "true" : "false" };
+        if (item.Unidentified) misc["identified"] = new JsonObject { ["option"] = "false" };
         if (opt.RequireMirrored is { } rm) misc["mirrored"] = new JsonObject { ["option"] = rm ? "true" : "false" };
         if (opt.MinGemLevel is not null || opt.MaxGemLevel is not null)
         {
@@ -241,7 +270,7 @@ public static class TradeQuery
         if (map.Count > 0) filters["map_filters"] = new JsonObject { ["filters"] = map };
 
         var query = new JsonObject { ["status"] = new JsonObject { ["option"] = opt.Status }, ["stats"] = stats, ["filters"] = filters };
-        if (item.IsUnique && item.Name.Length > 0) query["name"] = item.Name;
+        if (item.IsUnique && item.Name.Length > 0 && !item.Unidentified) query["name"] = item.Name;
         if (item.Kind == ItemKind.Gem) query["type"] = item.BaseType;
         else if (item.Kind != ItemKind.Waystone && (item.IsUnique || opt.MatchBase) && item.BaseType.Length > 0) query["type"] = item.BaseType;
 

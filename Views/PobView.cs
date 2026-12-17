@@ -10,7 +10,7 @@ namespace PoE2Modpack.Views;
 public sealed class PobView : Grid
 {
     private readonly Settings _settings;
-    private readonly ExternalWindowHost _host = new("Path of Building");
+    private readonly IPobHost _host;
     private readonly TextBlock _status = new() { Margin = new Thickness(8, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
     private readonly Button _focus = new() { Content = "Focus PoB", Margin = new Thickness(4) };
     private readonly Button _browse = new() { Content = "Locate PoB…", Margin = new Thickness(4) };
@@ -21,6 +21,10 @@ public sealed class PobView : Grid
     public PobView(Settings settings)
     {
         _settings = settings;
+        // Docked window (default): the program keeps its own window and input queue and is kept over this tab. Embedded: the older reparenting method.
+        var mode = PobDocking.ParseMode(settings.PobEmbeddingMode);
+        _host = mode == PobMode.Embedded ? new ExternalWindowHost("Path of Building") : new DockedWindowHost("Path of Building");
+        AppLog.Write("pob", $"embedding mode: {PobDocking.Label(mode)}");
         RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         RowDefinitions.Add(new RowDefinition());
 
@@ -28,13 +32,13 @@ public sealed class PobView : Grid
         DockPanel.SetDock(_install, Dock.Right); DockPanel.SetDock(_browse, Dock.Right); DockPanel.SetDock(_relaunch, Dock.Right); DockPanel.SetDock(_focus, Dock.Right);
         bar.Children.Add(_install); bar.Children.Add(_browse); bar.Children.Add(_relaunch); bar.Children.Add(_focus); bar.Children.Add(_status);
         Children.Add(bar);
-        SetRow(_host, 1);
-        Children.Add(_host);
+        SetRow(_host.Element, 1);
+        Children.Add(_host.Element);
 
         _host.StatusChanged += s => _status.Text = s;
         _host.HostReady += async () => await StartAsync();
         _focus.Click += (_, _) => _host.FocusChild();
-        _relaunch.Click += async (_, _) => { _host.Restart(); await StartAsync(); };
+        _relaunch.Click += async (_, _) => { await _host.RestartAsync(); await StartAsync(); };
         _install.Click += async (_, _) => await InstallAsync();
         _browse.Click += (_, _) =>
         {
@@ -83,13 +87,15 @@ public sealed class PobView : Grid
     /// <summary>Call just before this tab is hidden (see <see cref="ExternalWindowHost.PrepareHide"/>).</summary>
     public void PrepareHide() => _host.PrepareHide();
 
+    /// <summary>True while Path of Building's own window has the keyboard focus (in docked mode it is a separate window, so the main window is not "active" then).</summary>
+    public bool IsForeground => _host.IsForeground;
+
     public void OnActivated() => Dispatcher.BeginInvoke(() => _host.Nudge(), System.Windows.Threading.DispatcherPriority.Input);
 
     /// <summary>Airspace workaround: hide the native child while a WPF overlay needs to cover its rectangle.</summary>
     public void SetAirspaceHidden(bool hidden)
     {
-        if (hidden) _host.PrepareHide();
-        _host.Visibility = hidden ? Visibility.Hidden : Visibility.Visible;
+        _host.SetAirspaceHidden(hidden);
     }
 
     public void Shutdown() { _installCts?.Cancel(); _host.Shutdown(); }

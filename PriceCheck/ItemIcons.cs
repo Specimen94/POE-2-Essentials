@@ -43,7 +43,7 @@ public sealed class ItemIcons
 
     /// <summary>The picture for an item: its own for uniques, gems and currency, otherwise its base type's.</summary>
     public string? Find(ParsedItem item) =>
-        (item.IsUnique || item.Kind is ItemKind.Gem or ItemKind.Currency ? Url(item.Name) ?? Url(item.BaseType) : Url(item.BaseType) ?? Url(item.Name));
+        (item.IsUnique || item.Kind is ItemKind.Gem or ItemKind.Currency or ItemKind.Other ? Url(item.Name) ?? Url(item.BaseType) : Url(item.BaseType) ?? Url(item.Name));
 
     /// <summary>Builds the name-to-path map from the upstream item list (one JSON object per line). The first entry of a name wins.</summary>
     public static Dictionary<string, string> Derive(string itemsNdjson)

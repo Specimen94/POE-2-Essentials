@@ -2,7 +2,8 @@ namespace PoE2Modpack.PriceCheck;
 
 public enum ModKind { Implicit, Explicit, Rune, Enchant, Desecrated, Fractured, Crafted, Pseudo }
 
-public enum ItemKind { Equipment, Currency, Gem, Waystone, Tablet }
+/// <summary>Other = anything that can be searched by its name alone: stackable items without an exchange listing, quest items, unknown rarities.</summary>
+public enum ItemKind { Equipment, Currency, Gem, Waystone, Tablet, Other }
 
 /// <summary>One number on a mod line: the rolled value and (advanced copy only) the possible range.</summary>
 public sealed record ModValue(double Value, double? RangeMin, double? RangeMax);

@@ -37,10 +37,12 @@ public sealed class PriceCheckPanel : StackPanel
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
     private readonly Button _search = new() { Content = "Search again", Margin = new Thickness(0, 0, 6, 0), ToolTip = "Ignore the saved result and ask the trade site again" };
     private readonly Button _open = new() { Content = "Open on trade site", IsEnabled = false, ToolTip = "Open this search in the Trade tab" };
-    private Border _modsSection = null!, _propsSection = null!, _gemSection = null!, _craftSection = null!, _modeSection = null!, _eqSection = null!, _itemSection = null!;
+    private Border _resultsBlock = null!, _propsSection = null!, _gemSection = null!, _craftSection = null!, _modeSection = null!, _eqSection = null!, _itemSection = null!;
     private readonly StackPanel _eqList = new();
     private readonly TextBox _ilvl = Small(), _eqQuality = Small();
     private readonly ComboBox _corrupt = new() { MinWidth = 90, ItemsSource = new[] { "Any", "Yes", "No" }, SelectedIndex = 0 };
+    private readonly StackPanel _modeBar = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
+    private readonly StackPanel _filterBar = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
     private readonly CheckBox _collapseCb = new() { Content = "One listing per account", IsChecked = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0), ToolTip = "Show only the cheapest listing of each seller, so one seller with many listings cannot set the price" };
 
     /// <summary>Raised after "Open on trade site" has sent the search to the Trade tab (the overlay hides itself then).</summary>
@@ -65,6 +67,8 @@ public sealed class PriceCheckPanel : StackPanel
         { ("Any currency", null), ("Exalted Orb", "exalted"), ("Divine Orb", "divine"), ("Chaos Orb", "chaos") };
     private static readonly (string Label, string Value)[] Statuses =
         { ("Instant buyout", "securable"), ("Online", "online"), ("Instant buyout + in person", "available"), ("Any", "any") };
+    private static readonly (string Label, string? Value)[] Times =
+        { ("Any time", null), ("1 hour", "1hour"), ("3 hours", "3hours"), ("12 hours", "12hours"), ("1 day", "1day"), ("3 days", "3days"), ("1 week", "1week"), ("2 weeks", "2weeks"), ("1 month", "1month") };
     private static readonly (string Label, string Value)[] CraftRarities =
         { ("Non-unique", "nonunique"), ("Normal", "normal"), ("Magic", "magic"), ("Rare", "rare") };
 
@@ -75,17 +79,18 @@ public sealed class PriceCheckPanel : StackPanel
 
         _auto.Tick += async (_, _) => { _auto.Stop(); await SearchAsync(false); };
 
-        // Order on screen: the item's image, then the listings, then the estimated price. The filters follow underneath.
+        // Order on screen: the item card (picture, name, modifiers), the search mode, the estimated value, then the listings with their
+        // status / currency / time filters. The detailed filters follow underneath.
+        BuildModeBar();
         Children.Add(_header);
-        Children.Add(_status);
-        Children.Add(_results);
+        Children.Add(_modeBar);
         Children.Add(_estimateBox);
         Children.Add(_ninjaBox);
+        Children.Add(_resultsBlock = BuildResultsBlock());
         Children.Add(_itemSection = Section("Item", BuildItemFilters()));
         Children.Add(_eqSection = Section("Item properties", _eqList));
         Children.Add(_gemSection = Section("Gem filters", BuildGemFilters()));
         Children.Add(_propsSection = Section("Waystone", BuildWaystoneFilters()));
-        Children.Add(_modsSection = Section("Filters", _modsList));
         Children.Add(_craftSection = Section("Crafting base", BuildCraftingControls()));
         Children.Add(BuildOptions());
     }
@@ -95,7 +100,7 @@ public sealed class PriceCheckPanel : StackPanel
         var s = new StackPanel();
         s.Children.Add(new TextBlock { Text = title.ToUpperInvariant(), Foreground = Res("DimTextBrush"), FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 6) });
         s.Children.Add(body);
-        return new Border { Child = s, BorderBrush = Res("LineBrush"), BorderThickness = new Thickness(1), Background = Res("PanelBrush"), Padding = new Thickness(8), Margin = new Thickness(0, 8, 0, 0) };
+        return new Border { Child = s, BorderBrush = Res("LineBrush"), BorderThickness = new Thickness(1), Background = Glass("PanelBrush"), Padding = new Thickness(8), Margin = new Thickness(0, 8, 0, 0) };
     }
 
     /// <summary>Restart the search shortly after the last change (so typing a number does not fire a search per keystroke).</summary>
@@ -163,33 +168,26 @@ public sealed class PriceCheckPanel : StackPanel
         return p;
     }
 
-    private UIElement BuildOptions()
+    /// <summary>The search mode, right under the item card (the radio buttons themselves are shown or hidden per item kind).</summary>
+    private void BuildModeBar()
     {
-        var panel = new StackPanel();
-        var modeRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
         string group = "mode" + GetHashCode();
-        foreach (var rb in new[] { _rbExact, _rbClose, _rbBroad, _rbCraft }) { rb.GroupName = group; modeRow.Children.Add(rb); }
+        foreach (var rb in new[] { _rbExact, _rbClose, _rbBroad, _rbCraft }) { rb.GroupName = group; _modeBar.Children.Add(rb); }
         _rbExact.Checked += (_, _) => SetMode(SearchMode.Exact, false);
         _rbClose.Checked += (_, _) => SetMode(SearchMode.Close, false);
         _rbBroad.Checked += (_, _) => SetMode(SearchMode.Broad, false);
         _rbCraft.Checked += (_, _) => SetMode(_mode, true);
-        panel.Children.Add(modeRow);
-        _modeSection = Section("Search", panel);
+    }
 
-        var row2 = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
-        var status = new ComboBox { ItemsSource = Statuses.Select(s => s.Label).ToList(), SelectedIndex = 0, MinWidth = 170, Margin = new Thickness(0, 0, 6, 0) };
-        status.SelectionChanged += (_, _) => { _opt.Status = Statuses[Math.Max(0, status.SelectedIndex)].Value; Changed(); };
-        var cur = new ComboBox { ItemsSource = Currencies.Select(c => c.Label).ToList(), SelectedIndex = 0, MinWidth = 120, Margin = new Thickness(0, 0, 6, 0) };
-        cur.SelectionChanged += (_, _) => { _opt.Currency = Currencies[Math.Max(0, cur.SelectedIndex)].Value; Changed(); };
-        _baseCb.Checked += (_, _) => { _opt.MatchBase = true; Changed(); };
-        _baseCb.Unchecked += (_, _) => { _opt.MatchBase = false; Changed(); };
-        _collapseCb.Checked += (_, _) => { _opt.CollapseAccounts = true; Changed(); };
-        _collapseCb.Unchecked += (_, _) => { _opt.CollapseAccounts = false; Changed(); };
-        row2.Children.Add(status); row2.Children.Add(cur); row2.Children.Add(_baseCb); row2.Children.Add(_collapseCb);
-        panel.Children.Add(row2);
-
-        var row3 = new StackPanel { Orientation = Orientation.Horizontal };
+    /// <summary>Listings block: where the results come from and their count, the buttons, the status / currency / time drop-downs, then the table.</summary>
+    private Border BuildResultsBlock()
+    {
+        var s = new StackPanel();
+        var head = new DockPanel();
+        _search.Content = "⟳"; _search.Margin = new Thickness(6, 0, 0, 0); _search.Padding = new Thickness(8, 0, 8, 0);
+        _search.ToolTip = "Search again: ignore the saved result and ask the trade site again";
         _search.Click += async (_, _) => await SearchAsync(true);
+        _open.Margin = new Thickness(6, 0, 0, 0); _open.Padding = new Thickness(8, 0, 8, 0);
         _open.Click += (_, _) =>
         {
             if (_lastUrl is null) return;
@@ -197,8 +195,35 @@ public sealed class PriceCheckPanel : StackPanel
             if (TradeRouter.Open(_lastUrl)) { TradeOpened?.Invoke(); return; }
             if (WebPolicy.IsSafeExternalUrl(_lastUrl, out var openUri)) try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(openUri.AbsoluteUri) { UseShellExecute = true }); } catch { }
         };
-        row3.Children.Add(_search); row3.Children.Add(_open);
-        panel.Children.Add(row3);
+        DockPanel.SetDock(_open, Dock.Right); DockPanel.SetDock(_search, Dock.Right);
+        head.Children.Add(_open); head.Children.Add(_search);
+        head.Children.Add(new TextBlock { Text = "Results from pathofexile.com/trade", Foreground = Res("DimTextBrush"), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
+        s.Children.Add(head);
+
+        var status = new ComboBox { ItemsSource = Statuses.Select(x => x.Label).ToList(), SelectedIndex = 0, MinWidth = 130, Margin = new Thickness(0, 0, 6, 0) };
+        status.SelectionChanged += (_, _) => { _opt.Status = Statuses[Math.Max(0, status.SelectedIndex)].Value; Changed(); };
+        var cur = new ComboBox { ItemsSource = Currencies.Select(c => c.Label).ToList(), SelectedIndex = 0, MinWidth = 110, Margin = new Thickness(0, 0, 6, 0) };
+        cur.SelectionChanged += (_, _) => { _opt.Currency = Currencies[Math.Max(0, cur.SelectedIndex)].Value; Changed(); };
+        var time = new ComboBox { ItemsSource = Times.Select(t => t.Label).ToList(), SelectedIndex = 0, MinWidth = 100 };
+        time.SelectionChanged += (_, _) => { _opt.Indexed = Times[Math.Max(0, time.SelectedIndex)].Value; Changed(); };
+        _filterBar.Children.Add(cur); _filterBar.Children.Add(status); _filterBar.Children.Add(time);
+        s.Children.Add(_filterBar);
+
+        _status.Margin = new Thickness(0, 6, 0, 0);
+        s.Children.Add(_status);
+        s.Children.Add(_results);
+        return new Border { Child = s, BorderBrush = Res("LineBrush"), BorderThickness = new Thickness(1), Background = Glass("PanelBrush"), Padding = new Thickness(8), Margin = new Thickness(0, 8, 0, 0) };
+    }
+
+    private UIElement BuildOptions()
+    {
+        var panel = new StackPanel { Orientation = Orientation.Horizontal };
+        _baseCb.Checked += (_, _) => { _opt.MatchBase = true; Changed(); };
+        _baseCb.Unchecked += (_, _) => { _opt.MatchBase = false; Changed(); };
+        _collapseCb.Checked += (_, _) => { _opt.CollapseAccounts = true; Changed(); };
+        _collapseCb.Unchecked += (_, _) => { _opt.CollapseAccounts = false; Changed(); };
+        panel.Children.Add(_baseCb); panel.Children.Add(_collapseCb);
+        _modeSection = Section("Search options", panel);
         return _modeSection;
     }
 
@@ -233,20 +258,24 @@ public sealed class PriceCheckPanel : StackPanel
             case ItemKind.Equipment or ItemKind.Tablet:
                 _rows = TradeQuery.DefaultRows(item, _mode, _stats);
                 _props = ItemProperties.Rows(item, _mode);
+                if (ItemProperties.DefaultQuality(item) is { } dq) { _eqQuality.Text = dq.ToString(); _opt.MinQuality = dq; }
+                break;
+            case ItemKind.Other:
                 break;
         }
 
         bool equip = item.Kind is ItemKind.Equipment or ItemKind.Tablet;
-        _modsSection.Visibility = item.Kind is ItemKind.Equipment or ItemKind.Tablet or ItemKind.Waystone ? Visibility.Visible : Visibility.Collapsed;
         _propsSection.Visibility = item.Kind == ItemKind.Waystone ? Visibility.Visible : Visibility.Collapsed;
         _itemSection.Visibility = item.Kind == ItemKind.Equipment ? Visibility.Visible : Visibility.Collapsed;
         _eqSection.Visibility = item.Kind == ItemKind.Equipment && _props.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         _gemSection.Visibility = item.Kind == ItemKind.Gem ? Visibility.Visible : Visibility.Collapsed;
         _craftSection.Visibility = Visibility.Collapsed;
+        _modeSection.Visibility = item.Kind == ItemKind.Currency ? Visibility.Collapsed : Visibility.Visible;
         _rbCraft.Visibility = equip ? Visibility.Visible : Visibility.Collapsed;
         _baseCb.Visibility = equip ? Visibility.Visible : Visibility.Collapsed;
         var showModes = item.Kind is ItemKind.Equipment or ItemKind.Tablet or ItemKind.Waystone ? Visibility.Visible : Visibility.Collapsed;
         _rbExact.Visibility = _rbClose.Visibility = _rbBroad.Visibility = showModes;
+        _modeBar.Visibility = showModes == Visibility.Visible || equip ? Visibility.Visible : Visibility.Collapsed;
 
         _lastUrl = null; _open.IsEnabled = false;
         _results.Children.Clear(); _estimateBox.Child = null; _estimateBox.Margin = new Thickness(0);
@@ -290,6 +319,7 @@ public sealed class PriceCheckPanel : StackPanel
         else
         {
             foreach (var r in _rows.Where(r => r.Usable)) TradeQuery.ApplyMode(r, mode);
+            if (_item.Kind is ItemKind.Equipment or ItemKind.Tablet) TradeQuery.SyncTicks(_rows, _item, mode);   // Exact ticks every line of a unique
             foreach (var p in _props) TradeQuery.ApplyMode(p, mode);
         }
         _craftSection.Visibility = crafting ? Visibility.Visible : Visibility.Collapsed;
@@ -308,7 +338,7 @@ public sealed class PriceCheckPanel : StackPanel
     {
         _header.Children.Clear();
         var it = _item!;
-        var box = new Border { BorderBrush = RarityBrush(it.Rarity), BorderThickness = new Thickness(1), Background = Res("PanelBrush"), Padding = new Thickness(8) };
+        var box = new Border { BorderBrush = RarityBrush(it.Rarity), BorderThickness = new Thickness(1), Background = Glass("PanelBrush"), Padding = new Thickness(8) };
         var s = new StackPanel();
 
         // The item's picture first, large and centred, then its name.
@@ -325,6 +355,7 @@ public sealed class PriceCheckPanel : StackPanel
         {
             case ItemKind.Currency: info.Add(it.StackSize is { } st ? $"Stack of {st}" : "Currency"); break;
             case ItemKind.Gem: info.Add("Gem"); if (it.GemLevel is { } gl) info.Add($"Level {gl}"); if (it.Quality is { } gq) info.Add($"Quality {gq}%"); break;
+            case ItemKind.Other: info.Add(string.IsNullOrEmpty(it.Rarity) ? "Item" : it.Rarity); if (it.StackSize is { } os) info.Add($"Stack of {os}"); break;
             case ItemKind.Waystone: info.Add(it.Rarity); if (it.WaystoneTier is { } wt) info.Add($"Tier {wt}"); break;
             default:
                 info.Add(it.Rarity);
@@ -342,10 +373,30 @@ public sealed class PriceCheckPanel : StackPanel
             {
                 var line = PobText.Block($"{k}: {v}"); line.HorizontalAlignment = HorizontalAlignment.Center; s.Children.Add(line);
             }
+        if (it.Unidentified) s.Children.Add(new TextBlock { Text = it.IsUnique ? "Unidentified: the listings show every unique of this base type, not necessarily this one." : "Unidentified: searching unidentified items of this base type.", Foreground = Res("DimTextBrush"), FontSize = 11, TextWrapping = TextWrapping.Wrap, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0) });
+        EmbedModList(s, it);
         if (it.Kind is ItemKind.Equipment or ItemKind.Tablet && !it.HasAdvancedInfo && it.Mods.Count > 0)
             s.Children.Add(new TextBlock { Text = "Tip: the Ctrl+Alt+C copy includes mod tiers and roll ranges (and enables open-slot filters).", Foreground = Res("DimTextBrush"), FontSize = 11, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0) });
         box.Child = s;
         _header.Children.Add(box);
+    }
+
+    /// <summary>The filter list lives in the item card, right under the picture and name: one compact row per modifier.</summary>
+    private void EmbedModList(StackPanel host, ParsedItem it)
+    {
+        (_modsList.Parent as Panel)?.Children.Remove(_modsList);   // the card is rebuilt, the list is kept
+        if (it.Kind is not (ItemKind.Equipment or ItemKind.Tablet or ItemKind.Waystone) || (it.Mods.Count == 0 && _rows.Count == 0)) return;
+        host.Children.Add(new Border { Height = 1, Background = Res("LineBrush"), Margin = new Thickness(0, 8, 0, 6) });
+        host.Children.Add(_modsList);
+        host.Children.Add(new TextBlock { Text = (it.Mods.Count == 1 ? "1 modifier" : $"{it.Mods.Count} modifiers") + "  ·  click a modifier to include it in the search", FontSize = 10.5, Foreground = Res("DimTextBrush"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0),
+            ToolTip = "OPEN = empty prefix or suffix slots (items with room to craft on). RUN = a rune already in the sockets: include it to require that rune. SUM = combined totals." });
+    }
+
+    /// <summary>A background made from a theme colour with transparency, so the game shows faintly through the overlay.</summary>
+    private static SolidColorBrush Glass(string key, byte alpha = 0xC4)
+    {
+        var c = ((SolidColorBrush)Res(key)).Color;
+        var b = new SolidColorBrush(Color.FromArgb(alpha, c.R, c.G, c.B)); b.Freeze(); return b;
     }
 
     /// <summary>Reference price from poe.ninja (documented public data) for currency-like items and uniques.</summary>
@@ -366,7 +417,7 @@ public sealed class PriceCheckPanel : StackPanel
             s.Children.Add(new TextBlock { Text = $"Your stack of {item.StackSize}: ≈ {ex * item.StackSize.Value:0.##} exalted", Foreground = Res("TextBrush") });
         if (item.IsUnique) s.Children.Add(new TextBlock { Text = "Unique prices vary with rolls and variants. Use the listings below for a closer match.", Foreground = Res("DimTextBrush"), FontSize = 11, TextWrapping = TextWrapping.Wrap });
         _ninjaBox.Child = s;
-        _ninjaBox.Background = Res("PanelBrush"); _ninjaBox.BorderBrush = Res("LineBrush"); _ninjaBox.BorderThickness = new Thickness(1);
+        _ninjaBox.Background = Glass("PanelBrush"); _ninjaBox.BorderBrush = Res("LineBrush"); _ninjaBox.BorderThickness = new Thickness(1);
         _ninjaBox.Padding = new Thickness(8); _ninjaBox.Margin = new Thickness(0, 8, 0, 0);
     }
 
@@ -390,41 +441,41 @@ public sealed class PriceCheckPanel : StackPanel
         }
     }
 
+    private static bool IsFixedRoll(ModLine m) => m.Kind != ModKind.Pseudo && (m.Values.Count == 0 || m.Values.All(v => v.RangeMin is not null && v.RangeMax == v.RangeMin));
+
     private void RenderMods()
     {
         _modsList.Children.Clear();
         if (_rows.Count == 0) { _modsList.Children.Add(new TextBlock { Text = "No modifiers found on this item.", Foreground = Res("DimTextBrush") }); return; }
+        var on = Glass("RareBrush", 0x30);          // a dim highlight for lines included in the search
+        var hover = Glass("PanelHoverBrush", 0x70);
 
         foreach (var row in _rows)
         {
-            var g = new Grid { Margin = new Thickness(0, 2, 0, 2) };
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });    // check
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(40) }); // tier
-            g.ColumnDefinitions.Add(new ColumnDefinition());                              // text
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(52) }); // min
-            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(52) }); // max
+            var g = new Grid();
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(40) });  // tag next to the line: P1, S2, IMP, RUN ...
+            g.ColumnDefinitions.Add(new ColumnDefinition());                               // text
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });     // min
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });     // max
 
-            var cb = new CheckBox { IsChecked = row.Enabled, IsEnabled = row.Usable, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) };
-            cb.Checked += (_, _) => { row.Enabled = true; Changed(); };
-            cb.Unchecked += (_, _) => { row.Enabled = false; Changed(); };
-            g.Children.Add(cb);
-
-            var tier = new Border { Margin = new Thickness(0, 0, 6, 0), Padding = new Thickness(2), HorizontalAlignment = HorizontalAlignment.Stretch,
-                BorderBrush = Res("LineBrush"), BorderThickness = new Thickness(1), Background = Res("BgBrush"), VerticalAlignment = VerticalAlignment.Center };
-            var kindTag = row.IsTotal ? "SUM" : row.Mod.Kind switch { ModKind.Implicit => "IMP", ModKind.Rune => "RUN", ModKind.Desecrated => "DES", ModKind.Fractured => "FRA", ModKind.Crafted => "CRF", ModKind.Enchant => "ENC", ModKind.Pseudo => "OPEN", _ => "" };
-            tier.Child = new TextBlock { Text = row.Mod.Tier is { } t ? $"T{t}" : kindTag, FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center,
+            var kindTag = row.IsTotal ? "SUM" : row.Mod.Kind switch { ModKind.Pseudo => "OPEN", ModKind.Implicit => "IMP", ModKind.Rune => "RUN", ModKind.Desecrated => "DES", ModKind.Fractured => "FRA", ModKind.Crafted => "CRF", ModKind.Enchant => "ENC", _ => "" };
+            string tag = row.Mod.Affix is { Length: > 0 } af && row.Mod.Tier is { } t ? $"{af[0]}{t}" : row.Mod.Tier is { } t2 ? $"T{t2}" : kindTag;
+            var tagBlock = new TextBlock { Text = tag, FontSize = 11, Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
                 Foreground = row.Mod.Tier == 1 ? Res("GoodBrush") : Res("DimTextBrush") };
-            Grid.SetColumn(tier, 1); g.Children.Add(tier);
+            g.Children.Add(tagBlock);
 
             var roll = row.Mod.RollQuality;
-            var text = new TextBlock { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, ToolTip = row.Usable ? row.Mod.Tags : "No trade filter exists for this line." };
+            var text = new TextBlock { TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0),
+                ToolTip = !row.Usable ? "No trade filter exists for this line." : _item?.IsUnique == true && IsFixedRoll(row.Mod) ? "Fixed on every copy of this unique, so it does not narrow the search." : row.Mod.Tags };
             var baseBrush = !row.Usable || row.Mod.Kind is ModKind.Implicit or ModKind.Rune ? Res("DimTextBrush") : Res("TextBrush");
             PobText.Fill(text, row.Mod.Raw + (roll is { } rq ? $"   ({rq:P0})" : ""), baseBrush);
-            Grid.SetColumn(text, 2); g.Children.Add(text);
+            Grid.SetColumn(text, 1); g.Children.Add(text);
 
-            foreach (var (isMin, col) in new[] { (true, 3), (false, 4) })
+            var boxes = new List<TextBox>();
+            foreach (var (isMin, col) in new[] { (true, 2), (false, 3) })
             {
-                var tb = new TextBox { Margin = new Thickness(4, 0, 0, 0), IsEnabled = row.Usable, Text = Fmt(isMin ? row.Min : row.Max), ToolTip = isMin ? "Minimum" : "Maximum" };
+                var tb = new TextBox { Width = 46, Margin = new Thickness(4, 0, 0, 0), Text = Fmt(isMin ? row.Min : row.Max), ToolTip = isMin ? "Minimum" : "Maximum", VerticalAlignment = VerticalAlignment.Center };
+                tb.MouseLeftButtonDown += (_, e) => e.Handled = true;   // clicking a box edits it; it does not include or drop the line
                 tb.TextChanged += (_, _) =>
                 {
                     var v = ParseD(tb.Text);
@@ -432,9 +483,25 @@ public sealed class PriceCheckPanel : StackPanel
                     if (isMin) row.Min = v; else row.Max = v;
                     if (row.Enabled) Changed();
                 };
-                Grid.SetColumn(tb, col); g.Children.Add(tb);
+                Grid.SetColumn(tb, col); g.Children.Add(tb); boxes.Add(tb);
             }
-            _modsList.Children.Add(g);
+
+            var rowBorder = new Border { Child = g, Padding = new Thickness(0, 3, 4, 3), Margin = new Thickness(0, 1, 0, 1), Cursor = row.Usable ? System.Windows.Input.Cursors.Hand : System.Windows.Input.Cursors.Arrow };
+            void Refresh()
+            {
+                rowBorder.Background = row.Enabled && row.Usable ? on : Brushes.Transparent;
+                var v = row.Enabled && row.Usable ? Visibility.Visible : Visibility.Collapsed;   // ranges only show for lines in the search, which keeps the list short
+                foreach (var b in boxes) b.Visibility = v;
+            }
+            Refresh();
+            rowBorder.MouseEnter += (_, _) => { if (row.Usable && !row.Enabled) rowBorder.Background = hover; };
+            rowBorder.MouseLeave += (_, _) => Refresh();
+            rowBorder.MouseLeftButtonDown += (_, e) =>
+            {
+                if (!row.Usable) return;
+                row.Enabled = !row.Enabled; row.Touched = true; Refresh(); Changed(); e.Handled = true;
+            };
+            _modsList.Children.Add(rowBorder);
         }
     }
 
@@ -461,7 +528,7 @@ public sealed class PriceCheckPanel : StackPanel
             else await SearchItemsAsync(cts.Token, force);
         }
         catch (OperationCanceledException) { }
-        catch (Exception ex) { _status.Foreground = Res("BadBrush"); _status.Text = ex.Message; }
+        catch (Exception ex) { AppLog.Write("pricecheck", "search failed: " + ex); _status.Foreground = Res("BadBrush"); _status.Text = ex.Message; }
         finally { if (_cts == cts) _search.IsEnabled = true; }
     }
 
@@ -614,7 +681,7 @@ public sealed class PriceCheckPanel : StackPanel
         if (e.Excluded > 0) detail += $" · {e.Excluded} left out (no exchange rate)";
         s.Children.Add(new TextBlock { Text = detail, Foreground = Res("DimTextBrush"), FontSize = 11, HorizontalAlignment = HorizontalAlignment.Center, TextWrapping = TextWrapping.Wrap });
         _estimateBox.Child = s;
-        _estimateBox.Background = Res("PanelBrush"); _estimateBox.BorderBrush = Res("LineBrush"); _estimateBox.BorderThickness = new Thickness(1); _estimateBox.Padding = new Thickness(8);
+        _estimateBox.Background = Glass("PanelBrush"); _estimateBox.BorderBrush = Res("LineBrush"); _estimateBox.BorderThickness = new Thickness(1); _estimateBox.Padding = new Thickness(8);
     }
 
     private void AddUnit(StackPanel host, string currency, double size)
@@ -624,30 +691,63 @@ public sealed class PriceCheckPanel : StackPanel
         else host.Children.Add(new TextBlock { Text = currency, Foreground = Res("DimTextBrush"), VerticalAlignment = VerticalAlignment.Center });
     }
 
-    private void RenderTable(string title, string[] headers, double[] widths, IEnumerable<object[]> rows)
+    private static UIElement EyeIcon() => new System.Windows.Shapes.Path
+    {
+        Data = Geometry.Parse("M0,5 Q8,-3 16,5 Q8,13 0,5 Z M8,2.5 A2.5,2.5 0 1 0 8.01,2.5 Z"), Stroke = Res("DimTextBrush"), StrokeThickness = 1,
+        Width = 16, Height = 10, Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+    };
+
+    /// <summary>The modifiers of one listed item, shown when the pointer rests on its row.</summary>
+    private static UIElement? ModsTip(IReadOnlyList<ListingMod>? mods, string title)
+    {
+        if (mods is not { Count: > 0 }) return null;
+        var p = new StackPanel { MaxWidth = 420 };
+        p.Children.Add(new TextBlock { Text = title, Foreground = Res("RareBrush"), Margin = new Thickness(0, 0, 0, 4) });
+        foreach (var m in mods)
+            p.Children.Add(new TextBlock { Text = m.Text, TextWrapping = TextWrapping.Wrap, Foreground = m.Section is "implicit" or "rune" or "enchant" ? Res("DimTextBrush") : Res("TextBrush") });
+        return p;
+    }
+
+    /// <summary>One table: a header row, then one hoverable row per entry. Each entry carries an optional preview shown on hover.</summary>
+    private void RenderTable(string title, string[] headers, double[] widths, IEnumerable<(object[] Cells, UIElement? Tip)> rows)
     {
         _results.Children.Clear();
-        var grid = new Grid { Margin = new Thickness(0, 8, 0, 0) };
-        foreach (var w in widths) grid.ColumnDefinitions.Add(new ColumnDefinition { Width = w == 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(w) });
-        grid.RowDefinitions.Add(new RowDefinition());
+        var table = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
+        Grid MakeGrid()
+        {
+            var g = new Grid();
+            foreach (var w in widths) g.ColumnDefinitions.Add(new ColumnDefinition { Width = w == 0 ? new GridLength(1, GridUnitType.Star) : new GridLength(w) });
+            return g;
+        }
+        var head = MakeGrid(); head.Margin = new Thickness(4, 0, 4, 2);
         for (int c = 0; c < headers.Length; c++)
         {
             var h = new TextBlock { Text = headers[c], Foreground = Res("DimTextBrush"), FontWeight = FontWeights.Bold, Margin = new Thickness(2) };
-            Grid.SetColumn(h, c); grid.Children.Add(h);
+            Grid.SetColumn(h, c); head.Children.Add(h);
         }
-        int r = 1;
-        foreach (var cells in rows)
+        table.Children.Add(head);
+        table.Children.Add(new Border { Height = 1, Background = Res("LineBrush") });
+        foreach (var (cells, tip) in rows)
         {
-            grid.RowDefinitions.Add(new RowDefinition());
+            var g = MakeGrid(); g.Margin = new Thickness(4, 0, 4, 0);
             for (int c = 0; c < cells.Length; c++)
             {
                 UIElement el = cells[c] as UIElement ?? new TextBlock { Text = cells[c]?.ToString() ?? "", TextTrimming = TextTrimming.CharacterEllipsis, Foreground = Res("TextBrush") };
-                if (el is FrameworkElement fe) { fe.Margin = new Thickness(2, 2, 2, 2); fe.VerticalAlignment = VerticalAlignment.Center; }
-                Grid.SetRow(el, r); Grid.SetColumn(el, c); grid.Children.Add(el);
+                if (el is FrameworkElement fe) { fe.Margin = new Thickness(2, 3, 2, 3); fe.VerticalAlignment = VerticalAlignment.Center; }
+                Grid.SetColumn(el, c); g.Children.Add(el);
             }
-            r++;
+            var row = new Border { Child = g, Background = Brushes.Transparent, BorderBrush = Res("LineBrush"), BorderThickness = new Thickness(0, 0, 0, 1) };
+            row.MouseEnter += (_, _) => row.Background = Res("BgBrush");
+            row.MouseLeave += (_, _) => row.Background = Brushes.Transparent;
+            if (tip is not null)
+            {
+                row.ToolTip = new ToolTip { Content = tip };
+                ToolTipService.SetInitialShowDelay(row, 150);
+                ToolTipService.SetShowDuration(row, 60000);
+            }
+            table.Children.Add(row);
         }
-        _results.Children.Add(Section(title, grid));
+        _results.Children.Add(table);
     }
 
     private UIElement SellerCell(Listing l)
@@ -668,10 +768,11 @@ public sealed class PriceCheckPanel : StackPanel
     }
 
     private void RenderListings(IReadOnlyList<Listing> listings) =>
-        RenderTable("Listings (cheapest first)", new[] { "Price", "iLvl", "Q%", "Seller", "Listed", "Whisper" }, new[] { 110.0, 44, 44, 0, 50, 64 },
-            listings.Select(l => new object[] { PriceCell(l.Amount, l.Currency), l.ItemLevel?.ToString() ?? "", l.Quality is { } q ? $"{q}%" : "", SellerCell(l), Ago(l.Indexed), WhisperCell(l) }));
+        RenderTable("Listings (cheapest first)", new[] { "", "Price", "iLvl", "Q%", "Account", "Listed", "" }, new[] { 26.0, 100, 40, 44, 0, 50, 64 },
+            listings.Select(l => (new object[] { EyeIcon(), PriceCell(l.Amount, l.Currency), l.ItemLevel?.ToString() ?? "", l.Quality is { } q ? $"{q}%" : "", SellerCell(l), Ago(l.Indexed), WhisperCell(l) },
+                                  ModsTip(l.Mods, $"{l.Account}  ·  {l.Amount:0.##} {l.Currency}"))));
 
     private void RenderOffers(IReadOnlyList<ExchangeOffer> offers) =>
         RenderTable("Offers (cheapest first)", new[] { "Price per 1", "Stock", "Account", "Listed" }, new[] { 150.0, 60, 0, 50 },
-            offers.Take(15).Select(o => new object[] { PriceCell(o.PricePerUnit, o.HaveCurrency), o.Stock.ToString(), o.Account, Ago(o.Indexed) }));
+            offers.Take(15).Select(o => (new object[] { PriceCell(o.PricePerUnit, o.HaveCurrency), o.Stock.ToString(), o.Account, Ago(o.Indexed) }, (UIElement?)null)));
 }

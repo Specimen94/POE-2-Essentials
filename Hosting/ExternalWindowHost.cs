@@ -14,7 +14,7 @@ namespace PoE2Modpack.Hosting;
 /// stops Windows from throttling it while it sits in a hidden tab (without taking CPU from this app), and wakes it up again when the tab is shown.
 /// If embedding fails the program keeps running as a normal window (fallback mode).
 /// </summary>
-public sealed class ExternalWindowHost : HwndHost
+public sealed class ExternalWindowHost : HwndHost, IPobHost
 {
     private IntPtr _host;
     private IntPtr _child;
@@ -33,6 +33,16 @@ public sealed class ExternalWindowHost : HwndHost
     private static readonly TimeSpan MinProcessAge = TimeSpan.FromSeconds(3);   // PoB restyles or replaces its first window while it starts up
 
     public bool IsEmbedded { get; private set; }
+    public FrameworkElement Element => this;
+    public bool IsForeground => _child != IntPtr.Zero && GetForegroundWindow() == _child;
+    public Task RestartAsync() { Restart(); return Task.CompletedTask; }
+
+    /// <summary>Hide the embedded window while a WPF overlay needs to cover its rectangle (a native window always draws above WPF content).</summary>
+    public void SetAirspaceHidden(bool hidden)
+    {
+        if (hidden) PrepareHide();
+        Visibility = hidden ? Visibility.Hidden : Visibility.Visible;
+    }
     public bool IsRunning => _process is { HasExited: false };
     public event Action<string>? StatusChanged;
     public event Action? HostReady;
@@ -386,7 +396,7 @@ public sealed class ExternalWindowHost : HwndHost
     /// high-resolution timer request. A program that asked for that timer once at start-up (as many game-style render loops do) then
     /// stays slow after it comes back, until it is restarted. Opt the program out of both, and run it at normal priority while its
     /// tab is in front and slightly lower while the tab is hidden.</summary>
-    private static void TunePid(uint pid, bool active)
+    internal static void TunePid(uint pid, bool active)
     {
         if (pid == 0) return;
         try

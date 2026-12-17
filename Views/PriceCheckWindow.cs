@@ -31,7 +31,9 @@ public sealed class PriceCheckWindow : Window
         var wa = SystemParameters.WorkArea;
         Width = Math.Clamp(settings.PriceWindowWidth, MinWidth, wa.Width);
         Height = Math.Clamp(settings.PriceWindowHeight, MinHeight, wa.Height);
-        Background = (Brush)Application.Current.FindResource("BgBrush");
+        // A see-through window needs AllowsTransparency, which can only be set before the window is first shown.
+        AllowsTransparency = settings.PriceWindowTransparent;
+        Background = settings.PriceWindowTransparent ? Dim("BgBrush", 0xC8) : (Brush)Application.Current.FindResource("BgBrush");
         BorderBrush = (Brush)Application.Current.FindResource("LineBrush"); BorderThickness = new Thickness(1);
         WindowChrome.SetWindowChrome(this, new WindowChrome { CaptionHeight = 28, ResizeBorderThickness = new Thickness(6), GlassFrameThickness = new Thickness(0), CornerRadius = new CornerRadius(0) });
 
@@ -40,7 +42,7 @@ public sealed class PriceCheckWindow : Window
         var close = new Button { Content = "✕", Padding = new Thickness(10, 2, 10, 2), BorderThickness = new Thickness(0) };
         WindowChrome.SetIsHitTestVisibleInChrome(close, true);
         close.Click += (_, _) => Hide();
-        var bar = new DockPanel { Background = (Brush)Application.Current.FindResource("PanelBrush"), Height = 28 };
+        var bar = new DockPanel { Background = settings.PriceWindowTransparent ? Dim("PanelBrush", 0xD8) : (Brush)Application.Current.FindResource("PanelBrush"), Height = 28 };
         DockPanel.SetDock(close, Dock.Right); bar.Children.Add(close);
         // Right-docked items stack leftwards in the order added: close, then next, then previous reads ◀ ▶ ✕ from the left.
         foreach (var b in new[] { _next, _prev }) { WindowChrome.SetIsHitTestVisibleInChrome(b, true); DockPanel.SetDock(b, Dock.Right); bar.Children.Add(b); }
@@ -56,6 +58,12 @@ public sealed class PriceCheckWindow : Window
         KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) Hide(); };
         _saveTimer.Tick += (_, _) => { _saveTimer.Stop(); _settings.PriceWindowWidth = ActualWidth; _settings.PriceWindowHeight = ActualHeight; _settings.Save(); };
         SizeChanged += (_, _) => { if (IsVisible && WindowState == WindowState.Normal) { _saveTimer.Stop(); _saveTimer.Start(); } };
+    }
+
+    private static Brush Dim(string key, byte alpha)
+    {
+        var c = ((SolidColorBrush)Application.Current.FindResource(key)).Color;
+        var b = new SolidColorBrush(Color.FromArgb(alpha, c.R, c.G, c.B)); b.Freeze(); return b;
     }
 
     public async Task ShowItemAsync(ParsedItem item, string league, bool nearCursor)
